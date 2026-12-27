@@ -1,0 +1,214 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "snowball": "wintertale:block/snowball",
+  "particle": "wintertale:block/snowman"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2.24,
+    2.24
+   ],
+   "to": [
+    16,
+    13.76,
+    13.76
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      2.24,
+      16,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "south": {
+     "uv": [
+      0,
+      2.24,
+      16,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "east": {
+     "uv": [
+      2.24,
+      2.24,
+      13.76,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "west": {
+     "uv": [
+      2.24,
+      2.24,
+      13.76,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "up": {
+     "uv": [
+      0,
+      2.24,
+      16,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "down": {
+     "uv": [
+      0,
+      2.24,
+      16,
+      13.76
+     ],
+     "texture": "#snowball"
+    }
+   }
+  },
+  {
+   "from": [
+    2.24,
+    0,
+    2.24
+   ],
+   "to": [
+    13.76,
+    16,
+    13.76
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.24,
+      0,
+      13.76,
+      16
+     ],
+     "texture": "#snowball"
+    },
+    "south": {
+     "uv": [
+      2.24,
+      0,
+      13.76,
+      16
+     ],
+     "texture": "#snowball"
+    },
+    "east": {
+     "uv": [
+      2.24,
+      0,
+      13.76,
+      16
+     ],
+     "texture": "#snowball"
+    },
+    "west": {
+     "uv": [
+      2.24,
+      0,
+      13.76,
+      16
+     ],
+     "texture": "#snowball"
+    },
+    "up": {
+     "uv": [
+      2.24,
+      2.24,
+      13.76,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "down": {
+     "uv": [
+      2.24,
+      2.24,
+      13.76,
+      13.76
+     ],
+     "texture": "#snowball"
+    }
+   }
+  },
+  {
+   "from": [
+    2.24,
+    2.24,
+    0
+   ],
+   "to": [
+    13.76,
+    13.76,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.24,
+      2.24,
+      13.76,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "south": {
+     "uv": [
+      2.24,
+      2.24,
+      13.76,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "east": {
+     "uv": [
+      0,
+      2.24,
+      16,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "west": {
+     "uv": [
+      0,
+      2.24,
+      16,
+      13.76
+     ],
+     "texture": "#snowball"
+    },
+    "up": {
+     "uv": [
+      2.24,
+      0,
+      13.76,
+      16
+     ],
+     "texture": "#snowball"
+    },
+    "down": {
+     "uv": [
+      2.24,
+      0,
+      13.76,
+      16
+     ],
+     "texture": "#snowball"
+    }
+   }
+  }
+ ],
+ "ambientocclusion": false
+}

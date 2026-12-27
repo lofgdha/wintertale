@@ -1,26 +1,34 @@
 package dev.wintertale;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -30,6 +38,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -104,6 +114,33 @@ public class WinterTale {
             builder -> builder.noLootTable().sized(1.3F, 0.55F).eyeHeight(0.55F).clientTrackingRange(10));
     static final DeferredItem<BoatItem> SLED_ITEM = ITEMS.registerItem("sled", props -> new BoatItem(SLED.get(), props.stacksTo(1)));
 
+    /** Never placed: parts of the snowmen, their snowballs and the snowdrift. */
+    static final DeferredBlock<PartBlock> PARTS = BLOCKS.registerBlock("snowman_part", PartBlock::new,
+            () -> BlockBehaviour.Properties.of().noOcclusion().noLootTable());
+    public static final Map<SnowmanKind, Supplier<EntityType<SnowmanEntity>>> SNOWMEN = new EnumMap<>(SnowmanKind.class);
+
+    static {
+        for (SnowmanKind kind : SnowmanKind.values()) {
+            SNOWMEN.put(kind, ENTITIES.registerEntityType("snowman_" + kind.name().toLowerCase(Locale.ROOT),
+                    (type, level) -> new SnowmanEntity(type, level, kind), MobCategory.MISC,
+                    builder -> builder.noLootTable().noSave().sized(kind.width, kind.height).eyeHeight(kind.height * 0.8F).clientTrackingRange(10)));
+        }
+    }
+
+    public static final Supplier<EntityType<SnowmanBall>> SNOWMAN_BALL = ENTITIES.registerEntityType("snowman_ball", SnowmanBall::new,
+            MobCategory.MISC, builder -> builder.noLootTable().noSave().sized(0.35F, 0.35F).clientTrackingRange(6).updateInterval(5));
+    public static final Supplier<EntityType<SnowmanBall>> GIANT_BALL = ENTITIES.registerEntityType("giant_ball", SnowmanBall::new,
+            MobCategory.MISC, builder -> builder.noLootTable().noSave().sized(1.2F, 1.2F).clientTrackingRange(6).updateInterval(5));
+    public static final Supplier<EntityType<SnowdriftEntity>> SNOWDRIFT = ENTITIES.registerEntityType("snowdrift", SnowdriftEntity::new,
+            MobCategory.MISC, builder -> builder.noLootTable().noSave().sized(1.2F, 1.0F).clientTrackingRange(10));
+
+    static final DeferredBlock<CrownBlock> ICE_CROWN = BLOCKS.registerBlock("ice_crown", CrownBlock::new,
+            () -> BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(state -> 12));
+    static final DeferredItem<BlockItem> ICE_CROWN_ITEM = ITEMS.registerItem("ice_crown", props -> new BlockItem(ICE_CROWN.get(),
+            props.useBlockDescriptionPrefix().stacksTo(1).rarity(Rarity.EPIC).equippable(EquipmentSlot.HEAD)));
+    static final Supplier<BlockEntityType<CrownBlock.Memory>> CROWN_ENTITY = BLOCK_ENTITIES.register("ice_crown",
+            () -> new BlockEntityType<>(CrownBlock.Memory::new, Set.of(ICE_CROWN.get())));
+
     static final DeferredItem<TreatItem> MANDARIN = treat("mandarin", 3, 0.4F, false, null,
             () -> new MobEffectInstance(MobEffects.REGENERATION, 60));
     static final DeferredItem<TreatItem> GINGERBREAD = treat("gingerbread", 5, 0.6F, false, null,
@@ -129,7 +166,7 @@ public class WinterTale {
                 .icon(() -> new ItemStack(BIG_TREE.get()))
                 .displayItems((params, output) -> {
                     ALL.forEach(block -> output.accept(new ItemStack(block.get())));
-                    List.of(SLED_ITEM, MANDARIN, GINGERBREAD, OLIVIER, COCOA).forEach(item -> output.accept(new ItemStack(item.get())));
+                    List.of(ICE_CROWN_ITEM, SLED_ITEM, MANDARIN, GINGERBREAD, OLIVIER, COCOA).forEach(item -> output.accept(new ItemStack(item.get())));
                 })
                 .build());
     }
@@ -141,14 +178,23 @@ public class WinterTale {
         ENTITIES.register(modBus);
         TABS.register(modBus);
         ATTACHMENTS.register(modBus);
+        modBus.addListener((EntityAttributeCreationEvent event) ->
+                SNOWMEN.forEach((kind, type) -> event.put(type.get(), SnowmanEntity.attributes(kind))));
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
             Celebration.tick(event.getServer());
             SnowFight.tick();
+            SnowmanFight.tick();
         });
         NeoForge.EVENT_BUS.addListener(SnowFight::onImpact);
+        NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickItem event) -> {
+            if (event.getItemStack().is(Items.SNOWBALL) && event.getEntity() instanceof ServerPlayer player && SnowmanFight.isFrozen(player)) {
+                event.setCanceled(true);
+            }
+        });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
             Celebration.clear();
             SnowFight.clear();
+            SnowmanFight.clear();
         });
         NeoForge.EVENT_BUS.addListener(WinterTale::registerCommands);
     }
@@ -183,6 +229,17 @@ public class WinterTale {
                     Celebration.start(context.getSource().getLevel(), player.blockPosition().above(3));
                     return 1;
                 }));
+        // Rehearsal of the snowman fight from any wave.
+        event.getDispatcher().register(Commands.literal("snowmen")
+                .requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+                .then(Commands.argument("wave", IntegerArgumentType.integer(1, SnowmanFight.LAST_WAVE)).executes(context -> {
+                    String problem = SnowmanFight.start(context.getSource().getLevel(), BlockPos.containing(context.getSource().getPosition()),
+                            IntegerArgumentType.getInteger(context, "wave"));
+                    if (problem != null) {
+                        context.getSource().sendFailure(Component.literal(problem));
+                    }
+                    return problem == null ? 1 : 0;
+                })));
         // Rehearsal of the night visit: stand near a star.
         event.getDispatcher().register(Commands.literal("dedmoroz")
                 .requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))

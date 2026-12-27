@@ -20,6 +20,7 @@
  "block.wintertale.mini_tree": "Little Tree",
  "block.wintertale.mandarins": "Bowl of Mandarins",
  "block.wintertale.snow_fight": "Snow Fight",
+ "block.wintertale.ice_crown": "Crown of the Snow King",
  "block.wintertale.mistletoe": "Mistletoe",
  "block.wintertale.advent_calendar": "Advent Calendar",
  "block.wintertale.ded_moroz": "Ded Moroz",
@@ -31,5 +32,13 @@
  "block.wintertale.gift_gold": "Gold Gift",
  "itemGroup.wintertale": "Winter Tale",
  "entity.wintertale.sled": "Sled",
- "block.wintertale.sled": "Sled"
+ "block.wintertale.sled": "Sled",
+ "block.wintertale.snowman_part": "Snowman",
+ "entity.wintertale.snowman_plain": "Snowman",
+ "entity.wintertale.snowman_quick": "Quick Snowman",
+ "entity.wintertale.snowman_big": "Burly Snowman",
+ "entity.wintertale.snowman_king": "Snow King",
+ "entity.wintertale.snowman_ball": "Snowman Snowball",
+ "entity.wintertale.giant_ball": "Giant Snowball",
+ "entity.wintertale.snowdrift": "Snowdrift"
 }

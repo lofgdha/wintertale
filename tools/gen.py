@@ -188,6 +188,58 @@ e+=[el((0,5.8,-13.2),(16,7.2,-11.8),'ribbon_red'),el((-.6,4,-4.2),(16.6,5,-2.4),
 model('sled',e,'sled_wood')
 ball3=lambda x,y,z,r:sphere((x,y,z),r,'snowball')
 model('snow_fight',[v for x,z in((4,4),(12,4),(4,12),(12,12)) for v in ball3(x,2.8,z,2.8)]+[v for x,z in((8,5),(5.6,9.6),(10.6,9.8)) for v in ball3(x,7,z,2.6)]+ball3(8,10.6,8,2.4)+[el((7.6,11,7.6),(8.4,24,8.4),'bark'),el((8.4,18.4,7.8),(15,23.4,8.2),'ribbon_red'),el((10.4,20,7.7),(12.4,22,8.3),'white_fluff')],'snowball')
+# ---- snowmen: body, head and arm of four kinds, their ball, a snowdrift and the king's crown. The front looks north.
+tex('snowman',lambda x,y:mul(hx('f3f7fb'),(.9 if (x*7+y*11)%13==0 else 1)*random.uniform(.96,1.01))); tex('snow_blue',lambda x,y:mul(hx('d3e4f5'),random.uniform(.95,1.03)))
+tex('coal',lambda x,y:mul(hx('2b2d36'),random.uniform(.85,1.25))); tex('carrot',lambda x,y:mul(hx('f07f22'),.88 if y%4==3 else 1.05)); tex('twig',lambda x,y:mul(hx('6e4a2b'),.8 if (x+y*3)%5==0 else random.uniform(.95,1.1)))
+tex('bucket',lambda x,y:mul(hx('aab2bd'),(.72 if y in(3,12) else 1.08-.05*(x%4)))); tex('scarf_blue',lambda x,y:mul(hx('2f74c9'),1.15 if (x//2+y//2)%2 else .92)); tex('scarf_green',lambda x,y:mul(hx('2c8f55'),1.15 if y%4<2 else .85))
+tex('king_eye',lambda x,y:mix(hx('58d7ff'),(255,255,255),.6 if 4<x<11 and 4<y<11 else 0)); tex('cape',lambda x,y:mix(hx('24407f'),(255,255,255),.7) if (x%8 in(3,4) and y%8 in(3,4)) else mul(hx('24407f'),random.uniform(.92,1.08)))
+tex('ice',lambda x,y:mix(hx('8fd4f7'),(255,255,255),max(0,.75-.16*abs((x+y)%9-4)) if (x+y)%9 in(3,4,5) else .05*(y%4))); emissive('ice',150,16,16)
+def crown(x,y,z,r,k,glow_=9):
+    e=[]; w=1.3*k
+    for a in(0,1):
+        for s_ in(-1,1):
+            box=lambda u0,u1,y0,y1,d,t,g=glow_: el(*((x+u0,y+y0,z+s_*r-d),(x+u1,y+y1,z+s_*r+d)) if a==0 else ((x+s_*r-d,y+y0,z+u0),(x+s_*r+d,y+y1,z+u1)),t,glow=g)
+            e+=[box(-r-w/2,r+w/2,0,2.6*k,w/2,'ice'),box(-r-w/2-.1,r+w/2+.1,-.5*k,.5*k,w/2+.15,'gold',0)]
+            for u,h in((-r*.62,5.2),(0,7.6),(r*.62,5.2)): e+=[box(u-1.1*k,u+1.1*k,2.6*k,h*.66*k,w*.42,'ice'),box(u-.55*k,u+.55*k,h*.66*k,h*k,w*.3,'ice',13)]
+            e.append(box(-.9*k,.9*k,.7*k,2.3*k,w/2+.35,'ornament_blue'))
+    for sx in(-1,1):
+        for sz in(-1,1): e+=[el((x+sx*r-.8*k,y+2*k,z+sz*r-.8*k),(x+sx*r+.8*k,y+6.2*k,z+sz*r+.8*k),'ice',glow=13)]
+    return e
+def blob(y,rx,ry,t='snowman',z=0):
+    """A rounded lump: three crossed boxes, like everything snowy here."""
+    a=.74; o=(0,y-8,0); q=lambda i,j,k:el((8-i,y-j,8+z-k),(8+i,y+j,8+z+k),t,o); return [q(rx,ry*a,rx*a),q(rx*a,ry,rx*a),q(rx*a,ry*a,rx)]
+def dot(x,y,z,s_,t,d=.6,glow_=0): return el((x-s_,y-s_,z-d),(x+s_,y+s_,z+d),t,glow=glow_)
+def scarf(y,r,t,tail=True):
+    e=[el((8-r,y,8-r*.86),(8+r,y+2.2,8+r*.86),t),el((8-r*.86,y+.05,8-r),(8+r*.86,y+2.15,8+r),t)]
+    return e+([el((8+r*.3,y-5,8-r-.7),(8+r*.3+2.4,y+1.4,8-r+.3),t,rot=([8,y,8],'z',-6)),el((8+r*.3,y-5.8,8-r-.6),(8+r*.3+2.4,y-5,8-r+.2),'white_fluff',rot=([8,y,8],'z',-6))] if tail else [])
+def head(r,y,brow=0,smile=True,eye='coal',t='snowman',nose=4.2):
+    f=8-r; e=blob(y,r,r*.92,t)+[dot(8-r*.42,y+r*.2,f,.75,eye,glow_=15 if eye=='king_eye' else 0),dot(8+r*.42,y+r*.2,f,.75,eye,glow_=15 if eye=='king_eye' else 0),el((7.2,y-.9,f-1.4),(8.8,y+.6,f+1),'carrot'),el((7.5,y-.6,f-nose),(8.5,y+.4,f-1.4),'carrot')]
+    for i,u in enumerate((-.5,-.25,0,.25,.5)): e.append(dot(8+u*r,y-r*.42+(abs(u)*2.4 if smile else -abs(u)*2.4)-(0 if smile else -.6),f+.1,.38,'coal',.5))
+    if brow:
+        for s_ in(-1,1): e.append(el((8+s_*r*.42-1.5,y+r*.42,f-.7),(8+s_*r*.42+1.5,y+r*.42+.9,f+.3),'coal' if eye=='coal' else 'ice',rot=([8+s_*r*.42,y+r*.42,f],'z',s_*brow)))
+    return e
+def arm(t,hand,w=.7,length=12): 
+    e=[el((8-w,16-length,8-w),(8+w,16,8+w),t)]
+    if hand=='twigs': return e+[el((8-.4,3,7.6),(8+.4,6.4,8.4),t,rot=([8,6,8],'z',35)),el((8-.4,3,7.6),(8+.4,6.4,8.4),t,rot=([8,6,8],'z',-35)),el((7.6,3.4,7.6),(8.4,7,8.4),t,rot=([8,6.6,8],'x',35))]
+    return e+[el((8-w-.6,16-length,8-w-.6),(8+w+.6,16-length+1.4,8+w+.6),'white_fluff'),el((8-w-.4,16-length-3.6,8-w-.6),(8+w+.4,16-length,8+w+.6),hand),el((8-w-1.4,16-length-1.8,8-.7),(8-w-.3,16-length-.4,8+.7),hand)]
+def hat(y,r,t,pom):
+    return [el((8-r,y,8-r),(8+r,y+1.8,8+r),'white_fluff'),el((8-r+.6,y+1.8,8-r+.6),(8+r-.6,y+4,8+r-.6),t),el((8-r+1.7,y+4,8-r+1.7),(8+r-1.7,y+5.6,8+r-1.7),t)]+sphere((8,y+6.6,8),1.5,pom)
+MEN=[]
+def man(body_,head_,arm_): MEN.extend((body_,head_,arm_))
+man(blob(5.4,6.6,5.6)+blob(13.2,5,4.4)+[dot(8,y,z,.7,'coal') for y,z in((12,3.1),(14.6,3.2),(7.6,1.6))]+scarf(16,4.4,'ribbon_red'),
+ head(4.6,4)+[el((4.4,7.2,4.4),(11.6,8.2,11.6),'bucket'),el((4.8,8.2,4.8),(11.2,13.4,11.2),'bucket'),el((4.6,9,4.6),(11.4,10.2,11.4),'ribbon_red')],arm('twig','twigs'))
+man(blob(5,5.8,5.2)+blob(11,4.4,3.6)+[dot(8,y,z,.65,'coal') for y,z in((10.6,3.7),(6.4,2.3))]+scarf(13,4,'scarf_blue'),
+ head(5,4.2,smile=True,nose=3.4)+hat(7.4,4.8,'scarf_blue','white_fluff'),arm('twig','twigs',.6))
+man(blob(6,9,6.4)+blob(14,7.4,5)+[dot(8,y,z,.9,'coal') for y,z in((11.6,.7),(15,1),(7,-1))]+scarf(17.4,5.4,'scarf_green')+[el((-.6,8.4,.2),(16.6,10.4,15.8),'bark'),el((6.6,8,-.7),(9.4,10.8,.3),'gold')],
+ head(5,4.4,brow=22.5,smile=False)+hat(8,5,'scarf_green','ribbon_red'),arm('snowman','scarf_green',1.7,11))
+man(blob(6,8.6,6.4)+blob(14,6.8,5.2)+[el((-1.4,0,-1.2),(17.4,1.8,17.2),'white_fluff'),dot(8,14.6,1.3,1,'ornament_blue'),dot(8,11.2,1,1,'ornament_blue'),el((.4,10.2,1.2),(15.6,12,14.8),'gold')]
+ +[el((-.4,1.8,12.6),(16.4,18.6,16),'cape'),el((-1.6,1.8,4),(.2,16.4,14),'cape'),el((15.8,1.8,4),(17.6,16.4,14),'cape'),el((-.4,16.6,.6),(16.4,20,15.6),'white_fluff'),el((-1,.6,12.4),(17,2.6,16.8),'white_fluff')],
+ head(5.4,5,brow=22.5,smile=False,eye='king_eye',nose=4.8)+[el((4.4,-1.6,2.2),(11.6,2.6,4.4),'ice'),el((5.4,-4.4,2.4),(10.6,-1.6,4),'ice'),el((6.9,-6.6,2.6),(9.1,-4.4,3.8),'ice')]+crown(8,9.2,8,4.8,.95,11),arm('cape','snow_blue',1.8,11))
+MEN+=[sphere((8,8,8),8,'snowball'),
+ blob(2.4,12,3.2,'snowman')+blob(6,9.6,5.4,'snowman')+blob(10.6,7,4,'snowman')+[el((1,10,2),(5,13,6),'snow_blue'),el((11,8,-1),(15,12,3),'snow_blue'),el((10,11,10),(14.4,14,14),'snow_blue')]]
+for i,e in enumerate(MEN): model(f'snowman_{i}',e,'snowman',ambientocclusion=False)
+model('ice_crown',[el((3,0,3),(13,1.6,13),'snow_blue'),el((4.2,1.6,4.2),(11.8,4.4,11.8),'ice',glow=5),el((3.4,4.4,3.4),(12.6,6.2,12.6),'cape'),el((3,4.2,3),(13,4.9,13),'gold')]+crown(8,6.9,8,3.9,.86),'ice',ambientocclusion=False)
+model('ice_crown_worn',crown(8,11.6,8,7,1.25),'ice',ambientocclusion=False)
 tex('advent',lambda x,y:hx('f2c23c') if x in(0,15) or y in(0,15) else mul(hx('1d5a4a'),random.uniform(.95,1.05)))
 tex('window_shut',lambda x,y:hx('fff3d0') if (x-8)**2+(y-8)**2<9 else mul(hx('c9303c'),1.05 if x<2 or y<2 else .95)); tex('window_open',lambda x,y:mix(hx('ffd76a'),hx('ff9d3c'),y/15))
 for n in range(13):
@@ -297,6 +349,9 @@ reg('wreath','Новогодний венок','Wreath',wall('wreath'),'wreath')
 for n,ru,en in(('tree_star','Звезда на ёлку','Tree Star'),('snow_globe','Снежный шар','Snow Globe'),('candy_cane','Леденец-трость','Candy Cane'),('mini_tree','Маленькая ёлка','Little Tree'),):reg(n,ru,en,{'':variant(n)},n)
 reg('mandarins','Мандарины в миске','Bowl of Mandarins',{f'left={n}':variant('mandarins' if n==5 else f'mandarins_{n}') for n in range(6)},'mandarins')
 reg('snow_fight','Снежная битва','Snow Fight',{'':variant('snow_fight')},'snow_fight')
+js(f'{A}/blockstates/snowman_part.json',{'variants':{f'part={i}':variant(f'snowman_{i}') for i in range(len(MEN))}})
+reg('ice_crown','Корона Снежного короля','Crown of the Snow King',{'':variant('ice_crown')},'ice_crown')
+js(f'{DT}/loot_table/blocks/ice_crown.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:ice_crown','functions':[{'function':'minecraft:copy_components','source':'block_entity','include':['minecraft:lore']}]}]}]})
 js(f'{A}/blockstates/sled.json',{'variants':{'':variant('sled')}})
 reg('mistletoe','Омела','Mistletoe',{'':variant('mistletoe')},'mistletoe')
 reg('advent_calendar','Адвент-календарь','Advent Calendar',{f'facing={d},opened={n}':variant(f'advent_{n}',r) for d,r in ROT.items() for n in range(13)},'advent_4')
@@ -309,7 +364,7 @@ js(f'{DT}/loot_table/blocks/big_tree.json',{'type':'minecraft:block','pools':[{'
 for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)
 # ---- food
 FOOD=dict(sled=('Санки','Sled'),mandarin=('Мандарин','Mandarin'),gingerbread=('Имбирный пряник','Gingerbread'),olivier=('Оливье','Olivier Salad'),cocoa=('Какао с маршмеллоу','Hot Cocoa'))
-for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i],f'entity.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.sled':('Санки','Sled')[i]})
+for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i],f'entity.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.snowman_part':('Снеговик','Snowman')[i],**{f'entity.{ID}.{k}':v[i] for k,v in dict(snowman_plain=('Снеговик','Snowman'),snowman_quick=('Быстрый снеговик','Quick Snowman'),snowman_big=('Крепыш','Burly Snowman'),snowman_king=('Снежный король','Snow King'),snowman_ball=('Снежок снеговика','Snowman Snowball'),giant_ball=('Огромный снежок','Giant Snowball'),snowdrift=('Сугроб','Snowdrift')).items()}})
 def rec(name,n,pat,**key): js(f'{DT}/recipe/{name}.json',{'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':key,'result':{'id':f'{ID}:{name}','count':n}})
 mc=lambda s:'minecraft:'+s
 DYE=dict(red='red_dye',gold='yellow_dye',blue='blue_dye',green='green_dye',silver='light_gray_dye',purple='purple_dye')
@@ -329,6 +384,8 @@ import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from 
 for n,im in icons().items():
     p=f'{A}/textures/item/{n}.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p)
     js(f'{A}/models/item/{n}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'{ID}:item/{n}'}}); js(f'{A}/items/{n}.json',{'model':{'type':'minecraft:model','model':f'{ID}:item/{n}'}})
+# worn and held it is the real crown, in slots it is a sprite
+js(f'{A}/items/ice_crown.json',{'model':{'type':'minecraft:select','property':'minecraft:display_context','cases':[{'when':['gui','ground','fixed'],'model':{'type':'minecraft:model','model':f'{ID}:item/ice_crown'}}],'fallback':{'type':'minecraft:model','model':f'{ID}:block/ice_crown_worn'}}})
 flat=set(icons()); assert flat>=set(NAMES)-{'gift_'+k for k in WRAP} and flat>=set(FOOD),'missing icons: '+str((set(NAMES)|set(FOOD))-flat)
 json.dump({'names':{k:v[0] for k,v in NAMES.items()},'items':ITEMS},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalog.json'),'w'),ensure_ascii=False)
 bad=[(n,e['from'],e['to']) for n,m in M.items() for e in m['elements'] for a in(*e['from'],*e['to']) if not -16<=a<=32]; bad+=[(n,f['uv']) for n,m in M.items() for e in m['elements'] for f in e['faces'].values() if min(f['uv'])<0 or max(f['uv'])>16 or f['uv'][0]>=f['uv'][2] or f['uv'][1]>=f['uv'][3]]

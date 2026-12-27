@@ -45,6 +45,20 @@ final class Rewards {
         return NIGHT.get(random.nextInt(NIGHT.size())).get();
     }
 
+    /** Tops the player's snowballs up to the given number. */
+    static void refillSnowballs(Player player, int upTo) {
+        int have = 0;
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (stack.is(Items.SNOWBALL)) {
+                have += stack.getCount();
+            }
+        }
+        if (have < upTo) {
+            give(player, new ItemStack(Items.SNOWBALL, upTo - have));
+        }
+    }
+
     static void give(Player player, ItemStack stack) {
         if (!player.getInventory().add(stack)) {
             player.drop(stack, false);

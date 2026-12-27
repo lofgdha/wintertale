@@ -1,5 +1,6 @@
 package dev.wintertale.client;
 
+import dev.wintertale.PartBlock;
 import dev.wintertale.WinterTale;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -10,7 +11,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 @Mod(value = WinterTale.MODID, dist = Dist.CLIENT)
 public class WinterTaleClient {
     public WinterTaleClient(IEventBus modBus) {
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
-                event.registerEntityRenderer(WinterTale.SLED.get(), SledRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerEntityRenderer(WinterTale.SLED.get(), SledRenderer::new);
+            WinterTale.SNOWMEN.values().forEach(type -> event.registerEntityRenderer(type.get(), SnowmanRenderer::new));
+            event.registerEntityRenderer(WinterTale.SNOWMAN_BALL.get(), context -> new PartRenderer<>(context, PartBlock.BALL, 0.4F, true));
+            event.registerEntityRenderer(WinterTale.GIANT_BALL.get(), context -> new PartRenderer<>(context, PartBlock.BALL, 1.4F, true));
+            event.registerEntityRenderer(WinterTale.SNOWDRIFT.get(), context -> new PartRenderer<>(context, PartBlock.DRIFT, 1.0F, false));
+        });
     }
 }

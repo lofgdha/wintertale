@@ -20,6 +20,7 @@
  "block.wintertale.mini_tree": "Маленькая ёлка",
  "block.wintertale.mandarins": "Мандарины в миске",
  "block.wintertale.snow_fight": "Снежная битва",
+ "block.wintertale.ice_crown": "Корона Снежного короля",
  "block.wintertale.mistletoe": "Омела",
  "block.wintertale.advent_calendar": "Адвент-календарь",
  "block.wintertale.ded_moroz": "Дед Мороз",
@@ -31,5 +32,13 @@
  "block.wintertale.gift_gold": "Золотой подарок",
  "itemGroup.wintertale": "Зимняя сказка",
  "entity.wintertale.sled": "Санки",
- "block.wintertale.sled": "Санки"
+ "block.wintertale.sled": "Санки",
+ "block.wintertale.snowman_part": "Снеговик",
+ "entity.wintertale.snowman_plain": "Снеговик",
+ "entity.wintertale.snowman_quick": "Быстрый снеговик",
+ "entity.wintertale.snowman_big": "Крепыш",
+ "entity.wintertale.snowman_king": "Снежный король",
+ "entity.wintertale.snowman_ball": "Снежок снеговика",
+ "entity.wintertale.giant_ball": "Огромный снежок",
+ "entity.wintertale.snowdrift": "Сугроб"
 }

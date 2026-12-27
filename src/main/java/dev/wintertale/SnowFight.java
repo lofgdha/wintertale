@@ -51,6 +51,9 @@ final class SnowFight {
                 return "Битва уже идёт!";
             }
         }
+        if (SnowmanFight.isNear(level, center)) {
+            return "Сначала разберитесь со снеговиками!";
+        }
         SnowFight fight = new SnowFight(level, center);
         for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
             if (player.level() == level && !player.isSpectator() && player.blockPosition().closerThan(center, RADIUS)) {
@@ -66,6 +69,10 @@ final class SnowFight {
         return null;
     }
 
+    static boolean isNear(ServerLevel level, BlockPos pos) {
+        return ACTIVE.stream().anyMatch(fight -> fight.level == level && fight.center.closerThan(pos, RADIUS * 2));
+    }
+
     static void clear() {
         ACTIVE.clear();
     }
@@ -75,9 +82,16 @@ final class SnowFight {
     }
 
     static void onImpact(ProjectileImpactEvent event) {
-        if (ACTIVE.isEmpty() || !(event.getProjectile() instanceof ItemSupplier thrown) || !thrown.getItem().is(Items.SNOWBALL)
-                || !(event.getRayTraceResult() instanceof EntityHitResult hit) || !(hit.getEntity() instanceof ServerPlayer target)
-                || !(event.getProjectile().getOwner() instanceof ServerPlayer thrower) || thrower == target) {
+        if (!(event.getProjectile() instanceof ItemSupplier thrown) || !thrown.getItem().is(Items.SNOWBALL)
+                || !(event.getRayTraceResult() instanceof EntityHitResult hit)
+                || !(event.getProjectile().getOwner() instanceof ServerPlayer thrower)) {
+            return;
+        }
+        if (hit.getEntity() instanceof SnowmanEntity snowman) {
+            SnowmanFight.onHit(thrower, snowman, event.getProjectile().getDeltaMovement());
+            return;
+        }
+        if (!(hit.getEntity() instanceof ServerPlayer target) || thrower == target) {
             return;
         }
         for (SnowFight fight : ACTIVE) {
@@ -120,7 +134,7 @@ final class SnowFight {
             }
         } else {
             if ((age - WARM_UP) % REFILL_EVERY == 0) {
-                players.forEach(SnowFight::refill);
+                players.forEach(player -> Rewards.refillSnowballs(player, REFILL_TO));
             }
             if (age % 20 == 0) {
                 showScore();
@@ -131,19 +145,6 @@ final class SnowFight {
         }
         finish(players);
         return true;
-    }
-
-    private static void refill(ServerPlayer player) {
-        int have = 0;
-        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
-            ItemStack stack = player.getInventory().getItem(slot);
-            if (stack.is(Items.SNOWBALL)) {
-                have += stack.getCount();
-            }
-        }
-        if (have < REFILL_TO) {
-            Rewards.give(player, new ItemStack(Items.SNOWBALL, REFILL_TO - have));
-        }
     }
 
     private String table() {

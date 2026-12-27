@@ -1,0 +1,46 @@
+{
+ "variants": {
+  "part=0": {
+   "model": "wintertale:block/snowman_0"
+  },
+  "part=1": {
+   "model": "wintertale:block/snowman_1"
+  },
+  "part=2": {
+   "model": "wintertale:block/snowman_2"
+  },
+  "part=3": {
+   "model": "wintertale:block/snowman_3"
+  },
+  "part=4": {
+   "model": "wintertale:block/snowman_4"
+  },
+  "part=5": {
+   "model": "wintertale:block/snowman_5"
+  },
+  "part=6": {
+   "model": "wintertale:block/snowman_6"
+  },
+  "part=7": {
+   "model": "wintertale:block/snowman_7"
+  },
+  "part=8": {
+   "model": "wintertale:block/snowman_8"
+  },
+  "part=9": {
+   "model": "wintertale:block/snowman_9"
+  },
+  "part=10": {
+   "model": "wintertale:block/snowman_10"
+  },
+  "part=11": {
+   "model": "wintertale:block/snowman_11"
+  },
+  "part=12": {
+   "model": "wintertale:block/snowman_12"
+  },
+  "part=13": {
+   "model": "wintertale:block/snowman_13"
+  }
+ }
+}
