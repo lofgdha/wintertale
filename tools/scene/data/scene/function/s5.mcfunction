@@ -1,5 +1,5 @@
+time set 18000
 gamemode spectator @a
-tp @a 7.5 104 48 180 -28
-gamemode creative @a
-execute as @p at @s run newyear
-schedule function scene:p5 120t
+tp @a 6.5 102.6 12.2 172 8
+execute as @p at @s run dedmoroz
+schedule function scene:p5 60t

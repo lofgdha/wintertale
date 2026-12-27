@@ -687,7 +687,8 @@
      "texture": "#garland_warm_2"
     }
    },
-   "light_emission": 15
+   "light_emission": 15,
+   "shade": false
   },
   {
    "from": [
@@ -849,7 +850,8 @@
      "texture": "#garland_warm_2"
     }
    },
-   "light_emission": 15
+   "light_emission": 15,
+   "shade": false
   },
   {
    "from": [
@@ -1011,7 +1013,8 @@
      "texture": "#garland_warm_2"
     }
    },
-   "light_emission": 15
+   "light_emission": 15,
+   "shade": false
   },
   {
    "from": [
@@ -1173,7 +1176,8 @@
      "texture": "#garland_warm_2"
     }
    },
-   "light_emission": 15
+   "light_emission": 15,
+   "shade": false
   },
   {
    "from": [
@@ -1336,5 +1340,6 @@
     }
    }
   }
- ]
+ ],
+ "ambientocclusion": false
 }

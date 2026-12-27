@@ -1578,7 +1578,8 @@
      "texture": "#star"
     }
    },
-   "light_emission": 12
+   "light_emission": 12,
+   "shade": false
   },
   {
    "from": [

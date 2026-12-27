@@ -32,7 +32,7 @@ tex('ribbon_red',lambda x,y:mul(hx('d21f2f'),1.1-.05*(x%4)))
 tex('bark',lambda x,y:mul(hx('5b3d24'),1+.12*((x*7+y//3)%3-1)))
 tex('white_fluff',noisy(hx('f1f3f4'),.05)); tex('snow',noisy(hx('eef4fa'),.03))
 tex('knit_red',lambda x,y:mul(hx('b81d2a'),1.12 if (x+(y%2))%2 else .92))
-tex('star',lambda x,y:mix(hx('ffd64a'),(255,255,235),max(0,1-math.hypot(x-7.5,y-7.5)/7)))
+tex('star',lambda x,y:mix(hx('ffdb57'),(255,255,240),max(0,1-math.hypot(x-7.5,y-7.5)/9)))
 tex('cane',lambda x,y:hx('d4202e') if (x+y)%6<3 else hx('fbf7f2'))
 tex('bowl',lambda x,y:mul(hx('9b6a3c'),1.1-.1*(y%3)))
 tex('mandarin',lambda x,y:mul(hx('f58a1f'),random.uniform(.92,1.1))); tex('leaf',noisy(hx('3c9a3f')))
@@ -46,20 +46,20 @@ for k,(a,b) in WRAP.items():
     pat=dict(red=lambda x,y:(x%5==2 and y%5==2) or ((x+3)%5==2 and (y+2)%5 in(2,)),green=lambda x,y:(x+y)%6==0,blue=lambda x,y:(x%8==3 and y%8 in(2,3,4)) or (y%8==3 and x%8 in(2,3,4)),gold=lambda x,y:x%4==0)[k]
     tex('wrap_'+k,lambda x,y,a=a,b=b,p=pat:mix(a,b,.75) if p(x,y) else mul(a,random.uniform(.95,1.05))); tex('band_'+k,lambda x,y,b=b:mul(b,1.05-.06*(x%3)))
 # Eight bulbs in a row, two pixels each; animation frames are stacked vertically.
-SETS=dict(color=['ff3b3b','ffc62e','35d06b','3b8dff','ff5fd0','ff8a2b','3fe0e0','a066ff'],warm=['ffd27a']*8)
+SETS=dict(color=['ff3b3b','ffc62e','35d06b','3b8dff','ff5fd0','ff8a2b','3fe0e0','a066ff'],warm=['ffdc8c']*8)
 MODES=((1,None,lambda i,f:True),(2,{'frametime':14,'interpolate':True},lambda i,f:i%2==f),(4,{'frametime':5},lambda i,f:i%4==f))
 def bulbs(cols,on):
     def f(x,y):
         i=x//2; k=1.0 if on(i,y//16) else .3
-        return mix(mul(hx(cols[i]),k),(255,255,255),.55 if k==1 and y%16<4 and x%2==0 else 0)
+        return mix(mul(hx(cols[i]),k),(255,255,255),0 if k<1 else .75 if y%16<5 and x%2==0 else .28)
     return f
 def halo(cols,on):
     """4 x 4 cells of 8 px, one soft spot per bulb in the first eight."""
     def f(x,y):
         i=y%32//8*4+x//8
-        if i>7: return (0,0,0,0)
-        d=math.hypot(x%8-3.5,y%8-3.5)/4.2; a=max(0,1-d)**1.3*(150 if on(i,y//32) else 26)
-        return (*mix(hx(cols[i]),(255,255,255),.15),int(a))
+        # Clear pixels keep their colour: smaller mipmaps would otherwise blend towards black.
+        d=math.hypot(x%8-3.5,y%8-3.5)/4.2; a=0 if i>7 else max(0,1-d)**1.1*(225 if on(i,y//32) else 30)
+        return (*mix(hx(cols[i%8]),(255,255,255),.3),int(a))
     return f
 def emissive(name,level,w,h,anim=None):
     """LabPBR map for shader packs: alpha is the strength of the glow (255 means none)."""
@@ -69,8 +69,8 @@ for s,c in SETS.items():
     for m,(n,an,on) in enumerate(MODES):
         tex(f'garland_{s}_{m}',bulbs(c,on),16,16*n,an); emissive(f'garland_{s}_{m}',250,16,16*n,an); tex(f'glow_{s}_{m}',halo(c,on),32,32*n,an)
 def rays(x,y):
-    dx,dy=x-15.5,y-15.5; d=math.hypot(dx,dy)/16; a=math.atan2(dy,dx); r=max(0,1-d)**1.6*120+max(0,1-d)**1.1*70*max(0,math.cos(5*(a+math.pi/2)))**6
-    return (255,226,130,int(min(190,r)))
+    dx,dy=x-15.5,y-15.5; d=math.hypot(dx,dy)/16; a=math.atan2(dy,dx); r=max(0,1-d)**1.3*210+max(0,1-d)**.9*110*max(0,math.cos(5*(a+math.pi/2)))**6
+    return (255,236,165,int(min(235,r)))
 tex('glow_star',rays,32,32); emissive('star',245,16,16)
 for k in BALL: tex(f'ornament_{k}_s',lambda x,y,k=k:(225,231 if k in('gold','silver') else 60,0,255))
 tex('gold_s',lambda x,y:(200,231,0,255))
@@ -88,7 +88,7 @@ def auto(f,t,face,o=(0,0,0)):
 def el(f,t,tx,o=(0,0,0),uv=None,rot=None,glow=0):
     e={'from':list(f),'to':list(t),'faces':{k:{'uv':uv or auto(f,t,k,o),'texture':'#'+tx} for k in FACES}}
     if rot: e['rotation']={'origin':rot[0],'axis':rot[1],'angle':rot[2]}
-    if glow: e['light_emission']=glow
+    if glow: e['light_emission']=glow; e['shade']=False
     return e
 M={}
 def model(name,els,particle,**k):
@@ -118,7 +118,7 @@ def garland(s,m,n,i):
 SHAPES=[(n,i) for n in range(1,SPAN+1) for i in range(n)]
 for s in SETS:
     for m in range(3):
-        for k,(n,i) in enumerate(SHAPES): model(f'garland_{s}_{m}_{k}',garland(s,m,n,i),'wire')
+        for k,(n,i) in enumerate(SHAPES): model(f'garland_{s}_{m}_{k}',garland(s,m,n,i),'wire',ambientocclusion=False)
 e=[]
 for i in range(12):
     a=i*math.pi/6; x,y=8+5*math.cos(a),8+5*math.sin(a); e.append(el((x-1.7,y-1.7,13.2-.3*(i%2)),(x+1.7,y+1.7,16),'needles'))
@@ -145,7 +145,7 @@ slab(10,.8,False); slab(7.4,1.6,False); slab(4.6,2.5,False); slab(7.4,.7,True); 
 e+=[el((7,0,7),(9,6,9),'gold'),el((5.6,0,5.6),(10.4,1.4,10.4),'gold'),el((6.3,3.6,6.3),(9.7,4.8,9.7),'gold')]
 for a,f in (('north','south'),('east','west')):
     g=((-5,CY-13,8),(21,CY+13,8)) if a=='north' else ((8,CY-13,-5),(8,CY+13,21)); e.append(glow(*g,'glow_star',[0,0,16,16],(a,f)))
-model('tree_star',e,'gold',display={'gui':{'rotation':[0,20,0],'translation':[0,-3.4,0],'scale':[.68]*3}})
+model('tree_star',e,'gold',ambientocclusion=False,display={'gui':{'rotation':[0,20,0],'translation':[0,-3.4,0],'scale':[.68]*3}})
 def gift(k):
     w,b='wrap_'+k,'band_'+k
     return [el((2,0,2),(14,9,14),w),el((1.4,9,1.4),(14.6,12,14.6),w),el((6.8,0,1.8),(9.2,9,14.2),b),el((1.8,0,6.8),(14.2,9,9.2),b),el((6.7,8.9,1.2),(9.3,12.2,14.8),b),el((1.2,8.9,6.7),(14.8,12.2,9.3),b),

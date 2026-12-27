@@ -1,3 +1,5 @@
+time set 18000
 gamemode spectator @a
 tp @a 7.5 104 48 180 -28
-schedule function scene:p6 120t
+execute as @p at @s run newyear
+schedule function scene:p6 330t

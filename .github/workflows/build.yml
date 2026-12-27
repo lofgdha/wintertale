@@ -49,7 +49,7 @@ jobs:
             N=$(grep -o "SHOT [0-9]*" client.log | tail -1 | cut -d' ' -f2)
             if [ -n "$N" ] && [ ! -f shots/$N.jpg ]; then sleep 3; import -window root -quality 88 shots/$N.jpg; fi
             [ $((i % 30)) = 0 ] && import -window root -quality 60 shots/t$i.jpg
-            grep -q "SHOTS DONE" client.log && [ -f shots/6.jpg ] && break
+            grep -q "SHOTS DONE" client.log && [ -f shots/7.jpg ] && break
             pgrep -f runPreview > /dev/null || break
           done
           grep -v Masking client.log | grep -E "ERROR|WARN|Exception|Caused|OpenGL|Vulkan|SHOT|wintertale" | head -150 > shots/log.txt; tail -60 client.log >> shots/log.txt

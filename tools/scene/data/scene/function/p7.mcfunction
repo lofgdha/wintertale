@@ -1,0 +1,2 @@
+say SHOT 7
+say SHOTS DONE

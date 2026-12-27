@@ -9,7 +9,7 @@ fill 9 101 0 11 103 0 minecraft:stone_bricks
 fill 9 105 0 11 107 1 minecraft:bricks
 setblock 10 101 1 minecraft:campfire[facing=south]
 fill 3 102 0 5 104 0 minecraft:light_blue_stained_glass
-fill 4 101 4 11 101 9 minecraft:red_carpet
+fill 4 101 5 11 101 9 minecraft:red_carpet
 setblock 3 101 4 wintertale:big_tree[part=0,lights=1,balls=3]
 setblock 3 102 4 wintertale:big_tree[part=1,lights=1,balls=3]
 setblock 3 103 4 wintertale:big_tree[part=2,lights=1,balls=3]
@@ -43,8 +43,8 @@ setblock 10 105 2 wintertale:wreath[facing=south]
 setblock 9 104 2 wintertale:stocking[facing=south]
 setblock 11 104 2 wintertale:stocking[facing=south]
 setblock 13 103 1 wintertale:advent_calendar[facing=south,opened=5]
-setblock 7 101 3 wintertale:ded_moroz[facing=south]
-setblock 8 101 4 wintertale:snegurochka[facing=south]
+setblock 6 101 3 wintertale:ded_moroz[facing=south]
+setblock 7 101 3 wintertale:snegurochka[facing=south]
 setblock 12 101 2 wintertale:candy_cane
 setblock 2 101 7 wintertale:gift_gold
 setblock 4 101 7 wintertale:gift_red
