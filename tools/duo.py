@@ -35,6 +35,24 @@ time.sleep(12); r=Rcon(); r('function duo:build')
 def gather():
     r('tp Petya 0.5 101 3.2 180 20'); r('tp Masha 3.2 101 0.5 90 20'); time.sleep(2)
     for i in(0,1): focus(i)
+# --- the calendar: both open a window every game day, the painting comes once
+r('fill -3 101 -21 3 105 -21 minecraft:spruce_planks'); r('setblock 0 102 -20 wintertale:advent_calendar[facing=south]')
+def aim(): r('tp Petya -0.4 101 -17.4 facing 0.5 102.5 -19.9'); r('tp Masha 1.4 101 -17.4 facing 0.5 102.5 -19.9')
+r('time set 1000'); aim(); time.sleep(2)
+for i in(0,1): focus(i); x(i,'click',3)
+time.sleep(1); 
+for i in(0,1): x(i,'click',3)
+time.sleep(1); shoot('calendar_same_day')
+for day in range(1,13):
+    r('time add 24000'); time.sleep(.6)
+    for i in((0,1) if day%2 else (1,0)): x(i,'click',3); time.sleep(.7)
+    if day==4: shoot('calendar_mid')
+time.sleep(1.5); shoot('calendar_end')
+logs=[open(n+'.log',errors='replace').read() for n in NAMES]
+for n,l in zip(NAMES,logs): w=re.findall(r'(?:Окошко|\?{6}) (\d+) .. 12',l); log('windows',n,w)
+r('execute as @e[type=item] run tp @s Petya'); time.sleep(2); c=r('clear @a wintertale:photo_painting 0'); log('PASS one painting' if re.search(r'\b1 ',c) else 'FAIL painting count'); r('clear @a')
+r('setblock 0 103 -20 minecraft:air'); r('setblock 0 102 -20 wintertale:photo_painting[facing=south]'); r('tp Petya 0.5 101 -15.5 180 -3'); r('tp Masha 3 101 -13 180 0'); time.sleep(2); shoot('painting')
+r('give Petya wintertale:photo_painting'); time.sleep(1); shoot('painting_item'); r('clear @a'); r('time set 6000')
 # --- players against each other
 gather()
 # The first click only makes the game catch the mouse.

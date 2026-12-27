@@ -65,8 +65,12 @@ public class WinterTale {
     /** Advent calendar progress of a player. */
     static final Supplier<AttachmentType<Integer>> WINDOWS_OPENED = ATTACHMENTS.register("windows_opened",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("value")).copyOnDeath().build());
-    static final Supplier<AttachmentType<Long>> NEXT_WINDOW = ATTACHMENTS.register("next_window",
-            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("value")).copyOnDeath().build());
+    /** The game day on which the player opened the latest window. */
+    static final Supplier<AttachmentType<Long>> WINDOW_DAY = ATTACHMENTS.register("window_day",
+            () -> AttachmentType.builder(() -> -1L).serialize(Codec.LONG.fieldOf("value")).copyOnDeath().build());
+    /** Whether the calendar has already given its only painting; kept in the overworld. */
+    static final Supplier<AttachmentType<Boolean>> PHOTO_GIVEN = ATTACHMENTS.register("photo_given",
+            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("value")).build());
     /** Game time of the last visit of Ded Moroz to a level. */
     static final Supplier<AttachmentType<Long>> LAST_VISIT = ATTACHMENTS.register("last_visit",
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("value")).build());
@@ -134,6 +138,10 @@ public class WinterTale {
             MobCategory.MISC, builder -> builder.noLootTable().noSave().sized(1.2F, 1.2F).clientTrackingRange(6).updateInterval(5));
     public static final Supplier<EntityType<SnowdriftEntity>> SNOWDRIFT = ENTITIES.registerEntityType("snowdrift", SnowdriftEntity::new,
             MobCategory.MISC, builder -> builder.noLootTable().noSave().sized(1.2F, 1.0F).clientTrackingRange(10));
+
+    /** The last window of the calendar. The picture itself is put in by tools/photo.py. */
+    static final DeferredBlock<? extends Block> PHOTO_PAINTING =
+            block("photo_painting", props -> new WallDecorBlock(props, 0, 0, 16, 16), 0, SoundType.WOOD);
 
     static final DeferredBlock<FightSnowBlock> FIGHT_SNOW = BLOCKS.registerBlock("fight_snow", FightSnowBlock::new,
             () -> BlockBehaviour.Properties.of().replaceable().noCollision().instabreak().noOcclusion().noLootTable()
