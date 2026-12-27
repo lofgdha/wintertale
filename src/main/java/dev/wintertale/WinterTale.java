@@ -13,7 +13,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +46,7 @@ public class WinterTale {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MODID);
     static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MODID);
@@ -87,10 +91,18 @@ public class WinterTale {
         block("mandarins", MandarinBowlBlock::new, 0, SoundType.WOOD);
         block("advent_calendar", AdventCalendarBlock::new, 5, SoundType.WOOD);
         block("snegurochka", FigureBlock::new, 0, SoundType.WOOL);
+        block("snow_fight", SnowFightBlock::new, 0, SoundType.SNOW);
     }
 
     static final DeferredBlock<FigureBlock> DED_MOROZ = block("ded_moroz", FigureBlock::new, 5, SoundType.WOOL);
     static final DeferredBlock<MistletoeBlock> MISTLETOE = block("mistletoe", MistletoeBlock::new, 0, SoundType.GRASS);
+
+    /** Never placed: the sled entity borrows its model. */
+    public static final DeferredBlock<Block> SLED_MODEL = BLOCKS.registerBlock("sled", Block::new,
+            () -> BlockBehaviour.Properties.of().noOcclusion().noLootTable());
+    public static final Supplier<EntityType<SledEntity>> SLED = ENTITIES.registerEntityType("sled", SledEntity::new, MobCategory.MISC,
+            builder -> builder.noLootTable().sized(1.3F, 0.55F).eyeHeight(0.55F).clientTrackingRange(10));
+    static final DeferredItem<BoatItem> SLED_ITEM = ITEMS.registerItem("sled", props -> new BoatItem(SLED.get(), props.stacksTo(1)));
 
     static final DeferredItem<TreatItem> MANDARIN = treat("mandarin", 3, 0.4F, false, null,
             () -> new MobEffectInstance(MobEffects.REGENERATION, 60));
@@ -117,7 +129,7 @@ public class WinterTale {
                 .icon(() -> new ItemStack(BIG_TREE.get()))
                 .displayItems((params, output) -> {
                     ALL.forEach(block -> output.accept(new ItemStack(block.get())));
-                    List.of(MANDARIN, GINGERBREAD, OLIVIER, COCOA).forEach(item -> output.accept(new ItemStack(item.get())));
+                    List.of(SLED_ITEM, MANDARIN, GINGERBREAD, OLIVIER, COCOA).forEach(item -> output.accept(new ItemStack(item.get())));
                 })
                 .build());
     }
@@ -126,10 +138,18 @@ public class WinterTale {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        ENTITIES.register(modBus);
         TABS.register(modBus);
         ATTACHMENTS.register(modBus);
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> Celebration.tick(event.getServer()));
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> Celebration.clear());
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
+            Celebration.tick(event.getServer());
+            SnowFight.tick();
+        });
+        NeoForge.EVENT_BUS.addListener(SnowFight::onImpact);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+            Celebration.clear();
+            SnowFight.clear();
+        });
         NeoForge.EVENT_BUS.addListener(WinterTale::registerCommands);
     }
 

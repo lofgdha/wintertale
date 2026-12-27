@@ -126,7 +126,7 @@ if __name__=='__main__':
     font=ImageFont.truetype([f for f in('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',) if os.path.exists(f)][0],21); n=list(C['items']); cw,ch=270,270; cols=4; rows=-(-len(n)//cols); im=Image.new('RGB',(cols*cw,rows*ch+70),(24,64,50)); d=ImageDraw.Draw(im); d.text((24,20),'Зимняя сказка: модели из мода',font=ImageFont.truetype(font.path,30),fill=(250,240,215))
     for i,k in enumerate(n):
         m=C['items'][k]; s=Scene(); w='wall' in m or k in('wreath','stocking','advent_calendar') or 'garland' in k; (s.garland(m.split('_')[1],3,(-1.5,-.35,-.5),(1,0,0),0) if 'garland' in m else s.model(m,(-.5,-.5,-.5),0)); s.lights=[((-1.2,1.6,-2.2),(1.5,1.4,1.25))]
-        tall=k in('mini_tree','tree_star','big_tree','ded_moroz','snegurochka'); e=(-.8,.85,-1.75) if not w else(-.36,.22,-1.7); f=2.2 if tall else 1; at=(0,.42 if tall else -.06 if not w else 0,.1); p=s.render(480,440,[v*(1.95 if tall else 2.3 if 'garland' in m else 1.12)+(.4 if tall and j==1 else 0) for j,v in enumerate(e)],at,33,(.62,.63,.68),bg=None,bloom=.35)
+        tall=k in('mini_tree','tree_star','big_tree','ded_moroz','snegurochka','snow_fight'); e=(-.8,.85,-1.75) if not w else(-.36,.22,-1.7); f=2.2 if tall else 1; at=(0,.42 if tall else -.06 if not w else 0,.1); p=s.render(480,440,[v*(1.95 if tall else 2.3 if 'garland' in m else 1.12)+(.4 if tall and j==1 else 0) for j,v in enumerate(e)],at,33,(.62,.63,.68),bg=None,bloom=.35)
         x,y=i%cols*cw,70+i//cols*ch; im.paste(p,(x+15,y)); t=C['names'][k]; ws=t.split(); ls=[t] if d.textlength(t,font=font)<cw-14 else [' '.join(ws[:-1]),ws[-1]]
         for j,q in enumerate(ls): d.text((x+cw/2,y+212+j*24),q,font=font,fill=(250,240,215),anchor='ma')
     im.save(f'{out}/winter_models.png')

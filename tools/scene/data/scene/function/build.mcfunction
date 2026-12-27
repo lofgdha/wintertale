@@ -91,5 +91,10 @@ setblock 19 102 21 minecraft:white_concrete
 setblock 19 103 21 wintertale:gift_blue
 setblock 21 102 21 minecraft:white_concrete
 setblock 21 103 21 wintertale:gift_gold
+fill 32 100 22 90 100 31 minecraft:snow_block
+fill 44 101 22 60 101 31 minecraft:snow_block
+setblock 8 101 26 wintertale:snow_fight
+setblock 14 107 28 minecraft:spruce_planks
+setblock 14 106 28 wintertale:mistletoe
 schedule function scene:night 5t
 schedule function scene:s1 100t

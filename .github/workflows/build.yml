@@ -48,9 +48,9 @@ jobs:
           for i in $(seq 1 330); do
             sleep 2
             N=$(grep -o "SHOT [0-9]*" client.log | tail -1 | cut -d' ' -f2)
-            if [ -n "$N" ] && [ ! -f shots/$N.jpg ]; then sleep 3; if [ "$N" = 8 ]; then W=$(xdotool search --name Minecraft | tail -1); xdotool windowfocus "$W"; sleep 1; xdotool key e; sleep 2; xdotool mousemove 424 601; sleep 2; fi; import -window root -quality 88 shots/$N.jpg; fi
+            if [ -n "$N" ] && [ ! -f shots/$N.jpg ]; then sleep 3; if [ "$N" = 8 ]; then W=$(xdotool search --name Minecraft | tail -1); xdotool windowfocus "$W"; sleep 1; xdotool key e; sleep 2; xdotool mousemove 424 601; sleep 2; fi; if [ "$N" = 9 ]; then sleep 1; fi; if [ "$N" = 10 ]; then xdotool key F5; sleep 1; xdotool keydown w; sleep 4; fi; import -window root -quality 88 shots/$N.jpg; xdotool keyup w; if [ "$N" = 8 ]; then xdotool key e; fi; fi
             [ $((i % 30)) = 0 ] && import -window root -quality 60 shots/t$i.jpg
-            grep -q "SHOTS DONE" client.log && [ -f shots/8.jpg ] && break
+            grep -q "SHOTS DONE" client.log && [ -f shots/10.jpg ] && break
             pgrep -f runPreview > /dev/null || break
           done
           grep -v Masking client.log | grep -E "ERROR|WARN|Exception|Caused|OpenGL|Vulkan|SHOT|wintertale" | head -150 > shots/log.txt; tail -60 client.log >> shots/log.txt

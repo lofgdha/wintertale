@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "wintertale:item/advent_calendar"
+  "model": "wintertale:block/advent_4"
  }
 }

@@ -1,4 +1,5 @@
 {
+ "item.wintertale.sled": "Санки",
  "item.wintertale.mandarin": "Мандарин",
  "item.wintertale.gingerbread": "Имбирный пряник",
  "item.wintertale.olivier": "Оливье",
@@ -18,6 +19,7 @@
  "block.wintertale.candy_cane": "Леденец-трость",
  "block.wintertale.mini_tree": "Маленькая ёлка",
  "block.wintertale.mandarins": "Мандарины в миске",
+ "block.wintertale.snow_fight": "Снежная битва",
  "block.wintertale.mistletoe": "Омела",
  "block.wintertale.advent_calendar": "Адвент-календарь",
  "block.wintertale.ded_moroz": "Дед Мороз",
@@ -27,5 +29,7 @@
  "block.wintertale.gift_green": "Зелёный подарок",
  "block.wintertale.gift_blue": "Синий подарок",
  "block.wintertale.gift_gold": "Золотой подарок",
- "itemGroup.wintertale": "Зимняя сказка"
+ "itemGroup.wintertale": "Зимняя сказка",
+ "entity.wintertale.sled": "Санки",
+ "block.wintertale.sled": "Санки"
 }

@@ -166,13 +166,28 @@ model('mini_tree',e,'needles',display={'gui':{'rotation':[30,225,0],'translation
 BOWL=[el((3,0,3),(13,1.4,13),'bowl'),el((2,1.4,2),(14,4,3.4),'bowl'),el((2,1.4,12.6),(14,4,14),'bowl'),el((2,1.4,3.4),(3.4,4,12.6),'bowl'),el((12.6,1.4,3.4),(14,4,12.6),'bowl')]
 for n in range(6): model('mandarins' if n==5 else f'mandarins_{n}',BOWL+[v for x,y,z in((5.6,4,5.8),(10.3,4,5.6),(5.8,4,10.4),(10.4,4,10.2),(8,7,8))[:n] for v in sphere((x,y,z),2.2,'mandarin')+[el((x-.4,y+2.1,z-.3),(x+1.4,y+2.5,z+.6),'leaf')]],'bowl')
 # ---- mistletoe, advent calendar, Ded Moroz and Snegurochka
-tex('berry',lambda x,y:mix(hx('f4f6ee'),(255,255,255),.5 if x<6 and y<6 else 0)); tex('mistletoe',lambda x,y:mul(hx('7fae4a'),random.uniform(.85,1.1)))
-e=[el((7.7,12,7.7),(8.3,16,8.3),'ribbon_red'),el((5.6,12.6,7.4),(7.8,14.8,8.6),'ribbon_red',rot=([8,13.6,8],'z',-22.5)),el((8.2,12.6,7.4),(10.4,14.8,8.6),'ribbon_red',rot=([8,13.6,8],'z',22.5))]
-for i in range(8):
-    a=i*math.pi/4; x,z=8+2.4*math.cos(a),8+2.4*math.sin(a); d=1.2 if i%2 else 0
-    e.append(el((x-.9,6.2+d,z-.9),(x+.9,12.4,z+.9),'mistletoe',(x-8,0,z-8)))
-    if i%2==0: e.append(el((x-.7,5+d,z-.7),(x+.7,6.4+d,z+.7),'berry'))
-e+=[el((7,4.6,7),(9,12.6,9),'mistletoe'),el((7.2,3.4,7.2),(8.8,5,8.8),'berry')]; model('mistletoe',e,'mistletoe')
+tex('stem',noisy(hx('5d8a3a'),.08)); tex('berry',lambda x,y:mix(hx('f4f6ee'),(255,255,255),.5 if x<6 and y<6 else 0)); tex('mistletoe',lambda x,y:mul(hx('7fae4a'),random.uniform(.85,1.1)))
+# three sprigs of paired leaves with white berries under a small bow
+e=[el((7.7,13.6,7.7),(8.3,16,8.3),'gold'),el((4.6,12.4,7.5),(7.8,14.4,8.5),'ribbon_red',rot=([8,13.4,8],'z',-22.5)),el((8.2,12.4,7.5),(11.4,14.4,8.5),'ribbon_red',rot=([8,13.4,8],'z',22.5)),el((7.2,12.4,7.2),(8.8,13.8,8.8),'ribbon_red')]
+for ax,ang in(('z',0),('z',45),('z',-45),('x',45),('x',-45)):
+    rot=([8,13,8],ax,ang) if ang else None; L=9 if not ang else 7.4
+    e.append(el((7.75,13-L+2.2,7.75),(8.25,13,8.25),'stem',rot=rot))
+    for i,y in enumerate((13-L+2.4,13-L+4.8)):
+        if ax=='z': w=((4.9,y,7.4),(7.8,y+1.5,8.6)),((8.2,y,7.4),(11.1,y+1.5,8.6))
+        else: w=((7.4,y,4.9),(8.6,y+1.5,7.8)),((7.4,y,8.2),(8.6,y+1.5,11.1))
+        e+=[el(f,t,'mistletoe',rot=rot) for f,t in w]
+    y=13-L; e+=[el((7.4,y+1,7.4),(8.6,y+2.2,8.6),'berry',rot=rot),el((6.7,y+.2,7.5),(7.7,y+1.2,8.5),'berry',rot=rot),el((8.3,y+.2,7.5),(9.3,y+1.2,8.5),'berry',rot=rot)]
+model('mistletoe',e,'mistletoe')
+# ---- sled (drawn for the entity) and the snowball heap that starts a snow fight
+tex('sled_wood',lambda x,y:mul(hx('b9834a'),(.78 if y%4==3 else 1.05)*random.uniform(.95,1.04))); tex('snowball',lambda x,y:mix(hx('dbe7f2'),(255,255,255),max(0,1-math.hypot(x-6,y-6)/8)))
+e=[el((-1,5,-7),(3,6.2,22),'sled_wood'),el((3.6,5,-9),(7.6,6.2,23),'sled_wood'),el((8.4,5,-9),(12.4,6.2,23),'sled_wood'),el((13,5,-7),(17,6.2,22),'sled_wood')]
+for x in(0,14.4):
+    e+=[el((x,0,-8),(x+1.6,1.4,24),'ribbon_red'),el((x+.1,.6,-11),(x+1.5,2,-7),'ribbon_red',rot=([8,1,-8],'x',-22.5)),el((x+.1,2,-13),(x+1.5,6.6,-11.6),'ribbon_red')]
+    e+=[el((x+.2,1.4,z),(x+1.4,5,z+1.4),'bark') for z in(-4,7,18)]
+e+=[el((0,5.8,-13.2),(16,7.2,-11.8),'ribbon_red'),el((-.6,4,-4.2),(16.6,5,-2.4),'bark'),el((-.6,4,17.8),(16.6,5,19.6),'bark'),el((2,6.2,-3),(14,7,18),'knit_red'),el((-1,6.2,21),(17,11,22.4),'sled_wood'),el((3,8,22.4),(13,10,22.8),'gold')]
+model('sled',e,'sled_wood')
+ball3=lambda x,y,z,r:sphere((x,y,z),r,'snowball')
+model('snow_fight',[v for x,z in((4,4),(12,4),(4,12),(12,12)) for v in ball3(x,2.8,z,2.8)]+[v for x,z in((8,5),(5.6,9.6),(10.6,9.8)) for v in ball3(x,7,z,2.6)]+ball3(8,10.6,8,2.4)+[el((7.6,11,7.6),(8.4,24,8.4),'bark'),el((8.4,18.4,7.8),(15,23.4,8.2),'ribbon_red'),el((10.4,20,7.7),(12.4,22,8.3),'white_fluff')],'snowball')
 tex('advent',lambda x,y:hx('f2c23c') if x in(0,15) or y in(0,15) else mul(hx('1d5a4a'),random.uniform(.95,1.05)))
 tex('window_shut',lambda x,y:hx('fff3d0') if (x-8)**2+(y-8)**2<9 else mul(hx('c9303c'),1.05 if x<2 or y<2 else .95)); tex('window_open',lambda x,y:mix(hx('ffd76a'),hx('ff9d3c'),y/15))
 for n in range(13):
@@ -281,6 +296,8 @@ for s,ru,en in(('color','Разноцветная гирлянда','Colorful Ga
 reg('wreath','Новогодний венок','Wreath',wall('wreath'),'wreath'); reg('stocking','Носок для подарков','Stocking',wall('stocking'),'stocking')
 for n,ru,en in(('tree_star','Звезда на ёлку','Tree Star'),('snow_globe','Снежный шар','Snow Globe'),('candy_cane','Леденец-трость','Candy Cane'),('mini_tree','Маленькая ёлка','Little Tree'),):reg(n,ru,en,{'':variant(n)},n)
 reg('mandarins','Мандарины в миске','Bowl of Mandarins',{f'left={n}':variant('mandarins' if n==5 else f'mandarins_{n}') for n in range(6)},'mandarins')
+reg('snow_fight','Снежная битва','Snow Fight',{'':variant('snow_fight')},'snow_fight')
+js(f'{A}/blockstates/sled.json',{'variants':{'':variant('sled')}})
 reg('mistletoe','Омела','Mistletoe',{'':variant('mistletoe')},'mistletoe')
 reg('advent_calendar','Адвент-календарь','Advent Calendar',{f'facing={d},opened={n}':variant(f'advent_{n}',r) for d,r in ROT.items() for n in range(13)},'advent_4')
 for n,ru,en in(('ded_moroz','Дед Мороз','Ded Moroz'),('snegurochka','Снегурочка','Snegurochka')): reg(n,ru,en,{f'facing={d}':variant(n,r) for d,r in ROT.items()},n)
@@ -291,8 +308,8 @@ js(f'{A}/blockstates/big_tree.json',{'multipart':[{'when':{'part':str(p)},'apply
 js(f'{DT}/loot_table/blocks/big_tree.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:big_tree'}],'conditions':[{'condition':'minecraft:block_state_property','block':f'{ID}:big_tree','properties':{'part':'0'}}]}]})
 for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)
 # ---- food
-FOOD=dict(mandarin=('Мандарин','Mandarin'),gingerbread=('Имбирный пряник','Gingerbread'),olivier=('Оливье','Olivier Salad'),cocoa=('Какао с маршмеллоу','Hot Cocoa'))
-for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i]})
+FOOD=dict(sled=('Санки','Sled'),mandarin=('Мандарин','Mandarin'),gingerbread=('Имбирный пряник','Gingerbread'),olivier=('Оливье','Olivier Salad'),cocoa=('Какао с маршмеллоу','Hot Cocoa'))
+for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i],f'entity.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.sled':('Санки','Sled')[i]})
 def rec(name,n,pat,**key): js(f'{DT}/recipe/{name}.json',{'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':key,'result':{'id':f'{ID}:{name}','count':n}})
 mc=lambda s:'minecraft:'+s
 DYE=dict(red='red_dye',gold='yellow_dye',blue='blue_dye',green='green_dye',silver='light_gray_dye',purple='purple_dye')
@@ -302,6 +319,7 @@ rec('wreath',1,['LLL','LRL','LLL'],L=mc('spruce_leaves'),R=mc('red_dye')); rec('
 rec('tree_star',1,[' N ','NGN',' N '],N=mc('gold_ingot'),G=mc('glowstone')); rec('snow_globe',1,[' G ','GSG','PPP'],G=mc('glass'),S=mc('snow_block'),P=mc('spruce_planks'))
 rec('candy_cane',2,['SS','SR','S '],S=mc('sugar'),R=mc('red_dye')); rec('big_tree',1,[' L ','LLL','LSL'],L=mc('spruce_leaves'),S=mc('spruce_log')); rec('mini_tree',1,['T','P'],T=mc('spruce_sapling'),P=mc('flower_pot')); rec('mandarins',1,['MMM','MBM'],M=ID+':mandarin',B=mc('bowl')); rec('mandarin',2,['OA'],O=mc('orange_dye'),A=mc('apple'))
 rec('gingerbread',4,['WCW',' S '],W=mc('wheat'),C=mc('cocoa_beans'),S=mc('sugar')); rec('olivier',1,['PCE',' B '],P=mc('baked_potato'),C=mc('carrot'),E=mc('egg'),B=mc('bowl')); rec('cocoa',1,['CSC',' M '],C=mc('cocoa_beans'),S=mc('sugar'),M=mc('milk_bucket'))
+rec('sled',1,['PPP','SRS'],P=mc('spruce_planks'),S=mc('stick'),R=mc('red_wool')); rec('snow_fight',1,[' R ','BBB','BBB'],R=mc('red_wool'),B=mc('snowball'))
 rec('mistletoe',1,['R','L','B'],R=mc('red_dye'),L=mc('oak_leaves'),B=mc('bone_meal')); rec('advent_calendar',1,['PPP','GCG','PPP'],P=mc('spruce_planks'),G=mc('gold_nugget'),C=mc('chest'))
 rec('ded_moroz',1,[' W ','RSR','RRR'],W=mc('white_wool'),R=mc('red_wool'),S=mc('snow_block')); rec('snegurochka',1,[' W ','BSB','BBB'],W=mc('white_wool'),B=mc('light_blue_wool'),S=mc('snow_block'))
 js(f'{DT}/loot_table/blocks/mandarins.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:alternatives','children':[{'type':'minecraft:item','name':f'{ID}:mandarins','conditions':[{'condition':'minecraft:block_state_property','block':f'{ID}:mandarins','properties':{'left':'5'}}]},{'type':'minecraft:item','name':'minecraft:bowl'}]}]}]})

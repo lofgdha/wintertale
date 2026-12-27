@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "wintertale:item/advent_calendar"
+  "layer0": "wintertale:item/snow_fight"
  }
 }

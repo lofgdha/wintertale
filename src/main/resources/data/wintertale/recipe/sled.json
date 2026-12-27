@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP",
+  "SRS"
+ ],
+ "key": {
+  "P": "minecraft:spruce_planks",
+  "S": "minecraft:stick",
+  "R": "minecraft:red_wool"
+ },
+ "result": {
+  "id": "wintertale:sled",
+  "count": 1
+ }
+}

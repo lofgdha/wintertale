@@ -1,4 +1,5 @@
 {
+ "item.wintertale.sled": "Sled",
  "item.wintertale.mandarin": "Mandarin",
  "item.wintertale.gingerbread": "Gingerbread",
  "item.wintertale.olivier": "Olivier Salad",
@@ -18,6 +19,7 @@
  "block.wintertale.candy_cane": "Candy Cane",
  "block.wintertale.mini_tree": "Little Tree",
  "block.wintertale.mandarins": "Bowl of Mandarins",
+ "block.wintertale.snow_fight": "Snow Fight",
  "block.wintertale.mistletoe": "Mistletoe",
  "block.wintertale.advent_calendar": "Advent Calendar",
  "block.wintertale.ded_moroz": "Ded Moroz",
@@ -27,5 +29,7 @@
  "block.wintertale.gift_green": "Green Gift",
  "block.wintertale.gift_blue": "Blue Gift",
  "block.wintertale.gift_gold": "Gold Gift",
- "itemGroup.wintertale": "Winter Tale"
+ "itemGroup.wintertale": "Winter Tale",
+ "entity.wintertale.sled": "Sled",
+ "block.wintertale.sled": "Sled"
 }

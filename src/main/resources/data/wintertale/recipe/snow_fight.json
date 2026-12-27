@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " R ",
+  "BBB",
+  "BBB"
+ ],
+ "key": {
+  "R": "minecraft:red_wool",
+  "B": "minecraft:snowball"
+ },
+ "result": {
+  "id": "wintertale:snow_fight",
+  "count": 1
+ }
+}
