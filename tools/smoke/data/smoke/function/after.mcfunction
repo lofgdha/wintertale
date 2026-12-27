@@ -28,5 +28,4 @@ execute if entity @e[type=item,nbt={Item:{id:"minecraft:diamond"}}] run say PASS
 execute unless entity @e[type=item,nbt={Item:{id:"minecraft:diamond"}}] run say FAIL broken gift gives its content
 execute if entity @e[type=item,nbt={Item:{id:"wintertale:ice_crown",components:{"minecraft:lore":["Petya"]}}}] run say PASS crown keeps the names
 execute unless entity @e[type=item,nbt={Item:{id:"wintertale:ice_crown",components:{"minecraft:lore":["Petya"]}}}] run say FAIL crown keeps the names
-say SMOKE DONE
-stop
+schedule function smoke:melt 260t

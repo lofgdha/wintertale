@@ -3,6 +3,7 @@ package dev.wintertale;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -71,6 +75,10 @@ final class SnowmanFight {
     private static final int FROST = 130;
     private static final int GLOW_AFTER = 45 * 20;
     private static final int MAX_HELPERS = 3;
+    private static final int SNOW_RADIUS = 20;
+    private static final int SNOW_HEIGHT = 12;
+    /** Columns covered per tick: the snow reaches the edge in about ten seconds. */
+    private static final int SNOW_PER_TICK = 6;
 
     private static final Identifier FROZEN = Identifier.fromNamespaceAndPath(WinterTale.MODID, "frozen");
     private static final AttributeModifier STUCK = new AttributeModifier(FROZEN, -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -98,11 +106,15 @@ final class SnowmanFight {
     private int waveAge;
     private int waveHits = 1;
     private int sinceSwing;
+    private final List<BlockPos> bare;
+    private int covered;
+    private int age;
 
     private SnowmanFight(ServerLevel level, BlockPos center, int wave) {
         this.level = level;
         this.center = center.immutable();
         this.wave = wave;
+        this.bare = columns(level.getRandom());
         this.bar = new ServerBossEvent(Mth.createInsecureUUID(level.getRandom()), Component.empty(),
                 BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
     }
@@ -135,6 +147,11 @@ final class SnowmanFight {
 
     static boolean isNear(ServerLevel level, BlockPos pos) {
         return ACTIVE.stream().anyMatch(fight -> fight.level == level && fight.center.closerThan(pos, RADIUS * 2));
+    }
+
+    /** Whether a fight still keeps the snow at this spot. */
+    static boolean isSnowing(ServerLevel level, BlockPos pos) {
+        return ACTIVE.stream().anyMatch(fight -> fight.level == level && fight.center.closerThan(pos, SNOW_RADIUS * 2));
     }
 
     static void clear() {
@@ -368,6 +385,7 @@ final class SnowmanFight {
             return true;
         }
         sinceSwing++;
+        snowfall(present);
         if (pause > 0) {
             if (pause % 20 == 0) {
                 Component text = Component.literal("Волна " + (wave + 1) + " «" + WAVES.get(wave).name() + "» через " + pause / 20)
@@ -411,9 +429,44 @@ final class SnowmanFight {
                 relocate(snowman);
             }
         }
-        if (isKingAngry() && waveAge % 4 == 0) {
-            for (ServerPlayer player : present) {
-                level.sendParticles(player, ParticleTypes.SNOWFLAKE, false, false, player.getX(), player.getY() + 3, player.getZ(), 12, 6, 2, 6, 0.1);
+    }
+
+    /** Offsets around the heap from near to far, with a ragged edge. */
+    private static List<BlockPos> columns(RandomSource random) {
+        Map<BlockPos, Double> order = new HashMap<>();
+        for (int x = -SNOW_RADIUS; x <= SNOW_RADIUS; x++) {
+            for (int z = -SNOW_RADIUS; z <= SNOW_RADIUS; z++) {
+                double distance = Math.sqrt(x * x + z * z) + random.nextDouble() * 3;
+                if (distance <= SNOW_RADIUS) {
+                    order.put(new BlockPos(x, 0, z), distance);
+                }
+            }
+        }
+        return order.entrySet().stream().sorted(Map.Entry.comparingByValue()).map(Map.Entry::getKey).toList();
+    }
+
+    /** Snow falls harder with every wave, and its cover spreads from the heap. Only open ground is covered, never rooms. */
+    private void snowfall(List<ServerPlayer> present) {
+        for (int i = 0; i < SNOW_PER_TICK && covered < bare.size(); i++) {
+            BlockPos column = center.offset(bare.get(covered++));
+            if (!level.isLoaded(column)) {
+                continue;
+            }
+            BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column);
+            BlockState snow = WinterTale.FIGHT_SNOW.get().defaultBlockState();
+            if (Math.abs(top.getY() - center.getY()) <= SNOW_HEIGHT && level.getBlockState(top).isAir() && snow.canSurvive(level, top)) {
+                level.setBlock(top, snow, Block.UPDATE_CLIENTS);
+            }
+        }
+        if (age++ % 4 != 0) {
+            return;
+        }
+        boolean storm = king != null && pause == 0;
+        int flakes = storm ? isKingAngry() ? 110 : 80 : 30 + 10 * wave;
+        for (ServerPlayer player : present) {
+            if (level.canSeeSky(player.blockPosition().above())) {
+                level.sendParticles(player, ParticleTypes.SNOWFLAKE, false, false, player.getX(), player.getY() + 5, player.getZ(),
+                        flakes, 8, 2.5, 8, storm ? 0.12 : 0.02);
             }
         }
     }

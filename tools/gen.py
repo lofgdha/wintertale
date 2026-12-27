@@ -350,6 +350,8 @@ for n,ru,en in(('tree_star','Звезда на ёлку','Tree Star'),('snow_glo
 reg('mandarins','Мандарины в миске','Bowl of Mandarins',{f'left={n}':variant('mandarins' if n==5 else f'mandarins_{n}') for n in range(6)},'mandarins')
 reg('snow_fight','Снежная битва','Snow Fight',{'':variant('snow_fight')},'snow_fight')
 js(f'{A}/blockstates/snowman_part.json',{'variants':{f'part={i}':variant(f'snowman_{i}') for i in range(len(MEN))}})
+js(f'{A}/blockstates/fight_snow.json',{'variants':{'':{'model':'minecraft:block/snow_height2'}}})
+js(f'{ROOT}/data/minecraft/tags/block/snow.json',{'values':[f'{ID}:fight_snow']})
 reg('ice_crown','Корона Снежного короля','Crown of the Snow King',{'':variant('ice_crown')},'ice_crown')
 js(f'{DT}/loot_table/blocks/ice_crown.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:ice_crown','functions':[{'function':'minecraft:copy_components','source':'block_entity','include':['minecraft:lore']}]}]}]})
 js(f'{A}/blockstates/sled.json',{'variants':{'':variant('sled')}})
@@ -364,7 +366,7 @@ js(f'{DT}/loot_table/blocks/big_tree.json',{'type':'minecraft:block','pools':[{'
 for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)
 # ---- food
 FOOD=dict(sled=('Санки','Sled'),mandarin=('Мандарин','Mandarin'),gingerbread=('Имбирный пряник','Gingerbread'),olivier=('Оливье','Olivier Salad'),cocoa=('Какао с маршмеллоу','Hot Cocoa'))
-for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i],f'entity.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.snowman_part':('Снеговик','Snowman')[i],**{f'entity.{ID}.{k}':v[i] for k,v in dict(snowman_plain=('Снеговик','Snowman'),snowman_quick=('Быстрый снеговик','Quick Snowman'),snowman_big=('Крепыш','Burly Snowman'),snowman_king=('Снежный король','Snow King'),snowman_ball=('Снежок снеговика','Snowman Snowball'),giant_ball=('Огромный снежок','Giant Snowball'),snowdrift=('Сугроб','Snowdrift')).items()}})
+for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i],f'entity.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.fight_snow':('Снег битвы','Battle Snow')[i],f'block.{ID}.snowman_part':('Снеговик','Snowman')[i],**{f'entity.{ID}.{k}':v[i] for k,v in dict(snowman_plain=('Снеговик','Snowman'),snowman_quick=('Быстрый снеговик','Quick Snowman'),snowman_big=('Крепыш','Burly Snowman'),snowman_king=('Снежный король','Snow King'),snowman_ball=('Снежок снеговика','Snowman Snowball'),giant_ball=('Огромный снежок','Giant Snowball'),snowdrift=('Сугроб','Snowdrift')).items()}})
 def rec(name,n,pat,**key): js(f'{DT}/recipe/{name}.json',{'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':key,'result':{'id':f'{ID}:{name}','count':n}})
 mc=lambda s:'minecraft:'+s
 DYE=dict(red='red_dye',gold='yellow_dye',blue='blue_dye',green='green_dye',silver='light_gray_dye',purple='purple_dye')

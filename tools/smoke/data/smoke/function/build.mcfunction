@@ -43,4 +43,9 @@ summon wintertale:snowman_plain 20 201 20
 summon wintertale:snowman_quick 22 201 20
 summon wintertale:snowman_big 24 201 20
 summon wintertale:snowman_king 27 201 20
+setblock 18 200 3 minecraft:stone
+setblock 18 201 3 wintertale:fight_snow
+setblock 20 200 3 minecraft:stone
+setblock 20 201 3 minecraft:snow
+execute unless block 18 201 3 wintertale:fight_snow run say FAIL battle snow placed
 schedule function smoke:check 20t

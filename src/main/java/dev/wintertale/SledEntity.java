@@ -43,7 +43,7 @@ public final class SledEntity extends AbstractBoat {
     }
 
     private static boolean isSnowy(BlockState state) {
-        return state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.POWDER_SNOW)
+        return state.is(Blocks.SNOW) || state.is(WinterTale.FIGHT_SNOW.get()) || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.POWDER_SNOW)
                 || state.is(Blocks.ICE) || state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE);
     }
 

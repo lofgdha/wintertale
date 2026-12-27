@@ -34,6 +34,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -133,6 +134,10 @@ public class WinterTale {
             MobCategory.MISC, builder -> builder.noLootTable().noSave().sized(1.2F, 1.2F).clientTrackingRange(6).updateInterval(5));
     public static final Supplier<EntityType<SnowdriftEntity>> SNOWDRIFT = ENTITIES.registerEntityType("snowdrift", SnowdriftEntity::new,
             MobCategory.MISC, builder -> builder.noLootTable().noSave().sized(1.2F, 1.0F).clientTrackingRange(10));
+
+    static final DeferredBlock<FightSnowBlock> FIGHT_SNOW = BLOCKS.registerBlock("fight_snow", FightSnowBlock::new,
+            () -> BlockBehaviour.Properties.of().replaceable().noCollision().instabreak().noOcclusion().noLootTable()
+                    .sound(SoundType.SNOW).pushReaction(PushReaction.DESTROY));
 
     static final DeferredBlock<CrownBlock> ICE_CROWN = BLOCKS.registerBlock("ice_crown", CrownBlock::new,
             () -> BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(state -> 12));
