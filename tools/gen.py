@@ -353,7 +353,7 @@ js(f'{A}/blockstates/snowman_part.json',{'variants':{f'part={i}':variant(f'snowm
 js(f'{A}/blockstates/fight_snow.json',{'variants':{'':{'model':'minecraft:block/snow_height2'}}})
 js(f'{ROOT}/data/minecraft/tags/block/snow.json',{'values':[f'{ID}:fight_snow']})
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import photo
-pic=photo.drawn(); photo.texture(pic).save(f'{A}/textures/block/photo.png'); js(f'{A}/models/block/photo_painting.json',photo.model(*pic.size))
+pic=photo.drawn(); photo.texture(pic).save(f'{A}/textures/block/photo.png'); M['photo_painting']=photo.model(*pic.size); js(f'{A}/models/block/photo_painting.json',M['photo_painting'])
 reg('photo_painting','Наша картина','Our Painting',wall('photo_painting'),'photo_painting')
 reg('ice_crown','Корона Снежного короля','Crown of the Snow King',{'':variant('ice_crown')},'ice_crown')
 js(f'{DT}/loot_table/blocks/ice_crown.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:ice_crown','functions':[{'function':'minecraft:copy_components','source':'block_entity','include':['minecraft:lore']}]}]}]})
@@ -395,3 +395,4 @@ flat=set(icons()); assert flat>=set(NAMES)-{'gift_'+k for k in WRAP} and flat>=s
 json.dump({'names':{k:v[0] for k,v in NAMES.items()},'items':ITEMS},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalog.json'),'w'),ensure_ascii=False)
 bad=[(n,e['from'],e['to']) for n,m in M.items() for e in m['elements'] for a in(*e['from'],*e['to']) if not -16<=a<=32]; bad+=[(n,f['uv']) for n,m in M.items() for e in m['elements'] for f in e['faces'].values() if min(f['uv'])<0 or max(f['uv'])>16 or f['uv'][0]>=f['uv'][2] or f['uv'][1]>=f['uv'][3]]
 print(len(NAMES),'blocks',len(M),'models; bad:',bad[:5])
+assert not bad

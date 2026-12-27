@@ -84,7 +84,7 @@ jobs:
           (DISPLAY=:11 bash ./gradlew runDuoPetya > Petya.log 2>&1 || true) &
           sleep 15
           (DISPLAY=:12 bash ./gradlew runDuoMasha > Masha.log 2>&1 || true) &
-          timeout 1500 python3 tools/duo.py 2>&1 | tee shots/report.txt || true
+          ONLY=$(git log -1 --format=%B | grep -oP '(?<=only: )\w+') timeout 1500 python3 tools/duo.py 2>&1 | tee shots/report.txt || true
           grep -v Masking server.log | tail -400 > shots/server.txt; for P in Petya Masha; do grep -v Masking $P.log | grep -E "ERROR|WARN|Exception|Caused|CHAT" | tail -120 > shots/$P.txt; done
       - name: Keep the pictures
         run: cd shots && git init -q -b duo && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -q -m "Two players" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" duo

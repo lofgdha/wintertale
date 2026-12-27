@@ -3,7 +3,7 @@ As a script it puts a photo into a finished jar, so that the photo itself never 
 python3 tools/photo.py photo.jpg in.jar out.jar ["Caption"]"""
 import json,math,random,sys,zipfile,io
 from PIL import Image,ImageDraw,ImageFilter,ImageOps
-ID='wintertale'; SIDE=512; LONG=44; FRAME=2; MODEL=f'assets/{ID}/models/block/photo_painting.json'; TEXTURE=f'assets/{ID}/textures/block/photo.png'
+ID='wintertale'; SIDE=512; LONG=43; FRAME=2; MODEL=f'assets/{ID}/models/block/photo_painting.json'; TEXTURE=f'assets/{ID}/textures/block/photo.png'
 def model(width,height):
     """A framed picture on one block of wall, up to three blocks long, keeping the proportions of the photo."""
     k=LONG/max(width,height); w,h=width*k/2,height*k/2; r=lambda v:round(v,3)
