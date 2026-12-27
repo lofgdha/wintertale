@@ -1,0 +1,199 @@
+{
+ "variants": {
+  "facing=north,opened=0": {
+   "model": "wintertale:block/advent_0"
+  },
+  "facing=north,opened=1": {
+   "model": "wintertale:block/advent_1"
+  },
+  "facing=north,opened=2": {
+   "model": "wintertale:block/advent_2"
+  },
+  "facing=north,opened=3": {
+   "model": "wintertale:block/advent_3"
+  },
+  "facing=north,opened=4": {
+   "model": "wintertale:block/advent_4"
+  },
+  "facing=north,opened=5": {
+   "model": "wintertale:block/advent_5"
+  },
+  "facing=north,opened=6": {
+   "model": "wintertale:block/advent_6"
+  },
+  "facing=north,opened=7": {
+   "model": "wintertale:block/advent_7"
+  },
+  "facing=north,opened=8": {
+   "model": "wintertale:block/advent_8"
+  },
+  "facing=north,opened=9": {
+   "model": "wintertale:block/advent_9"
+  },
+  "facing=north,opened=10": {
+   "model": "wintertale:block/advent_10"
+  },
+  "facing=north,opened=11": {
+   "model": "wintertale:block/advent_11"
+  },
+  "facing=north,opened=12": {
+   "model": "wintertale:block/advent_12"
+  },
+  "facing=east,opened=0": {
+   "model": "wintertale:block/advent_0",
+   "y": 90
+  },
+  "facing=east,opened=1": {
+   "model": "wintertale:block/advent_1",
+   "y": 90
+  },
+  "facing=east,opened=2": {
+   "model": "wintertale:block/advent_2",
+   "y": 90
+  },
+  "facing=east,opened=3": {
+   "model": "wintertale:block/advent_3",
+   "y": 90
+  },
+  "facing=east,opened=4": {
+   "model": "wintertale:block/advent_4",
+   "y": 90
+  },
+  "facing=east,opened=5": {
+   "model": "wintertale:block/advent_5",
+   "y": 90
+  },
+  "facing=east,opened=6": {
+   "model": "wintertale:block/advent_6",
+   "y": 90
+  },
+  "facing=east,opened=7": {
+   "model": "wintertale:block/advent_7",
+   "y": 90
+  },
+  "facing=east,opened=8": {
+   "model": "wintertale:block/advent_8",
+   "y": 90
+  },
+  "facing=east,opened=9": {
+   "model": "wintertale:block/advent_9",
+   "y": 90
+  },
+  "facing=east,opened=10": {
+   "model": "wintertale:block/advent_10",
+   "y": 90
+  },
+  "facing=east,opened=11": {
+   "model": "wintertale:block/advent_11",
+   "y": 90
+  },
+  "facing=east,opened=12": {
+   "model": "wintertale:block/advent_12",
+   "y": 90
+  },
+  "facing=south,opened=0": {
+   "model": "wintertale:block/advent_0",
+   "y": 180
+  },
+  "facing=south,opened=1": {
+   "model": "wintertale:block/advent_1",
+   "y": 180
+  },
+  "facing=south,opened=2": {
+   "model": "wintertale:block/advent_2",
+   "y": 180
+  },
+  "facing=south,opened=3": {
+   "model": "wintertale:block/advent_3",
+   "y": 180
+  },
+  "facing=south,opened=4": {
+   "model": "wintertale:block/advent_4",
+   "y": 180
+  },
+  "facing=south,opened=5": {
+   "model": "wintertale:block/advent_5",
+   "y": 180
+  },
+  "facing=south,opened=6": {
+   "model": "wintertale:block/advent_6",
+   "y": 180
+  },
+  "facing=south,opened=7": {
+   "model": "wintertale:block/advent_7",
+   "y": 180
+  },
+  "facing=south,opened=8": {
+   "model": "wintertale:block/advent_8",
+   "y": 180
+  },
+  "facing=south,opened=9": {
+   "model": "wintertale:block/advent_9",
+   "y": 180
+  },
+  "facing=south,opened=10": {
+   "model": "wintertale:block/advent_10",
+   "y": 180
+  },
+  "facing=south,opened=11": {
+   "model": "wintertale:block/advent_11",
+   "y": 180
+  },
+  "facing=south,opened=12": {
+   "model": "wintertale:block/advent_12",
+   "y": 180
+  },
+  "facing=west,opened=0": {
+   "model": "wintertale:block/advent_0",
+   "y": 270
+  },
+  "facing=west,opened=1": {
+   "model": "wintertale:block/advent_1",
+   "y": 270
+  },
+  "facing=west,opened=2": {
+   "model": "wintertale:block/advent_2",
+   "y": 270
+  },
+  "facing=west,opened=3": {
+   "model": "wintertale:block/advent_3",
+   "y": 270
+  },
+  "facing=west,opened=4": {
+   "model": "wintertale:block/advent_4",
+   "y": 270
+  },
+  "facing=west,opened=5": {
+   "model": "wintertale:block/advent_5",
+   "y": 270
+  },
+  "facing=west,opened=6": {
+   "model": "wintertale:block/advent_6",
+   "y": 270
+  },
+  "facing=west,opened=7": {
+   "model": "wintertale:block/advent_7",
+   "y": 270
+  },
+  "facing=west,opened=8": {
+   "model": "wintertale:block/advent_8",
+   "y": 270
+  },
+  "facing=west,opened=9": {
+   "model": "wintertale:block/advent_9",
+   "y": 270
+  },
+  "facing=west,opened=10": {
+   "model": "wintertale:block/advent_10",
+   "y": 270
+  },
+  "facing=west,opened=11": {
+   "model": "wintertale:block/advent_11",
+   "y": 270
+  },
+  "facing=west,opened=12": {
+   "model": "wintertale:block/advent_12",
+   "y": 270
+  }
+ }
+}

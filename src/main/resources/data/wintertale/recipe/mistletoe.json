@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "R",
+  "L",
+  "B"
+ ],
+ "key": {
+  "R": "minecraft:red_dye",
+  "L": "minecraft:oak_leaves",
+  "B": "minecraft:bone_meal"
+ },
+ "result": {
+  "id": "wintertale:mistletoe",
+  "count": 1
+ }
+}

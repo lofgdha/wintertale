@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PCE",
+  " B "
+ ],
+ "key": {
+  "P": "minecraft:baked_potato",
+  "C": "minecraft:carrot",
+  "E": "minecraft:egg",
+  "B": "minecraft:bowl"
+ },
+ "result": {
+  "id": "wintertale:olivier",
+  "count": 1
+ }
+}

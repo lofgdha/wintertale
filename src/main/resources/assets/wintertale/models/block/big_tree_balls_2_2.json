@@ -40,15 +40,6 @@
      ],
      "texture": "#ornament_blue"
     },
-    "east": {
-     "uv": [
-      6.056,
-      6.056,
-      9.944,
-      9.944
-     ],
-     "texture": "#ornament_blue"
-    },
     "west": {
      "uv": [
       6.056,
@@ -100,15 +91,6 @@
      "texture": "#ornament_blue"
     },
     "south": {
-     "uv": [
-      6.056,
-      5.3,
-      9.944,
-      10.7
-     ],
-     "texture": "#ornament_blue"
-    },
-    "east": {
      "uv": [
       6.056,
       5.3,
@@ -176,15 +158,6 @@
      ],
      "texture": "#ornament_blue"
     },
-    "east": {
-     "uv": [
-      5.3,
-      6.056,
-      10.7,
-      9.944
-     ],
-     "texture": "#ornament_blue"
-    },
     "west": {
      "uv": [
       5.3,
@@ -244,15 +217,6 @@
      ],
      "texture": "#gold"
     },
-    "east": {
-     "uv": [
-      7.663,
-      10.835,
-      10.063,
-      11.835
-     ],
-     "texture": "#gold"
-    },
     "west": {
      "uv": [
       5.937,
@@ -303,25 +267,7 @@
      ],
      "texture": "#ornament_silver"
     },
-    "south": {
-     "uv": [
-      5.3,
-      6.056,
-      10.7,
-      9.944
-     ],
-     "texture": "#ornament_silver"
-    },
     "east": {
-     "uv": [
-      6.056,
-      6.056,
-      9.944,
-      9.944
-     ],
-     "texture": "#ornament_silver"
-    },
-    "west": {
      "uv": [
       6.056,
       6.056,
@@ -371,25 +317,7 @@
      ],
      "texture": "#ornament_silver"
     },
-    "south": {
-     "uv": [
-      6.056,
-      5.3,
-      9.944,
-      10.7
-     ],
-     "texture": "#ornament_silver"
-    },
     "east": {
-     "uv": [
-      6.056,
-      5.3,
-      9.944,
-      10.7
-     ],
-     "texture": "#ornament_silver"
-    },
-    "west": {
      "uv": [
       6.056,
       5.3,
@@ -439,25 +367,7 @@
      ],
      "texture": "#ornament_silver"
     },
-    "south": {
-     "uv": [
-      6.056,
-      6.056,
-      9.944,
-      9.944
-     ],
-     "texture": "#ornament_silver"
-    },
     "east": {
-     "uv": [
-      5.3,
-      6.056,
-      10.7,
-      9.944
-     ],
-     "texture": "#ornament_silver"
-    },
-    "west": {
      "uv": [
       5.3,
       6.056,
@@ -507,29 +417,11 @@
      ],
      "texture": "#gold"
     },
-    "south": {
-     "uv": [
-      13.6,
-      10.835,
-      16,
-      11.835
-     ],
-     "texture": "#gold"
-    },
     "east": {
      "uv": [
       4.031,
       10.835,
       6.431,
-      11.835
-     ],
-     "texture": "#gold"
-    },
-    "west": {
-     "uv": [
-      9.569,
-      10.835,
-      11.969,
       11.835
      ],
      "texture": "#gold"
@@ -566,15 +458,6 @@
     24.038441467589397
    ],
    "faces": {
-    "north": {
-     "uv": [
-      5.3,
-      6.056,
-      10.7,
-      9.944
-     ],
-     "texture": "#ornament_red"
-    },
     "south": {
      "uv": [
       5.3,
@@ -585,15 +468,6 @@
      "texture": "#ornament_red"
     },
     "east": {
-     "uv": [
-      6.056,
-      6.056,
-      9.944,
-      9.944
-     ],
-     "texture": "#ornament_red"
-    },
-    "west": {
      "uv": [
       6.056,
       6.056,
@@ -634,15 +508,6 @@
     24.038441467589397
    ],
    "faces": {
-    "north": {
-     "uv": [
-      6.056,
-      5.3,
-      9.944,
-      10.7
-     ],
-     "texture": "#ornament_red"
-    },
     "south": {
      "uv": [
       6.056,
@@ -653,15 +518,6 @@
      "texture": "#ornament_red"
     },
     "east": {
-     "uv": [
-      6.056,
-      5.3,
-      9.944,
-      10.7
-     ],
-     "texture": "#ornament_red"
-    },
-    "west": {
      "uv": [
       6.056,
       5.3,
@@ -702,15 +558,6 @@
     24.794441467589397
    ],
    "faces": {
-    "north": {
-     "uv": [
-      6.056,
-      6.056,
-      9.944,
-      9.944
-     ],
-     "texture": "#ornament_red"
-    },
     "south": {
      "uv": [
       6.056,
@@ -721,15 +568,6 @@
      "texture": "#ornament_red"
     },
     "east": {
-     "uv": [
-      5.3,
-      6.056,
-      10.7,
-      9.944
-     ],
-     "texture": "#ornament_red"
-    },
-    "west": {
      "uv": [
       5.3,
       6.056,
@@ -770,15 +608,6 @@
     23.294441467589397
    ],
    "faces": {
-    "north": {
-     "uv": [
-      13.6,
-      10.835,
-      16,
-      11.835
-     ],
-     "texture": "#gold"
-    },
     "south": {
      "uv": [
       13.6,
@@ -793,15 +622,6 @@
       8.706,
       10.835,
       11.106,
-      11.835
-     ],
-     "texture": "#gold"
-    },
-    "west": {
-     "uv": [
-      4.894,
-      10.835,
-      7.294,
       11.835
      ],
      "texture": "#gold"
@@ -847,25 +667,7 @@
      ],
      "texture": "#ornament_green"
     },
-    "south": {
-     "uv": [
-      5.3,
-      6.056,
-      10.7,
-      9.944
-     ],
-     "texture": "#ornament_green"
-    },
     "east": {
-     "uv": [
-      6.056,
-      6.056,
-      9.944,
-      9.944
-     ],
-     "texture": "#ornament_green"
-    },
-    "west": {
      "uv": [
       6.056,
       6.056,
@@ -915,25 +717,7 @@
      ],
      "texture": "#ornament_green"
     },
-    "south": {
-     "uv": [
-      6.056,
-      5.3,
-      9.944,
-      10.7
-     ],
-     "texture": "#ornament_green"
-    },
     "east": {
-     "uv": [
-      6.056,
-      5.3,
-      9.944,
-      10.7
-     ],
-     "texture": "#ornament_green"
-    },
-    "west": {
      "uv": [
       6.056,
       5.3,
@@ -983,25 +767,7 @@
      ],
      "texture": "#ornament_green"
     },
-    "south": {
-     "uv": [
-      6.056,
-      6.056,
-      9.944,
-      9.944
-     ],
-     "texture": "#ornament_green"
-    },
     "east": {
-     "uv": [
-      5.3,
-      6.056,
-      10.7,
-      9.944
-     ],
-     "texture": "#ornament_green"
-    },
-    "west": {
      "uv": [
       5.3,
       6.056,
@@ -1051,29 +817,11 @@
      ],
      "texture": "#gold"
     },
-    "south": {
-     "uv": [
-      7.816,
-      15.0,
-      10.216,
-      16
-     ],
-     "texture": "#gold"
-    },
     "east": {
      "uv": [
       3.158,
       15.0,
       5.558,
-      16
-     ],
-     "texture": "#gold"
-    },
-    "west": {
-     "uv": [
-      10.442,
-      15.0,
-      12.842,
       16
      ],
      "texture": "#gold"
@@ -1110,15 +858,6 @@
     22.302328336273032
    ],
    "faces": {
-    "north": {
-     "uv": [
-      5.3,
-      6.056,
-      10.7,
-      9.944
-     ],
-     "texture": "#ornament_purple"
-    },
     "south": {
      "uv": [
       5.3,
@@ -1178,15 +917,6 @@
     22.302328336273032
    ],
    "faces": {
-    "north": {
-     "uv": [
-      6.056,
-      5.3,
-      9.944,
-      10.7
-     ],
-     "texture": "#ornament_purple"
-    },
     "south": {
      "uv": [
       6.056,
@@ -1246,15 +976,6 @@
     23.058328336273032
    ],
    "faces": {
-    "north": {
-     "uv": [
-      6.056,
-      6.056,
-      9.944,
-      9.944
-     ],
-     "texture": "#ornament_purple"
-    },
     "south": {
      "uv": [
       6.056,
@@ -1314,15 +1035,6 @@
     21.558328336273032
    ],
    "faces": {
-    "north": {
-     "uv": [
-      7.816,
-      15.0,
-      10.216,
-      16
-     ],
-     "texture": "#gold"
-    },
     "south": {
      "uv": [
       5.784,

@@ -20,6 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 final class StarBlock extends FloorDecorBlock {
     static final int MOOD_NEEDED = 60;
     private static final int RADIUS = 10;
+    private static final int PERIOD = 100;
 
     StarBlock(Properties properties) {
         super(properties, 2, 16);
@@ -57,7 +58,18 @@ final class StarBlock extends FloorDecorBlock {
         }
     }
 
-    private static int mood(Level level, BlockPos center) {
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        level.scheduleTick(pos, this, PERIOD);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        level.scheduleTick(pos, this, PERIOD);
+        NightGuest.consider(level, pos, random);
+    }
+
+    static int mood(Level level, BlockPos center) {
         Map<Block, Integer> kinds = new HashMap<>();
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, -RADIUS * 2, -RADIUS), center.offset(RADIUS, RADIUS, RADIUS))) {
             if (level.getBlockState(pos).getBlock() instanceof Festive festive) {

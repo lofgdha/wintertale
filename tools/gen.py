@@ -163,7 +163,45 @@ for i,(r,y) in enumerate(((6.4,7),(5.4,11),(4.3,15),(3.2,19),(2,23))):
         x,z=8-sx*r*.98,8+sz*r*.6; e.append(el((x-.4,y+.9,z-.4),(x+.4,y+1.7,z+.4),'star',glow=15))
 e+=[el((7.4,26.6,7.4),(8.6,30.6,8.6),'star',glow=15),el((6,27.9,7.4),(10,29.3,8.6),'star',glow=15),el((7.4,27.9,6),(8.6,29.3,10),'star',glow=15)]
 model('mini_tree',e,'needles',display={'gui':{'rotation':[30,225,0],'translation':[0,-3.2,0],'scale':[.4]*3},'fixed':{'rotation':[0,0,0],'translation':[0,-3,0],'scale':[.4]*3}})
-model('mandarins',[el((3,0,3),(13,1.4,13),'bowl'),el((2,1.4,2),(14,4,3.4),'bowl'),el((2,1.4,12.6),(14,4,14),'bowl'),el((2,1.4,3.4),(3.4,4,12.6),'bowl'),el((12.6,1.4,3.4),(14,4,12.6),'bowl')]+[v for x,y,z in((5.6,4,5.8),(10.3,4,5.6),(5.8,4,10.4),(10.4,4,10.2),(8,7,8)) for v in sphere((x,y,z),2.2,'mandarin')+[el((x-.4,y+2.1,z-.3),(x+1.4,y+2.5,z+.6),'leaf')]],'mandarin')
+BOWL=[el((3,0,3),(13,1.4,13),'bowl'),el((2,1.4,2),(14,4,3.4),'bowl'),el((2,1.4,12.6),(14,4,14),'bowl'),el((2,1.4,3.4),(3.4,4,12.6),'bowl'),el((12.6,1.4,3.4),(14,4,12.6),'bowl')]
+for n in range(6): model('mandarins' if n==5 else f'mandarins_{n}',BOWL+[v for x,y,z in((5.6,4,5.8),(10.3,4,5.6),(5.8,4,10.4),(10.4,4,10.2),(8,7,8))[:n] for v in sphere((x,y,z),2.2,'mandarin')+[el((x-.4,y+2.1,z-.3),(x+1.4,y+2.5,z+.6),'leaf')]],'bowl')
+# ---- mistletoe, advent calendar, Ded Moroz and Snegurochka
+tex('berry',lambda x,y:mix(hx('f4f6ee'),(255,255,255),.5 if x<6 and y<6 else 0)); tex('mistletoe',lambda x,y:mul(hx('7fae4a'),random.uniform(.85,1.1)))
+e=[el((7.7,12,7.7),(8.3,16,8.3),'ribbon_red'),el((5.6,12.6,7.4),(7.8,14.8,8.6),'ribbon_red',rot=([8,13.6,8],'z',-22.5)),el((8.2,12.6,7.4),(10.4,14.8,8.6),'ribbon_red',rot=([8,13.6,8],'z',22.5))]
+for i in range(8):
+    a=i*math.pi/4; x,z=8+2.4*math.cos(a),8+2.4*math.sin(a); d=1.2 if i%2 else 0
+    e.append(el((x-.9,6.2+d,z-.9),(x+.9,12.4,z+.9),'mistletoe',(x-8,0,z-8)))
+    if i%2==0: e.append(el((x-.7,5+d,z-.7),(x+.7,6.4+d,z+.7),'berry'))
+e+=[el((7,4.6,7),(9,12.6,9),'mistletoe'),el((7.2,3.4,7.2),(8.8,5,8.8),'berry')]; model('mistletoe',e,'mistletoe')
+tex('advent',lambda x,y:hx('f2c23c') if x in(0,15) or y in(0,15) else mul(hx('1d5a4a'),random.uniform(.95,1.05)))
+tex('window_shut',lambda x,y:hx('fff3d0') if (x-8)**2+(y-8)**2<9 else mul(hx('c9303c'),1.05 if x<2 or y<2 else .95)); tex('window_open',lambda x,y:mix(hx('ffd76a'),hx('ff9d3c'),y/15))
+for n in range(13):
+    e=[el((1,1,14.4),(15,14,16),'advent'),el((.4,14,13.8),(15.6,15.2,16),'roof'),el((2.6,15.2,14),(13.4,16,16),'snow')]
+    for i in range(12):
+        x,y=12.4-i%4*3.2,10.6-i//4*3.9
+        if i<n: e+=[glow((x-1.1,y-1.3,14.3),(x+1.1,y+1.3,14.3),'window_open',[0,0,16,16],('north',)),el((x+1.1,y-1.3,12.4),(x+1.4,y+1.3,14.4),'window_shut')]
+        else: e.append(el((x-1.1,y-1.3,14),(x+1.1,y+1.3,14.5),'window_shut'))
+    model(f'advent_{n}',e,'advent')
+for n,c in(('coat_red','b81f2c'),('coat_blue','3b86cf')): tex(n,lambda x,y,c=hx(c):mix(c,(255,255,255),.75) if (x%8 in(3,4) and y%8 in(2,5)) or (x%8 in(2,5) and y%8 in(3,4)) else mul(c,random.uniform(.94,1.05)))
+tex('skin',noisy(hx('f0bf9b'),.03)); tex('hair',noisy(hx('e6c06a'),.06)); tex('sack',noisy(hx('a3702f'),.08)); tex('mitten',noisy(hx('2f8f4e'),.05)); tex('boot',noisy(hx('e8e4da'),.05))
+def face(cheek):
+    def f(x,y):
+        c=hx('f0bf9b')
+        if y in(6,7) and x in(4,5,10,11): return hx('2b3a55') if x in(5,10) else (255,255,255)
+        if y in(8,9,10) and x in(2,3,12,13): return mix(c,hx('e5646a'),cheek)
+        return hx('c0404a') if y==11 and 6<=x<=9 else c
+    return f
+tex('face',face(.6))
+def figure(coat,old):
+    e=[el((5,0,5.4),(7.8,3,10),'boot'),el((8.2,0,5.4),(11,3,10),'boot'),el((3,2,3.4),(13,3.6,12.6),'white_fluff'),el((3.4,3.6,3.8),(12.6,9,12.2),coat),el((4.2,9,4.6),(11.8,16.4,11.4),coat),el((7.2,3.6,3.5),(8.8,16.4,4.7),'white_fluff'),el((4,8.8,4.4),(12,10,11.6),'white_fluff' if not old else 'gold')]
+    for x0,x1,s in((1.8,4.4,1),(11.6,14.2,-1)): e+=[el((x0,9.6,6),(x1,16,10),coat),el((x0-.2,8.6,5.8),(x1+.2,9.8,10.2),'white_fluff'),el((x0+.1,6.6,6.2),(x1-.1,8.6,9.8),'mitten')]
+    h=el((4.6,16.4,4.8),(11.4,22.6,11.2),'skin'); h['faces']['north']={'uv':[0,0,16,16],'texture':'#face'}; e.append(h)
+    e+=[el((4.2,22,4.4),(11.8,23.8,11.6),'white_fluff'),el((4.8,23.8,5),(11.2,26.4,11),coat),el((6,26.4,6.2),(10,27.6,9.8),'white_fluff')]
+    if old: e+=[el((4.6,13.4,3.9),(11.4,18.2,5.2),'white_fluff'),el((5.6,10.4,3.7),(10.4,13.4,5),'white_fluff'),el((6,18,4.2),(10,18.9,5),'white_fluff'),el((7.4,18.6,4),(8.6,19.7,5),'mandarin'),el((2.2,0,4.4),(3.2,25,5.4),'gold'),el((1.4,25,4),(4,27.6,5.8),'star',glow=12),el((8,6,11.6),(14.6,15,16.8),'sack'),el((9.6,15,12.8),(13,16.6,15.6),'ribbon_red')]
+    else: e+=[el((10.6,9,3.9),(12,18.5,5.3),'hair'),el((10.4,8,3.7),(12.2,9.2,5.5),'ribbon_red'),el((4.4,17,5),(5,22,11.6),'hair'),el((11,17,5),(11.6,22,11.6),'hair'),el((4.6,17,11),(11.4,22,11.7),'hair')]
+    return e
+BIG={'gui':{'rotation':[12,160,0],'translation':[0,-3.4,0],'scale':[.5]*3}}
+model('ded_moroz',figure('coat_red',True),'coat_red',display=BIG); model('snegurochka',figure('coat_blue',False),'coat_blue',display=BIG)
 # ---- the big tree: five blocks tall, three wide, drawn as 16-sided tiers and sliced into one model per block
 def spikes(x,y):
     c=mul(hx(random.choice(['2a6e40','347d49','1f5a35','45935a'])),1); return c if y<5 or (x*5+3)%7+4>y-(x%3) else (0,0,0,0)
@@ -203,15 +241,15 @@ for ti,(b,R,h) in enumerate(TIERS):
             lift=.015*(k%8); put(part,y0,side(k*22.5,r,(0,y0-lift,-r*TAN),(r,y1+lift,r*TAN),'needles',('out','up')+(('down',) if i==0 else ())))
     for k in range(16):
         r=R+.35; put(part,b,side(k*22.5,r,(r-.1,b-2.6,-r*TAN),(r,b+1.6,r*TAN),'needles_fringe',('out','back'),uv=[0,0,min(16,max(4,round(2*r*TAN))),11]))
-        if k%2==ti%2: w=max(.8,R*.075); put(part,b,side(k*22.5,r,(R*.55,b-.9,-w),(R+1.7,b+.5,w),'needles'))
+        if k%2==ti%2: w=max(.8,R*.075); put(part,b,side(k*22.5,r,(R*.55,b-.9,-w),(R+1.7,b+.5,w),'needles',('out','up','edge')))
 for p in range(PARTS): model(f'big_tree_{p}',part[p],'needles',ambientocclusion=False)
 # the spiral: one step per side of the 16-gon, so every piece lies flat against the needles
 def spiral(s,m):
     t=f'garland_{s}_{m}'; out=[[] for _ in range(PARTS)]; y=12.5; k=0; n=0
     while y<77:
-        r=max(surface(y),radius(y-2.2),radius(y))+.9; L=r*TAN; put(out,y,side(k*22.5%360,r,(r-.5,y-.35,-L-.1),(r+.1,y+.65,L+.1),'wire'))
+        r=max(surface(y),radius(y-2.2),radius(y))+.9; L=r*TAN; put(out,y,side(k*22.5%360,r,(r-.5,y-.35,-L-.1),(r+.1,y+.65,L+.1),'wire',('out','up')))
         if r>9 or k%2==0:
-            u=n%8; n+=1; put(out,y,side(k*22.5%360,r,(r-.8,y-2.2,-.95),(r+1,y+.2,.95),t,uv=[u*2,0,u*2+2,8],glow_=15))
+            u=n%8; n+=1; put(out,y,side(k*22.5%360,r,(r-.8,y-2.2,-.95),(r+1,y+.2,.95),t,('out','edge','down'),uv=[u*2,0,u*2+2,8],glow_=15))
             e=side(k*22.5%360,r,(r+.25,y-4.6,-3.4),(r+.25,y+2.4,3.4),f'glow_{s}_{m}',('out',),uv=[u%4*4,u//4*4,u%4*4+4,u//4*4+4],glow_=15); e['shade']=False; put(out,y,e)
         k+=1; y+=.62
     return out
@@ -224,7 +262,9 @@ def balls(layer):
         n=max(1,round(R/6.2)); size=2.7 if ti<4 else 2.1
         for i in range(n):
             a=(i+layer/3)*2*math.pi/n+ti*.9; r=R-.4; y=b-2.4; x,z=8+r*math.cos(a),8+r*math.sin(a)
-            for e in sphere((x,y,z),size,'ornament_'+cols[(i*2+ti+layer*3)%6])+cap(x,y+size*.95,z,0): put(out,b-1,e)
+            hidden={'west' if x>8 else 'east' if abs(x-8)>abs(z-8) else '','north' if z>8 else 'south' if abs(z-8)>abs(x-8) else ''}
+            for e in sphere((x,y,z),size,'ornament_'+cols[(i*2+ti+layer*3)%6])+cap(x,y+size*.95,z,0):
+                e['faces']={k:v for k,v in e['faces'].items() if k not in hidden}; put(out,b-1,e)
     return out
 for l in range(3):
     for p,es in enumerate(balls(l)): model(f'big_tree_balls_{l}_{p}',es,'gold',ambientocclusion=False)
@@ -251,14 +291,31 @@ RU=dict(red='Красный',gold='Золотой',blue='Синий',green='Зе
 for k in BALL: reg('ornament_'+k,RU[k]+' ёлочный шар',k.title()+' Ornament',{**wall(f'ornament_{k}_wall'),'facing=down':variant(f'ornament_{k}_ceiling'),'facing=up':variant(f'ornament_{k}_floor')},f'ornament_{k}_ceiling')
 for s,ru,en in(('color','Разноцветная гирлянда','Colorful Garland'),('warm','Тёплая гирлянда','Warm Garland')): reg('garland_'+s,ru,en,{f'facing={d},mode={m},shape={k}':variant(f'garland_{s}_{m}_{k}',r) for d,r in ROT.items() for m in range(3) for k in range(len(SHAPES))},f'garland_{s}_0_0')
 reg('wreath','Новогодний венок','Wreath',wall('wreath'),'wreath'); reg('stocking','Носок для подарков','Stocking',wall('stocking'),'stocking')
-for n,ru,en in(('tree_star','Звезда на ёлку','Tree Star'),('snow_globe','Снежный шар','Snow Globe'),('candy_cane','Леденец-трость','Candy Cane'),('mini_tree','Маленькая ёлка','Little Tree'),('mandarins','Мандарины','Mandarins')): reg(n,ru,en,{'':variant(n)},n)
+for n,ru,en in(('tree_star','Звезда на ёлку','Tree Star'),('snow_globe','Снежный шар','Snow Globe'),('candy_cane','Леденец-трость','Candy Cane'),('mini_tree','Маленькая ёлка','Little Tree'),):reg(n,ru,en,{'':variant(n)},n)
+reg('mandarins','Мандарины в миске','Bowl of Mandarins',{f'left={n}':variant('mandarins' if n==5 else f'mandarins_{n}') for n in range(6)},'mandarins')
+reg('mistletoe','Омела','Mistletoe',{'':variant('mistletoe')},'mistletoe')
+reg('advent_calendar','Адвент-календарь','Advent Calendar',{f'facing={d},opened={n}':variant(f'advent_{n}',r) for d,r in ROT.items() for n in range(13)},'advent_4')
+for n,ru,en in(('ded_moroz','Дед Мороз','Ded Moroz'),('snegurochka','Снегурочка','Snegurochka')): reg(n,ru,en,{f'facing={d}':variant(n,r) for d,r in ROT.items()},n)
 reg('big_tree','Большая новогодняя ёлка','Big New Year Tree',{},'big_tree_item'); names3=[(s,m) for s in SETS for m in range(3)]
 js(f'{A}/blockstates/big_tree.json',{'multipart':[{'when':{'part':str(p)},'apply':variant(f'big_tree_{p}')} for p in range(PARTS)]
  +[{'when':{'part':str(p),'lights':str(i+1)},'apply':variant(f'big_tree_lights_{s}_{m}_{p}')} for i,(s,m) in enumerate(names3) for p in range(PARTS)]
  +[{'when':{'part':str(p),'balls':'|'.join(map(str,range(l+1,4)))},'apply':variant(f'big_tree_balls_{l}_{p}')} for l in range(3) for p in range(PARTS) if M[f'big_tree_balls_{l}_{p}']['elements']]})
 js(f'{DT}/loot_table/blocks/big_tree.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:big_tree'}],'conditions':[{'condition':'minecraft:block_state_property','block':f'{ID}:big_tree','properties':{'part':'0'}}]}]})
 for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)
-for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i]})
+# ---- food: 16 x 16 pictures drawn as text
+PIC=dict(mandarin=dict(names=('Мандарин','Mandarin'),pal=dict(o='f58a1f',O='ffab4a',d='d96f12',g='3c9a3f',G='2c7a35'),rows='................|................|.........gg.....|.......Gggg.....|......GG........|.....ddddd......|...ddooooodd....|..dooOOoooood...|..doOOoooooodd..|.dooOooooooood..|.dooooooooooodd.|.doooooooooood..|..dooooooooodd..|...ddoooooodd...|.....dddddd.....|................'),
+gingerbread=dict(names=('Имбирный пряник','Gingerbread'),pal=dict(b='a8622c',B='c07a3c',w='fff6e6',r='d3202c',k='3a2010'),rows='................|.....bbbbbb.....|....bBBBBBBb....|....bBkBBkBb....|....bBBBBBBb....|.....bBwwBb.....|.bbb..bBBb..bbb.|bBBBbbBrrBbbBBBb|bwBBBBBBBBBBBBwb|.bbbbBBrrBBbbbb.|....bBBBBBBb....|....bBBrrBBb....|...bBBBbbBBBb...|..bBBBb..bBBBb..|..bwwBb..bBwwb..|...bbb....bbb...'),
+olivier=dict(names=('Оливье','Olivier Salad'),pal=dict(p='dfe6ee',P='aebccb',y='f6e27a',g='6cb04a',w='fbf7e8',r='ee7f5a'),rows='................|................|................|......wgw.......|....wywrwgw.....|...ygwwygwwyr...|..wrwgyrwywgwy..|.gwywwgwwrwywgw.|PppppppppppppppP|.PpppppppppppPP.|.PppppppppppppP.|..PppppppppppP..|...PPppppppPP...|.....PPPPPP.....|................|................'),
+cocoa=dict(names=('Какао с маршмеллоу','Hot Cocoa'),pal=dict(m='c9303c',M='e2555f',d='96202b',c='5a3218',w='fff8ef',s='c9d3dc'),rows='................|.....s...s......|......s...s.....|.....s...s......|................|...wwcwwcwc.....|..mccwwccwwcm...|..mMmmmmmmmmmdd.|..mMmmwwmmmmd.d.|..mMmwmmwmmmd.d.|..mMmmwwmmmmd.d.|..mMmmmmmmmmdd..|..mMmmmmmmmmd...|...mmmmmmmmd....|....dddddddd....|................'))
+FOOD={}
+for n,d in PIC.items():
+    im=Image.new('RGBA',(16,16)); rows=d['rows'].split('|'); assert len(rows)==16 and all(len(r)==16 for r in rows),n
+    for y,r in enumerate(rows):
+        for x,ch in enumerate(r):
+            if ch!='.': im.putpixel((x,y),(*hx(d['pal'][ch]),255))
+    p=f'{A}/textures/item/{n}.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p)
+    js(f'{A}/models/item/{n}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'{ID}:item/{n}'}}); js(f'{A}/items/{n}.json',{'model':{'type':'minecraft:model','model':f'{ID}:item/{n}'}}); FOOD[n]=d['names']
+for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i]})
 def rec(name,n,pat,**key): js(f'{DT}/recipe/{name}.json',{'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':key,'result':{'id':f'{ID}:{name}','count':n}})
 mc=lambda s:'minecraft:'+s
 DYE=dict(red='red_dye',gold='yellow_dye',blue='blue_dye',green='green_dye',silver='light_gray_dye',purple='purple_dye')
@@ -266,7 +323,11 @@ for k,d in DYE.items(): rec('ornament_'+k,4,[' N ','GDG',' G '],N=mc('gold_nugge
 rec('garland_color',4,['SSS','RGB'],S=mc('string'),R=mc('red_dye'),G=mc('glowstone_dust'),B=mc('blue_dye')); rec('garland_warm',4,['SSS','GGG'],S=mc('string'),G=mc('glowstone_dust'))
 rec('wreath',1,['LLL','LRL','LLL'],L=mc('spruce_leaves'),R=mc('red_dye')); rec('stocking',1,['W ','R ','RR'],W=mc('white_wool'),R=mc('red_wool'))
 rec('tree_star',1,[' N ','NGN',' N '],N=mc('gold_ingot'),G=mc('glowstone')); rec('snow_globe',1,[' G ','GSG','PPP'],G=mc('glass'),S=mc('snow_block'),P=mc('spruce_planks'))
-rec('candy_cane',2,['SS','SR','S '],S=mc('sugar'),R=mc('red_dye')); rec('big_tree',1,[' L ','LLL','LSL'],L=mc('spruce_leaves'),S=mc('spruce_log')); rec('mini_tree',1,['T','P'],T=mc('spruce_sapling'),P=mc('flower_pot')); rec('mandarins',1,['OAO',' B '],O=mc('orange_dye'),A=mc('apple'),B=mc('bowl'))
+rec('candy_cane',2,['SS','SR','S '],S=mc('sugar'),R=mc('red_dye')); rec('big_tree',1,[' L ','LLL','LSL'],L=mc('spruce_leaves'),S=mc('spruce_log')); rec('mini_tree',1,['T','P'],T=mc('spruce_sapling'),P=mc('flower_pot')); rec('mandarins',1,['MMM','MBM'],M=ID+':mandarin',B=mc('bowl')); rec('mandarin',2,['OA'],O=mc('orange_dye'),A=mc('apple'))
+rec('gingerbread',4,['WCW',' S '],W=mc('wheat'),C=mc('cocoa_beans'),S=mc('sugar')); rec('olivier',1,['PCE',' B '],P=mc('baked_potato'),C=mc('carrot'),E=mc('egg'),B=mc('bowl')); rec('cocoa',1,['CSC',' M '],C=mc('cocoa_beans'),S=mc('sugar'),M=mc('milk_bucket'))
+rec('mistletoe',1,['R','L','B'],R=mc('red_dye'),L=mc('oak_leaves'),B=mc('bone_meal')); rec('advent_calendar',1,['PPP','GCG','PPP'],P=mc('spruce_planks'),G=mc('gold_nugget'),C=mc('chest'))
+rec('ded_moroz',1,[' W ','RSR','RRR'],W=mc('white_wool'),R=mc('red_wool'),S=mc('snow_block')); rec('snegurochka',1,[' W ','BSB','BBB'],W=mc('white_wool'),B=mc('light_blue_wool'),S=mc('snow_block'))
+js(f'{DT}/loot_table/blocks/mandarins.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:alternatives','children':[{'type':'minecraft:item','name':f'{ID}:mandarins','conditions':[{'condition':'minecraft:block_state_property','block':f'{ID}:mandarins','properties':{'left':'5'}}]},{'type':'minecraft:item','name':'minecraft:bowl'}]}]}]})
 for k,d in(('red','red_dye'),('green','green_dye'),('blue','blue_dye'),('gold','yellow_dye')): rec('gift_'+k,1,['PDP','PSP','PPP'],P=mc('paper'),D=mc(d),S=mc('string'))
 json.dump({'names':{k:v[0] for k,v in NAMES.items()},'items':ITEMS},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalog.json'),'w'),ensure_ascii=False)
 bad=[(n,e['from'],e['to']) for n,m in M.items() for e in m['elements'] for a in(*e['from'],*e['to']) if not -16<=a<=32]; bad+=[(n,f['uv']) for n,m in M.items() for e in m['elements'] for f in e['faces'].values() if min(f['uv'])<0 or max(f['uv'])>16 or f['uv'][0]>=f['uv'][2] or f['uv'][1]>=f['uv'][3]]

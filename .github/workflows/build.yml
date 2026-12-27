@@ -33,3 +33,24 @@ jobs:
           VERSION=$(sed -n 's/^mod_version=//p' gradle.properties | tr -d '\r')
           gh release view "v$VERSION" >/dev/null 2>&1 || gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Winter Tale $VERSION" --notes "Minecraft 26.2, NeoForge"
           gh release upload "v$VERSION" "build/libs/wintertale-$VERSION.jar" --clobber
+      - name: Take screenshots in the real game
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 14
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers imagemagick > /dev/null
+          rm -rf run/world/datapacks/smoke && mkdir -p run/saves && mv run/world run/saves/world && cp -r tools/scene run/saves/world/datapacks/
+          printf 'onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\nrenderDistance:6\nmaxFps:30\nchatVisibility:2\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\njoinedFirstServer:true\n' > run/options.txt
+          Xvfb :9 -screen 0 1280x800x24 +extension GLX > /dev/null 2>&1 &
+          export DISPLAY=:9; mkdir -p shots
+          (timeout 700 bash ./gradlew runPreview > client.log 2>&1 || true) &
+          for i in $(seq 1 330); do
+            sleep 2
+            N=$(grep -o "SHOT [0-9]*" client.log | tail -1 | cut -d' ' -f2)
+            if [ -n "$N" ] && [ ! -f shots/$N.jpg ]; then sleep 3; import -window root -quality 88 shots/$N.jpg; fi
+            [ $((i % 30)) = 0 ] && import -window root -quality 60 shots/t$i.jpg
+            grep -q "SHOTS DONE" client.log && [ -f shots/6.jpg ] && break
+            pgrep -f runPreview > /dev/null || break
+          done
+          grep -v Masking client.log | grep -E "ERROR|WARN|Exception|Caused|OpenGL|Vulkan|SHOT|wintertale" | head -150 > shots/log.txt; tail -60 client.log >> shots/log.txt
+          cd shots && git init -q -b preview && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -q -m "Screenshots" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview

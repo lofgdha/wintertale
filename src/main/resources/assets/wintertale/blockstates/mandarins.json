@@ -1,6 +1,21 @@
 {
  "variants": {
-  "": {
+  "left=0": {
+   "model": "wintertale:block/mandarins_0"
+  },
+  "left=1": {
+   "model": "wintertale:block/mandarins_1"
+  },
+  "left=2": {
+   "model": "wintertale:block/mandarins_2"
+  },
+  "left=3": {
+   "model": "wintertale:block/mandarins_3"
+  },
+  "left=4": {
+   "model": "wintertale:block/mandarins_4"
+  },
+  "left=5": {
    "model": "wintertale:block/mandarins"
   }
  }

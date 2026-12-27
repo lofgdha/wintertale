@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP",
+  "GCG",
+  "PPP"
+ ],
+ "key": {
+  "P": "minecraft:spruce_planks",
+  "G": "minecraft:gold_nugget",
+  "C": "minecraft:chest"
+ },
+ "result": {
+  "id": "wintertale:advent_calendar",
+  "count": 1
+ }
+}

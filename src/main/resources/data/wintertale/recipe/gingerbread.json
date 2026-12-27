@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "WCW",
+  " S "
+ ],
+ "key": {
+  "W": "minecraft:wheat",
+  "C": "minecraft:cocoa_beans",
+  "S": "minecraft:sugar"
+ },
+ "result": {
+  "id": "wintertale:gingerbread",
+  "count": 4
+ }
+}

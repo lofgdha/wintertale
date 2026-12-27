@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "wintertale:block/ded_moroz"
+  },
+  "facing=east": {
+   "model": "wintertale:block/ded_moroz",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "wintertale:block/ded_moroz",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "wintertale:block/ded_moroz",
+   "y": 270
+  }
+ }
+}

@@ -4561,25 +4561,7 @@
      ],
      "texture": "#needles"
     },
-    "west": {
-     "uv": [
-      7.2,
-      5.5,
-      8.8,
-      6.9
-     ],
-     "texture": "#needles"
-    },
     "up": {
-     "uv": [
-      10.07,
-      7.2,
-      16,
-      8.8
-     ],
-     "texture": "#needles"
-    },
-    "down": {
      "uv": [
       10.07,
       7.2,
@@ -4711,25 +4693,7 @@
      ],
      "texture": "#needles"
     },
-    "west": {
-     "uv": [
-      7.2,
-      5.5,
-      8.8,
-      6.9
-     ],
-     "texture": "#needles"
-    },
     "up": {
-     "uv": [
-      10.07,
-      7.2,
-      16,
-      8.8
-     ],
-     "texture": "#needles"
-    },
-    "down": {
      "uv": [
       10.07,
       7.2,
@@ -4843,15 +4807,6 @@
      ],
      "texture": "#needles"
     },
-    "south": {
-     "uv": [
-      7.2,
-      5.5,
-      8.8,
-      6.9
-     ],
-     "texture": "#needles"
-    },
     "east": {
      "uv": [
       10.07,
@@ -4871,15 +4826,6 @@
      "texture": "#needles"
     },
     "up": {
-     "uv": [
-      7.2,
-      10.07,
-      8.8,
-      16
-     ],
-     "texture": "#needles"
-    },
-    "down": {
      "uv": [
       7.2,
       10.07,
@@ -4993,15 +4939,6 @@
      ],
      "texture": "#needles"
     },
-    "south": {
-     "uv": [
-      7.2,
-      5.5,
-      8.8,
-      6.9
-     ],
-     "texture": "#needles"
-    },
     "east": {
      "uv": [
       10.07,
@@ -5021,15 +4958,6 @@
      "texture": "#needles"
     },
     "up": {
-     "uv": [
-      7.2,
-      10.07,
-      8.8,
-      16
-     ],
-     "texture": "#needles"
-    },
-    "down": {
      "uv": [
       7.2,
       10.07,
@@ -5152,15 +5080,6 @@
      ],
      "texture": "#needles"
     },
-    "east": {
-     "uv": [
-      7.2,
-      5.5,
-      8.8,
-      6.9
-     ],
-     "texture": "#needles"
-    },
     "west": {
      "uv": [
       7.2,
@@ -5171,15 +5090,6 @@
      "texture": "#needles"
     },
     "up": {
-     "uv": [
-      10.07,
-      7.2,
-      16,
-      8.8
-     ],
-     "texture": "#needles"
-    },
-    "down": {
      "uv": [
       10.07,
       7.2,
@@ -5302,15 +5212,6 @@
      ],
      "texture": "#needles"
     },
-    "east": {
-     "uv": [
-      7.2,
-      5.5,
-      8.8,
-      6.9
-     ],
-     "texture": "#needles"
-    },
     "west": {
      "uv": [
       7.2,
@@ -5321,15 +5222,6 @@
      "texture": "#needles"
     },
     "up": {
-     "uv": [
-      10.07,
-      7.2,
-      16,
-      8.8
-     ],
-     "texture": "#needles"
-    },
-    "down": {
      "uv": [
       10.07,
       7.2,
@@ -5434,15 +5326,6 @@
     19.1
    ],
    "faces": {
-    "north": {
-     "uv": [
-      7.2,
-      5.5,
-      8.8,
-      6.9
-     ],
-     "texture": "#needles"
-    },
     "south": {
      "uv": [
       7.2,
@@ -5471,15 +5354,6 @@
      "texture": "#needles"
     },
     "up": {
-     "uv": [
-      7.2,
-      10.07,
-      8.8,
-      16
-     ],
-     "texture": "#needles"
-    },
-    "down": {
      "uv": [
       7.2,
       10.07,
@@ -5584,15 +5458,6 @@
     19.1
    ],
    "faces": {
-    "north": {
-     "uv": [
-      7.2,
-      5.5,
-      8.8,
-      6.9
-     ],
-     "texture": "#needles"
-    },
     "south": {
      "uv": [
       7.2,
@@ -5621,15 +5486,6 @@
      "texture": "#needles"
     },
     "up": {
-     "uv": [
-      7.2,
-      10.07,
-      8.8,
-      16
-     ],
-     "texture": "#needles"
-    },
-    "down": {
      "uv": [
       7.2,
       10.07,

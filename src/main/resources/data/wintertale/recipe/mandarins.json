@@ -2,12 +2,11 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "pattern": [
-  "OAO",
-  " B "
+  "MMM",
+  "MBM"
  ],
  "key": {
-  "O": "minecraft:orange_dye",
-  "A": "minecraft:apple",
+  "M": "wintertale:mandarin",
   "B": "minecraft:bowl"
  },
  "result": {

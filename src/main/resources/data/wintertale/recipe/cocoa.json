@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "CSC",
+  " M "
+ ],
+ "key": {
+  "C": "minecraft:cocoa_beans",
+  "S": "minecraft:sugar",
+  "M": "minecraft:milk_bucket"
+ },
+ "result": {
+  "id": "wintertale:cocoa",
+  "count": 1
+ }
+}

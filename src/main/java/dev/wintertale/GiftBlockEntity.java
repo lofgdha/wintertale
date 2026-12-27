@@ -37,9 +37,13 @@ final class GiftBlockEntity extends BlockEntity {
     }
 
     void wrap(ItemStack stack, Player player) {
+        wrap(stack, player.getUUID().toString(), player.getName().getString());
+    }
+
+    void wrap(ItemStack stack, String giverId, String name) {
         content = stack;
-        giver = player.getUUID().toString();
-        giverName = player.getName().getString();
+        giver = giverId;
+        giverName = name;
         setChanged();
     }
 

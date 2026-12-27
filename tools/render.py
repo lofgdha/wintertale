@@ -116,7 +116,8 @@ def room():
     for x in(8.2,9.8):
         for z in(4.1,5.3): s.box((x,0,z),(x+.18,.75,z+.18),'v_log')
     s.model('mandarins',(8.15,.9,4.6),10); s.model('snow_globe',(9.05,.9,4.2),200)
-    s.model('candy_cane',(5.2,0,.6),180); s.model('candy_cane',(10,0,.7),180); s.model('mini_tree',(9.3,4.1,.1),0,.62); s.model('gift_gold',(6,4.1,.15),12,.6)
+    s.model('candy_cane',(10,0,.7),180); s.model('mini_tree',(9.3,4.1,.1),0,.62); s.model('gift_gold',(6,4.1,.15),12,.6)
+    s.model('ded_moroz',(4.6,0,2.2),180+18,1.15); s.model('snegurochka',(5.7,0,1.7),180-6,1.0); s.model('advent_calendar' if 0 else 'advent_4',(9.7,5.2,.12),180,.95)
     s.lights+=[((3.5,6.4,4),(1.3,1.1,.55)),((5.4,3,5.6),(1.1,.85,.5)),((1.6,3,5.6),(.8,.55,.5)),((3.5,2,6.6),(.9,.65,.5)),((9.2,2.4,5.6),(.9,.65,.35)),((3,5.2,1.2),(.9,.7,.35)),((9,5.4,1.4),(.8,.6,.3)),((1,4.8,5),(.8,.6,.3))]
     return s
 if __name__=='__main__':
@@ -124,8 +125,8 @@ if __name__=='__main__':
     room().render(2160,2200,(8.9,4.9,14.6),(5.35,3.05,1.6),43,(.2,.21,.3)).save(f'{out}/winter_room.png')
     font=ImageFont.truetype([f for f in('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',) if os.path.exists(f)][0],21); n=list(C['items']); cw,ch=270,270; cols=4; rows=-(-len(n)//cols); im=Image.new('RGB',(cols*cw,rows*ch+70),(24,64,50)); d=ImageDraw.Draw(im); d.text((24,20),'Зимняя сказка: модели из мода',font=ImageFont.truetype(font.path,30),fill=(250,240,215))
     for i,k in enumerate(n):
-        m=C['items'][k]; s=Scene(); w='wall' in m or k in('wreath','stocking') or 'garland' in k; (s.garland(m.split('_')[1],3,(-1.5,-.35,-.5),(1,0,0),0) if 'garland' in m else s.model(m,(-.5,-.5,-.5),0)); s.lights=[((-1.2,1.6,-2.2),(1.5,1.4,1.25))]
-        tall=k in('mini_tree','tree_star','big_tree'); e=(-.8,.85,-1.75) if not w else(-.36,.22,-1.7); f=2.2 if tall else 1; at=(0,.42 if tall else -.06 if not w else 0,.1); p=s.render(480,440,[v*(1.95 if tall else 2.3 if 'garland' in m else 1.12)+(.4 if tall and j==1 else 0) for j,v in enumerate(e)],at,33,(.62,.63,.68),bg=None,bloom=.35)
+        m=C['items'][k]; s=Scene(); w='wall' in m or k in('wreath','stocking','advent_calendar') or 'garland' in k; (s.garland(m.split('_')[1],3,(-1.5,-.35,-.5),(1,0,0),0) if 'garland' in m else s.model(m,(-.5,-.5,-.5),0)); s.lights=[((-1.2,1.6,-2.2),(1.5,1.4,1.25))]
+        tall=k in('mini_tree','tree_star','big_tree','ded_moroz','snegurochka'); e=(-.8,.85,-1.75) if not w else(-.36,.22,-1.7); f=2.2 if tall else 1; at=(0,.42 if tall else -.06 if not w else 0,.1); p=s.render(480,440,[v*(1.95 if tall else 2.3 if 'garland' in m else 1.12)+(.4 if tall and j==1 else 0) for j,v in enumerate(e)],at,33,(.62,.63,.68),bg=None,bloom=.35)
         x,y=i%cols*cw,70+i//cols*ch; im.paste(p,(x+15,y)); t=C['names'][k]; ws=t.split(); ls=[t] if d.textlength(t,font=font)<cw-14 else [' '.join(ws[:-1]),ws[-1]]
         for j,q in enumerate(ls): d.text((x+cw/2,y+212+j*24),q,font=font,fill=(250,240,215),anchor='ma')
     im.save(f'{out}/winter_models.png')

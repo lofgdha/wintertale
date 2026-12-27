@@ -5,13 +5,26 @@
    "rolls": 1.0,
    "entries": [
     {
-     "type": "minecraft:item",
-     "name": "wintertale:mandarins"
-    }
-   ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "wintertale:mandarins",
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "wintertale:mandarins",
+         "properties": {
+          "left": "5"
+         }
+        }
+       ]
+      },
+      {
+       "type": "minecraft:item",
+       "name": "minecraft:bowl"
+      }
+     ]
     }
    ]
   }

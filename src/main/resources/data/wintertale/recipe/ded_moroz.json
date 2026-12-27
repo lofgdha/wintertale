@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " W ",
+  "RSR",
+  "RRR"
+ ],
+ "key": {
+  "W": "minecraft:white_wool",
+  "R": "minecraft:red_wool",
+  "S": "minecraft:snow_block"
+ },
+ "result": {
+  "id": "wintertale:ded_moroz",
+  "count": 1
+ }
+}

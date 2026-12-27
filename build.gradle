@@ -53,6 +53,12 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        // Opens a prepared world straight away; used by the build to take screenshots.
+        preview {
+            client()
+            programArguments.addAll '--quickPlaySingleplayer', 'world', '--width', '1280', '--height', '800'
+        }
+
         server {
             server()
             programArgument '--nogui'

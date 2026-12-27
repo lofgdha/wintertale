@@ -1,0 +1,3 @@
+gamemode spectator @a
+tp @a 7.5 104 48 180 -28
+schedule function scene:p6 120t

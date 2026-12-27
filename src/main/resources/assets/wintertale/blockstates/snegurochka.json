@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "wintertale:block/snegurochka"
+  },
+  "facing=east": {
+   "model": "wintertale:block/snegurochka",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "wintertale:block/snegurochka",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "wintertale:block/snegurochka",
+   "y": 270
+  }
+ }
+}

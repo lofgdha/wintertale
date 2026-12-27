@@ -6,11 +6,19 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -21,8 +29,12 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.jspecify.annotations.Nullable;
 
 @Mod(WinterTale.MODID)
 public class WinterTale {
@@ -32,6 +44,17 @@ public class WinterTale {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
     static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MODID);
+
+    /** Advent calendar progress of a player. */
+    static final Supplier<AttachmentType<Integer>> WINDOWS_OPENED = ATTACHMENTS.register("windows_opened",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("value")).copyOnDeath().build());
+    static final Supplier<AttachmentType<Long>> NEXT_WINDOW = ATTACHMENTS.register("next_window",
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("value")).copyOnDeath().build());
+    /** Game time of the last visit of Ded Moroz to a level. */
+    static final Supplier<AttachmentType<Long>> LAST_VISIT = ATTACHMENTS.register("last_visit",
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("value")).build());
 
     /** Creative tab order. */
     private static final List<DeferredBlock<? extends Block>> ALL = new ArrayList<>();
@@ -54,14 +77,29 @@ public class WinterTale {
             () -> BlockBehaviour.Properties.of().strength(0.8F).sound(SoundType.GRASS).noOcclusion()
                     .lightLevel(BigTreeBlock::light)));
 
+    static final DeferredBlock<FloorDecorBlock> SNOW_GLOBE = block("snow_globe", props -> new FloorDecorBlock(props, 3, 12), 8, SoundType.GLASS);
+
     static final DeferredBlock<StarBlock> STAR = block("tree_star", StarBlock::new, 14, SoundType.METAL);
 
     static {
-        block("snow_globe", props -> new FloorDecorBlock(props, 3, 12), 8, SoundType.GLASS);
         block("candy_cane", props -> new FloorDecorBlock(props, 4, 16), 0, SoundType.BONE_BLOCK);
         block("mini_tree", props -> new FloorDecorBlock(props, 3, 16), 9, SoundType.GRASS);
-        block("mandarins", props -> new FloorDecorBlock(props, 2, 8), 0, SoundType.WOOD);
+        block("mandarins", MandarinBowlBlock::new, 0, SoundType.WOOD);
+        block("advent_calendar", AdventCalendarBlock::new, 5, SoundType.WOOD);
+        block("snegurochka", FigureBlock::new, 0, SoundType.WOOL);
     }
+
+    static final DeferredBlock<FigureBlock> DED_MOROZ = block("ded_moroz", FigureBlock::new, 5, SoundType.WOOL);
+    static final DeferredBlock<MistletoeBlock> MISTLETOE = block("mistletoe", MistletoeBlock::new, 0, SoundType.GRASS);
+
+    static final DeferredItem<TreatItem> MANDARIN = treat("mandarin", 3, 0.4F, false, null,
+            () -> new MobEffectInstance(MobEffects.REGENERATION, 60));
+    static final DeferredItem<TreatItem> GINGERBREAD = treat("gingerbread", 5, 0.6F, false, null,
+            () -> new MobEffectInstance(MobEffects.SPEED, 600));
+    static final DeferredItem<TreatItem> OLIVIER = treat("olivier", 10, 0.9F, false, Items.BOWL,
+            () -> new MobEffectInstance(MobEffects.ABSORPTION, 1200));
+    static final DeferredItem<TreatItem> COCOA = treat("cocoa", 4, 0.5F, true, null,
+            () -> new MobEffectInstance(MobEffects.REGENERATION, 200));
 
     static final List<DeferredBlock<GiftBlock>> GIFTS = List.of(
             block("gift_red", GiftBlock::new, 0, SoundType.WOOL),
@@ -77,7 +115,10 @@ public class WinterTale {
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup." + MODID))
                 .icon(() -> new ItemStack(BIG_TREE.get()))
-                .displayItems((params, output) -> ALL.forEach(block -> output.accept(new ItemStack(block.get()))))
+                .displayItems((params, output) -> {
+                    ALL.forEach(block -> output.accept(new ItemStack(block.get())));
+                    List.of(MANDARIN, GINGERBREAD, OLIVIER, COCOA).forEach(item -> output.accept(new ItemStack(item.get())));
+                })
                 .build());
     }
 
@@ -86,6 +127,7 @@ public class WinterTale {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         TABS.register(modBus);
+        ATTACHMENTS.register(modBus);
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> Celebration.tick(event.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> Celebration.clear());
         NeoForge.EVENT_BUS.addListener(WinterTale::registerCommands);
@@ -95,6 +137,15 @@ public class WinterTale {
             int light, SoundType sound) {
         return add(name, BLOCKS.registerBlock(name, factory,
                 () -> BlockBehaviour.Properties.of().strength(0.3F).sound(sound).noOcclusion().lightLevel(state -> light)));
+    }
+
+    private static DeferredItem<TreatItem> treat(String name, int nutrition, float saturation, boolean drink, @Nullable Item leftover,
+            Supplier<MobEffectInstance> effect) {
+        FoodProperties food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build();
+        return ITEMS.registerItem(name, props -> {
+            Item.Properties eaten = drink ? props.food(food, Consumables.DEFAULT_DRINK) : props.food(food);
+            return new TreatItem(leftover == null ? eaten : eaten.usingConvertsTo(leftover), effect);
+        });
     }
 
     private static <B extends Block> DeferredBlock<B> add(String name, DeferredBlock<B> block) {
@@ -111,6 +162,20 @@ public class WinterTale {
                     var player = context.getSource().getPlayerOrException();
                     Celebration.start(context.getSource().getLevel(), player.blockPosition().above(3));
                     return 1;
+                }));
+        // Rehearsal of the night visit: stand near a star.
+        event.getDispatcher().register(Commands.literal("dedmoroz")
+                .requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+                .executes(context -> {
+                    var level = context.getSource().getLevel();
+                    var center = BlockPos.containing(context.getSource().getPosition());
+                    for (BlockPos pos : BlockPos.withinManhattan(center, 16, 16, 16)) {
+                        if (level.getBlockState(pos).is(STAR.get())) {
+                            return NightGuest.visit(level, pos.immutable()) ? 1 : 0;
+                        }
+                    }
+                    context.getSource().sendFailure(Component.literal("Рядом нет ёлки со звездой"));
+                    return 0;
                 }));
     }
 }
