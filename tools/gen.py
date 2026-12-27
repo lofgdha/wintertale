@@ -329,6 +329,7 @@ import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from 
 for n,im in icons().items():
     p=f'{A}/textures/item/{n}.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p)
     js(f'{A}/models/item/{n}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'{ID}:item/{n}'}}); js(f'{A}/items/{n}.json',{'model':{'type':'minecraft:model','model':f'{ID}:item/{n}'}})
+flat=set(icons()); assert flat>=set(NAMES)-{'gift_'+k for k in WRAP} and flat>=set(FOOD),'missing icons: '+str((set(NAMES)|set(FOOD))-flat)
 json.dump({'names':{k:v[0] for k,v in NAMES.items()},'items':ITEMS},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalog.json'),'w'),ensure_ascii=False)
 bad=[(n,e['from'],e['to']) for n,m in M.items() for e in m['elements'] for a in(*e['from'],*e['to']) if not -16<=a<=32]; bad+=[(n,f['uv']) for n,m in M.items() for e in m['elements'] for f in e['faces'].values() if min(f['uv'])<0 or max(f['uv'])>16 or f['uv'][0]>=f['uv'][2] or f['uv'][1]>=f['uv'][3]]
 print(len(NAMES),'blocks',len(M),'models; bad:',bad[:5])
