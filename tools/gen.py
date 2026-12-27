@@ -12,7 +12,7 @@ def tex(name,fn,w=16,h=16,anim=None):
     random.seed(name); im=Image.new('RGBA',(w,h))
     for y in range(h):
         for x in range(w):
-            c=fn(x,y); im.putpixel((x,y),(*c,255) if len(c)==3 else c)
+            c=fn(x,y); im.putpixel((x,y),(*c,255) if len(c)==3 else tuple(c))
     p=f'{A}/textures/block/{name}.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p)
     if anim: json.dump({'animation':anim},open(p+'.mcmeta','w'))
 def noisy(c,a=.08): return lambda x,y:mul(c,1+random.uniform(-a,a))
@@ -45,17 +45,35 @@ for k,(a,b) in WRAP.items():
     a,b=hx(a),hx(b)
     pat=dict(red=lambda x,y:(x%5==2 and y%5==2) or ((x+3)%5==2 and (y+2)%5 in(2,)),green=lambda x,y:(x+y)%6==0,blue=lambda x,y:(x%8==3 and y%8 in(2,3,4)) or (y%8==3 and x%8 in(2,3,4)),gold=lambda x,y:x%4==0)[k]
     tex('wrap_'+k,lambda x,y,a=a,b=b,p=pat:mix(a,b,.75) if p(x,y) else mul(a,random.uniform(.95,1.05))); tex('band_'+k,lambda x,y,b=b:mul(b,1.05-.06*(x%3)))
-# one 2x2 cell per bulb, five bulbs; frames are stacked vertically
-SETS=dict(color=['ff3b3b','ffd23b','3bd16f','3b9bff','ff5fd0'],warm=['ffd27a']*5)
+# Eight bulbs in a row, two pixels each; animation frames are stacked vertically.
+SETS=dict(color=['ff3b3b','ffc62e','35d06b','3b8dff','ff5fd0','ff8a2b','3fe0e0','a066ff'],warm=['ffd27a']*8)
+MODES=((1,None,lambda i,f:True),(2,{'frametime':14,'interpolate':True},lambda i,f:i%2==f),(4,{'frametime':5},lambda i,f:i%4==f))
 def bulbs(cols,on):
     def f(x,y):
-        i=min(4,x//3); fr=y//16; k=1.0 if on(i,fr) else .32
-        return mix(mul(hx(cols[i]),k),(255,255,255),.45 if k==1 and y%16<4 and x%3==0 else 0)
+        i=x//2; k=1.0 if on(i,y//16) else .3
+        return mix(mul(hx(cols[i]),k),(255,255,255),.55 if k==1 and y%16<4 and x%2==0 else 0)
     return f
+def halo(cols,on):
+    """4 x 4 cells of 8 px, one soft spot per bulb in the first eight."""
+    def f(x,y):
+        i=y%32//8*4+x//8
+        if i>7: return (0,0,0,0)
+        d=math.hypot(x%8-3.5,y%8-3.5)/4.2; a=max(0,1-d)**1.3*(150 if on(i,y//32) else 26)
+        return (*mix(hx(cols[i]),(255,255,255),.15),int(a))
+    return f
+def emissive(name,level,w,h,anim=None):
+    """LabPBR map for shader packs: alpha is the strength of the glow (255 means none)."""
+    src=Image.open(f'{A}/textures/block/{name}.png').convert('RGB')
+    tex(name+'_s',lambda x,y:(120,10,0,max(1,min(254,int(level*max(src.getpixel((x,y)))/255)))),w,h,anim)
 for s,c in SETS.items():
-    tex(f'garland_{s}_0',bulbs(c,lambda i,f:True))
-    tex(f'garland_{s}_1',bulbs(c,lambda i,f:i%2==f),16,32,{'frametime':14,'interpolate':True})
-    tex(f'garland_{s}_2',bulbs(c,lambda i,f:i==f),16,80,{'frametime':5})
+    for m,(n,an,on) in enumerate(MODES):
+        tex(f'garland_{s}_{m}',bulbs(c,on),16,16*n,an); emissive(f'garland_{s}_{m}',250,16,16*n,an); tex(f'glow_{s}_{m}',halo(c,on),32,32*n,an)
+def rays(x,y):
+    dx,dy=x-15.5,y-15.5; d=math.hypot(dx,dy)/16; a=math.atan2(dy,dx); r=max(0,1-d)**1.6*120+max(0,1-d)**1.1*70*max(0,math.cos(5*(a+math.pi/2)))**6
+    return (255,226,130,int(min(190,r)))
+tex('glow_star',rays,32,32); emissive('star',245,16,16)
+for k in BALL: tex(f'ornament_{k}_s',lambda x,y,k=k:(225,231 if k in('gold','silver') else 60,0,255))
+tex('gold_s',lambda x,y:(200,231,0,255))
 tex('wire',noisy(hx('1c3a24')))
 # ---- models
 FACES=('north','south','east','west','up','down')
@@ -82,14 +100,25 @@ def sphere(c,r,t):
 def cap(x,y,z,top): return [el((x-1.2,y,z-1.2),(x+1.2,y+1,z+1.2),'gold')]+([el((x-.25,y+1,z-.25),(x+.25,top,z+.25),'gold')] if top>y+1 else [])
 for k in BALL:
     t='ornament_'+k; model(t+'_ceiling',sphere((8,8,8),3.4,t)+cap(8,11.3,8,16),t); model(t+'_wall',sphere((8,7.6,12),3.4,t)+cap(8,10.9,12,13.5)+[el((7.75,13,12),(8.25,13.5,16),'gold')],t); model(t+'_floor',sphere((8,3.4,8),3.4,t)+cap(8,6.7,8,7.7),t)
-def garland(s,m):
-    t=f'garland_{s}_{m}'; e=[]; pts=[(0,3,13),(3,6,11.6),(6,10,11),(10,13,11.6),(13,16,13)]
-    for i,(a,b,y) in enumerate(pts):
-        e.append(el((a,y,15),(b,y+.7,15.7),'wire')); c=(a+b)/2; u=i*3
-        e.append(el((c-.5,y-.8,14.8),(c+.5,y,15.8),'wire')); e.append(el((c-1,y-3.4,14.2),(c+1,y-.8,16),t,uv=[u,0,u+3,8],glow=15))
+# A garland is one curve: the block at position i of a run of n shows its own slice of the whole.
+SPAN=7
+SAG=(0,2.5,4,5.2,6.2,7,7.6,8)
+def glow(f,t,tx,uv,faces):
+    e=el(f,t,tx,uv=uv,glow=15); e['faces']={k:v for k,v in e['faces'].items() if k in faces}; e['shade']=False; return e
+def garland(s,m,n,i):
+    t=f'garland_{s}_{m}'; y=lambda x:14.2-SAG[n]*(1-(2*(i*16+x)/(16*n)-1)**2); e=[]
+    for a in range(0,16,2):
+        p,q=y(a),y(a+2); e.append(el((a,min(p,q)-.3,15),(a+2,max(p,q)+.4,15.7),'wire'))
+    for j in range(4):
+        c=2+4*j; h=y(c); u=(i*4+j)%8
+        e.append(el((c-.6,h-1.1,14.7),(c+.6,h+.1,15.9),'wire')); e.append(el((c-1,h-3.6,14.3),(c+1,h-1.1,16),t,uv=[u*2,0,u*2+2,8],glow=15))
+        z=15.9+.02*(j%2); e.append(glow((c-3.6,h-6,z),(c+3.6,h+1.2,z),f'glow_{s}_{m}',[u%4*4,u//4*4,u%4*4+4,u//4*4+4],('north',)))
+    for x in ([0] if i==0 else [])+([16] if i==n-1 else []): e.append(el((x-.6,13.4,14.8),(x+.6,15,16),'gold'))
     return e
+SHAPES=[(n,i) for n in range(1,SPAN+1) for i in range(n)]
 for s in SETS:
-    for m in range(3): model(f'garland_{s}_{m}',garland(s,m),'wire')
+    for m in range(3):
+        for k,(n,i) in enumerate(SHAPES): model(f'garland_{s}_{m}_{k}',garland(s,m,n,i),'wire')
 e=[]
 for i in range(12):
     a=i*math.pi/6; x,y=8+5*math.cos(a),8+5*math.sin(a); e.append(el((x-1.7,y-1.7,13.2-.3*(i%2)),(x+1.7,y+1.7,16),'needles'))
@@ -97,16 +126,26 @@ for i in range(12):
 e+=[el((4.6,1.6,12),(7.6,4.6,13),'ribbon_red',rot=([8,3,12.5],'z',-22.5)),el((8.4,1.6,12),(11.4,4.6,13),'ribbon_red',rot=([8,3,12.5],'z',22.5)),el((7,2,11.7),(9,4,13.2),'gold')]
 model('wreath',e,'needles')
 model('stocking',[el((5,10.5,12.6),(11,13.5,16),'white_fluff'),el((5.6,4,13),(10.4,10.5,15.8),'knit_red'),el((2.6,1.6,13),(10.4,5,15.8),'knit_red'),el((2,1.6,12.9),(4.2,4.6,15.9),'white_fluff'),el((8.8,1.4,12.9),(10.8,3.6,15.9),'white_fluff'),el((9.6,13.5,14.3),(10.4,15.5,15),'gold')],'knit_red')
-rows=['.....##.....','.....##.....','....####....','############','.##########.','..########..','...######...','..########..','..###..###..','.##......##.']; e=[]
-for r,l in enumerate(rows):
-    i=0
-    while i<12:
-        if l[i]=='#':
-            j=i
-            while j<12 and l[j]=='#': j+=1
-            y=14.5-r; e.append(el((2+i,y-1+1.0,7),(2+j,y+1.0,9),'star',glow=15)); i=j
-        else: i+=1
-e+=[el((7,0,7),(9,6,9),'gold'),el((6,0,6),(10,1.5,10),'gold')]; model('tree_star',e,'gold')
+def star_rows(size):
+    """A five-pointed star as horizontal strips, one per pixel row."""
+    pts=[(size*(1 if k%2==0 else .45)*math.sin(k*math.pi/5),size*(1 if k%2==0 else .45)*math.cos(k*math.pi/5)) for k in range(10)]; out=[]
+    y=-size
+    while y<size:
+        xs=[]; c=y+.5
+        for (x0,y0),(x1,y1) in zip(pts,pts[1:]+pts[:1]):
+            if (y0<=c)!=(y1<=c): xs.append(x0+(x1-x0)*(c-y0)/(y1-y0))
+        xs.sort(); out+=[(l,r,y) for l,r in zip(xs[::2],xs[1::2]) if r-l>.4]; y+=1
+    return out
+CY=13; e=[]
+def slab(size,d,turn,lo=2): # thin and wide at the back, thick and small at the front: a faceted star
+    for l,r,y in star_rows(size):
+        f,t=((8+l,CY+y,8-d),(8+r,CY+y+1,8+d)) if not turn else ((8-d,CY+y,8+l),(8+d,CY+y+1,8+r))
+        e.append(el(f,t,'star',(0,CY-8,0),glow=15))
+slab(10,.8,False); slab(7.4,1.6,False); slab(4.6,2.5,False); slab(7.4,.7,True); slab(5,1.3,True)
+e+=[el((7,0,7),(9,6,9),'gold'),el((5.6,0,5.6),(10.4,1.4,10.4),'gold'),el((6.3,3.6,6.3),(9.7,4.8,9.7),'gold')]
+for a,f in (('north','south'),('east','west')):
+    g=((-5,CY-13,8),(21,CY+13,8)) if a=='north' else ((8,CY-13,-5),(8,CY+13,21)); e.append(glow(*g,'glow_star',[0,0,16,16],(a,f)))
+model('tree_star',e,'gold',display={'gui':{'rotation':[0,20,0],'translation':[0,-3.4,0],'scale':[.68]*3}})
 def gift(k):
     w,b='wrap_'+k,'band_'+k
     return [el((2,0,2),(14,9,14),w),el((1.4,9,1.4),(14.6,12,14.6),w),el((6.8,0,1.8),(9.2,9,14.2),b),el((1.8,0,6.8),(14.2,9,9.2),b),el((6.7,8.9,1.2),(9.3,12.2,14.8),b),el((1.2,8.9,6.7),(14.8,12.2,9.3),b),
@@ -134,7 +173,7 @@ def reg(name,ru,en,states,item):
 wall=lambda m:{f'facing={d}':variant(m,r) for d,r in ROT.items()}
 RU=dict(red='Красный',gold='Золотой',blue='Синий',green='Зелёный',silver='Серебряный',purple='Фиолетовый')
 for k in BALL: reg('ornament_'+k,RU[k]+' ёлочный шар',k.title()+' Ornament',{**wall(f'ornament_{k}_wall'),'facing=down':variant(f'ornament_{k}_ceiling'),'facing=up':variant(f'ornament_{k}_floor')},f'ornament_{k}_ceiling')
-for s,ru,en in(('color','Разноцветная гирлянда','Colorful Garland'),('warm','Тёплая гирлянда','Warm Garland')): reg('garland_'+s,ru,en,{f'facing={d},mode={m}':variant(f'garland_{s}_{m}',r) for d,r in ROT.items() for m in range(3)},f'garland_{s}_0')
+for s,ru,en in(('color','Разноцветная гирлянда','Colorful Garland'),('warm','Тёплая гирлянда','Warm Garland')): reg('garland_'+s,ru,en,{f'facing={d},mode={m},shape={k}':variant(f'garland_{s}_{m}_{k}',r) for d,r in ROT.items() for m in range(3) for k in range(len(SHAPES))},f'garland_{s}_0_0')
 reg('wreath','Новогодний венок','Wreath',wall('wreath'),'wreath'); reg('stocking','Носок для подарков','Stocking',wall('stocking'),'stocking')
 for n,ru,en in(('tree_star','Звезда на ёлку','Tree Star'),('snow_globe','Снежный шар','Snow Globe'),('candy_cane','Леденец-трость','Candy Cane'),('mini_tree','Маленькая ёлка','Little Tree'),('mandarins','Мандарины','Mandarins')): reg(n,ru,en,{'':variant(n)},n)
 for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)

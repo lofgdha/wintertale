@@ -5,8 +5,10 @@ import java.util.Map;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -45,6 +47,16 @@ final class StarBlock extends FloorDecorBlock {
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Sparks drifting off the rays. Runs on the client only. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(3) == 0) {
+            level.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.5 + random.nextGaussian() * 0.35,
+                    pos.getY() + 0.85 + random.nextGaussian() * 0.3, pos.getZ() + 0.5 + random.nextGaussian() * 0.35,
+                    random.nextGaussian() * 0.008, 0.004, random.nextGaussian() * 0.008);
+        }
     }
 
     private static int mood(Level level, BlockPos center) {

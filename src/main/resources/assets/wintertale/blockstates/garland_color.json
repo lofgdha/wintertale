@@ -1,48 +1,1263 @@
 {
  "variants": {
-  "facing=north,mode=0": {
-   "model": "wintertale:block/garland_color_0"
+  "facing=north,mode=0,shape=0": {
+   "model": "wintertale:block/garland_color_0_0"
   },
-  "facing=north,mode=1": {
-   "model": "wintertale:block/garland_color_1"
+  "facing=north,mode=0,shape=1": {
+   "model": "wintertale:block/garland_color_0_1"
   },
-  "facing=north,mode=2": {
-   "model": "wintertale:block/garland_color_2"
+  "facing=north,mode=0,shape=2": {
+   "model": "wintertale:block/garland_color_0_2"
   },
-  "facing=east,mode=0": {
-   "model": "wintertale:block/garland_color_0",
+  "facing=north,mode=0,shape=3": {
+   "model": "wintertale:block/garland_color_0_3"
+  },
+  "facing=north,mode=0,shape=4": {
+   "model": "wintertale:block/garland_color_0_4"
+  },
+  "facing=north,mode=0,shape=5": {
+   "model": "wintertale:block/garland_color_0_5"
+  },
+  "facing=north,mode=0,shape=6": {
+   "model": "wintertale:block/garland_color_0_6"
+  },
+  "facing=north,mode=0,shape=7": {
+   "model": "wintertale:block/garland_color_0_7"
+  },
+  "facing=north,mode=0,shape=8": {
+   "model": "wintertale:block/garland_color_0_8"
+  },
+  "facing=north,mode=0,shape=9": {
+   "model": "wintertale:block/garland_color_0_9"
+  },
+  "facing=north,mode=0,shape=10": {
+   "model": "wintertale:block/garland_color_0_10"
+  },
+  "facing=north,mode=0,shape=11": {
+   "model": "wintertale:block/garland_color_0_11"
+  },
+  "facing=north,mode=0,shape=12": {
+   "model": "wintertale:block/garland_color_0_12"
+  },
+  "facing=north,mode=0,shape=13": {
+   "model": "wintertale:block/garland_color_0_13"
+  },
+  "facing=north,mode=0,shape=14": {
+   "model": "wintertale:block/garland_color_0_14"
+  },
+  "facing=north,mode=0,shape=15": {
+   "model": "wintertale:block/garland_color_0_15"
+  },
+  "facing=north,mode=0,shape=16": {
+   "model": "wintertale:block/garland_color_0_16"
+  },
+  "facing=north,mode=0,shape=17": {
+   "model": "wintertale:block/garland_color_0_17"
+  },
+  "facing=north,mode=0,shape=18": {
+   "model": "wintertale:block/garland_color_0_18"
+  },
+  "facing=north,mode=0,shape=19": {
+   "model": "wintertale:block/garland_color_0_19"
+  },
+  "facing=north,mode=0,shape=20": {
+   "model": "wintertale:block/garland_color_0_20"
+  },
+  "facing=north,mode=0,shape=21": {
+   "model": "wintertale:block/garland_color_0_21"
+  },
+  "facing=north,mode=0,shape=22": {
+   "model": "wintertale:block/garland_color_0_22"
+  },
+  "facing=north,mode=0,shape=23": {
+   "model": "wintertale:block/garland_color_0_23"
+  },
+  "facing=north,mode=0,shape=24": {
+   "model": "wintertale:block/garland_color_0_24"
+  },
+  "facing=north,mode=0,shape=25": {
+   "model": "wintertale:block/garland_color_0_25"
+  },
+  "facing=north,mode=0,shape=26": {
+   "model": "wintertale:block/garland_color_0_26"
+  },
+  "facing=north,mode=0,shape=27": {
+   "model": "wintertale:block/garland_color_0_27"
+  },
+  "facing=north,mode=1,shape=0": {
+   "model": "wintertale:block/garland_color_1_0"
+  },
+  "facing=north,mode=1,shape=1": {
+   "model": "wintertale:block/garland_color_1_1"
+  },
+  "facing=north,mode=1,shape=2": {
+   "model": "wintertale:block/garland_color_1_2"
+  },
+  "facing=north,mode=1,shape=3": {
+   "model": "wintertale:block/garland_color_1_3"
+  },
+  "facing=north,mode=1,shape=4": {
+   "model": "wintertale:block/garland_color_1_4"
+  },
+  "facing=north,mode=1,shape=5": {
+   "model": "wintertale:block/garland_color_1_5"
+  },
+  "facing=north,mode=1,shape=6": {
+   "model": "wintertale:block/garland_color_1_6"
+  },
+  "facing=north,mode=1,shape=7": {
+   "model": "wintertale:block/garland_color_1_7"
+  },
+  "facing=north,mode=1,shape=8": {
+   "model": "wintertale:block/garland_color_1_8"
+  },
+  "facing=north,mode=1,shape=9": {
+   "model": "wintertale:block/garland_color_1_9"
+  },
+  "facing=north,mode=1,shape=10": {
+   "model": "wintertale:block/garland_color_1_10"
+  },
+  "facing=north,mode=1,shape=11": {
+   "model": "wintertale:block/garland_color_1_11"
+  },
+  "facing=north,mode=1,shape=12": {
+   "model": "wintertale:block/garland_color_1_12"
+  },
+  "facing=north,mode=1,shape=13": {
+   "model": "wintertale:block/garland_color_1_13"
+  },
+  "facing=north,mode=1,shape=14": {
+   "model": "wintertale:block/garland_color_1_14"
+  },
+  "facing=north,mode=1,shape=15": {
+   "model": "wintertale:block/garland_color_1_15"
+  },
+  "facing=north,mode=1,shape=16": {
+   "model": "wintertale:block/garland_color_1_16"
+  },
+  "facing=north,mode=1,shape=17": {
+   "model": "wintertale:block/garland_color_1_17"
+  },
+  "facing=north,mode=1,shape=18": {
+   "model": "wintertale:block/garland_color_1_18"
+  },
+  "facing=north,mode=1,shape=19": {
+   "model": "wintertale:block/garland_color_1_19"
+  },
+  "facing=north,mode=1,shape=20": {
+   "model": "wintertale:block/garland_color_1_20"
+  },
+  "facing=north,mode=1,shape=21": {
+   "model": "wintertale:block/garland_color_1_21"
+  },
+  "facing=north,mode=1,shape=22": {
+   "model": "wintertale:block/garland_color_1_22"
+  },
+  "facing=north,mode=1,shape=23": {
+   "model": "wintertale:block/garland_color_1_23"
+  },
+  "facing=north,mode=1,shape=24": {
+   "model": "wintertale:block/garland_color_1_24"
+  },
+  "facing=north,mode=1,shape=25": {
+   "model": "wintertale:block/garland_color_1_25"
+  },
+  "facing=north,mode=1,shape=26": {
+   "model": "wintertale:block/garland_color_1_26"
+  },
+  "facing=north,mode=1,shape=27": {
+   "model": "wintertale:block/garland_color_1_27"
+  },
+  "facing=north,mode=2,shape=0": {
+   "model": "wintertale:block/garland_color_2_0"
+  },
+  "facing=north,mode=2,shape=1": {
+   "model": "wintertale:block/garland_color_2_1"
+  },
+  "facing=north,mode=2,shape=2": {
+   "model": "wintertale:block/garland_color_2_2"
+  },
+  "facing=north,mode=2,shape=3": {
+   "model": "wintertale:block/garland_color_2_3"
+  },
+  "facing=north,mode=2,shape=4": {
+   "model": "wintertale:block/garland_color_2_4"
+  },
+  "facing=north,mode=2,shape=5": {
+   "model": "wintertale:block/garland_color_2_5"
+  },
+  "facing=north,mode=2,shape=6": {
+   "model": "wintertale:block/garland_color_2_6"
+  },
+  "facing=north,mode=2,shape=7": {
+   "model": "wintertale:block/garland_color_2_7"
+  },
+  "facing=north,mode=2,shape=8": {
+   "model": "wintertale:block/garland_color_2_8"
+  },
+  "facing=north,mode=2,shape=9": {
+   "model": "wintertale:block/garland_color_2_9"
+  },
+  "facing=north,mode=2,shape=10": {
+   "model": "wintertale:block/garland_color_2_10"
+  },
+  "facing=north,mode=2,shape=11": {
+   "model": "wintertale:block/garland_color_2_11"
+  },
+  "facing=north,mode=2,shape=12": {
+   "model": "wintertale:block/garland_color_2_12"
+  },
+  "facing=north,mode=2,shape=13": {
+   "model": "wintertale:block/garland_color_2_13"
+  },
+  "facing=north,mode=2,shape=14": {
+   "model": "wintertale:block/garland_color_2_14"
+  },
+  "facing=north,mode=2,shape=15": {
+   "model": "wintertale:block/garland_color_2_15"
+  },
+  "facing=north,mode=2,shape=16": {
+   "model": "wintertale:block/garland_color_2_16"
+  },
+  "facing=north,mode=2,shape=17": {
+   "model": "wintertale:block/garland_color_2_17"
+  },
+  "facing=north,mode=2,shape=18": {
+   "model": "wintertale:block/garland_color_2_18"
+  },
+  "facing=north,mode=2,shape=19": {
+   "model": "wintertale:block/garland_color_2_19"
+  },
+  "facing=north,mode=2,shape=20": {
+   "model": "wintertale:block/garland_color_2_20"
+  },
+  "facing=north,mode=2,shape=21": {
+   "model": "wintertale:block/garland_color_2_21"
+  },
+  "facing=north,mode=2,shape=22": {
+   "model": "wintertale:block/garland_color_2_22"
+  },
+  "facing=north,mode=2,shape=23": {
+   "model": "wintertale:block/garland_color_2_23"
+  },
+  "facing=north,mode=2,shape=24": {
+   "model": "wintertale:block/garland_color_2_24"
+  },
+  "facing=north,mode=2,shape=25": {
+   "model": "wintertale:block/garland_color_2_25"
+  },
+  "facing=north,mode=2,shape=26": {
+   "model": "wintertale:block/garland_color_2_26"
+  },
+  "facing=north,mode=2,shape=27": {
+   "model": "wintertale:block/garland_color_2_27"
+  },
+  "facing=east,mode=0,shape=0": {
+   "model": "wintertale:block/garland_color_0_0",
    "y": 90
   },
-  "facing=east,mode=1": {
-   "model": "wintertale:block/garland_color_1",
+  "facing=east,mode=0,shape=1": {
+   "model": "wintertale:block/garland_color_0_1",
    "y": 90
   },
-  "facing=east,mode=2": {
-   "model": "wintertale:block/garland_color_2",
+  "facing=east,mode=0,shape=2": {
+   "model": "wintertale:block/garland_color_0_2",
    "y": 90
   },
-  "facing=south,mode=0": {
-   "model": "wintertale:block/garland_color_0",
+  "facing=east,mode=0,shape=3": {
+   "model": "wintertale:block/garland_color_0_3",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=4": {
+   "model": "wintertale:block/garland_color_0_4",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=5": {
+   "model": "wintertale:block/garland_color_0_5",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=6": {
+   "model": "wintertale:block/garland_color_0_6",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=7": {
+   "model": "wintertale:block/garland_color_0_7",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=8": {
+   "model": "wintertale:block/garland_color_0_8",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=9": {
+   "model": "wintertale:block/garland_color_0_9",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=10": {
+   "model": "wintertale:block/garland_color_0_10",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=11": {
+   "model": "wintertale:block/garland_color_0_11",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=12": {
+   "model": "wintertale:block/garland_color_0_12",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=13": {
+   "model": "wintertale:block/garland_color_0_13",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=14": {
+   "model": "wintertale:block/garland_color_0_14",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=15": {
+   "model": "wintertale:block/garland_color_0_15",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=16": {
+   "model": "wintertale:block/garland_color_0_16",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=17": {
+   "model": "wintertale:block/garland_color_0_17",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=18": {
+   "model": "wintertale:block/garland_color_0_18",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=19": {
+   "model": "wintertale:block/garland_color_0_19",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=20": {
+   "model": "wintertale:block/garland_color_0_20",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=21": {
+   "model": "wintertale:block/garland_color_0_21",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=22": {
+   "model": "wintertale:block/garland_color_0_22",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=23": {
+   "model": "wintertale:block/garland_color_0_23",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=24": {
+   "model": "wintertale:block/garland_color_0_24",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=25": {
+   "model": "wintertale:block/garland_color_0_25",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=26": {
+   "model": "wintertale:block/garland_color_0_26",
+   "y": 90
+  },
+  "facing=east,mode=0,shape=27": {
+   "model": "wintertale:block/garland_color_0_27",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=0": {
+   "model": "wintertale:block/garland_color_1_0",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=1": {
+   "model": "wintertale:block/garland_color_1_1",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=2": {
+   "model": "wintertale:block/garland_color_1_2",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=3": {
+   "model": "wintertale:block/garland_color_1_3",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=4": {
+   "model": "wintertale:block/garland_color_1_4",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=5": {
+   "model": "wintertale:block/garland_color_1_5",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=6": {
+   "model": "wintertale:block/garland_color_1_6",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=7": {
+   "model": "wintertale:block/garland_color_1_7",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=8": {
+   "model": "wintertale:block/garland_color_1_8",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=9": {
+   "model": "wintertale:block/garland_color_1_9",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=10": {
+   "model": "wintertale:block/garland_color_1_10",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=11": {
+   "model": "wintertale:block/garland_color_1_11",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=12": {
+   "model": "wintertale:block/garland_color_1_12",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=13": {
+   "model": "wintertale:block/garland_color_1_13",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=14": {
+   "model": "wintertale:block/garland_color_1_14",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=15": {
+   "model": "wintertale:block/garland_color_1_15",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=16": {
+   "model": "wintertale:block/garland_color_1_16",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=17": {
+   "model": "wintertale:block/garland_color_1_17",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=18": {
+   "model": "wintertale:block/garland_color_1_18",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=19": {
+   "model": "wintertale:block/garland_color_1_19",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=20": {
+   "model": "wintertale:block/garland_color_1_20",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=21": {
+   "model": "wintertale:block/garland_color_1_21",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=22": {
+   "model": "wintertale:block/garland_color_1_22",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=23": {
+   "model": "wintertale:block/garland_color_1_23",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=24": {
+   "model": "wintertale:block/garland_color_1_24",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=25": {
+   "model": "wintertale:block/garland_color_1_25",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=26": {
+   "model": "wintertale:block/garland_color_1_26",
+   "y": 90
+  },
+  "facing=east,mode=1,shape=27": {
+   "model": "wintertale:block/garland_color_1_27",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=0": {
+   "model": "wintertale:block/garland_color_2_0",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=1": {
+   "model": "wintertale:block/garland_color_2_1",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=2": {
+   "model": "wintertale:block/garland_color_2_2",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=3": {
+   "model": "wintertale:block/garland_color_2_3",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=4": {
+   "model": "wintertale:block/garland_color_2_4",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=5": {
+   "model": "wintertale:block/garland_color_2_5",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=6": {
+   "model": "wintertale:block/garland_color_2_6",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=7": {
+   "model": "wintertale:block/garland_color_2_7",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=8": {
+   "model": "wintertale:block/garland_color_2_8",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=9": {
+   "model": "wintertale:block/garland_color_2_9",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=10": {
+   "model": "wintertale:block/garland_color_2_10",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=11": {
+   "model": "wintertale:block/garland_color_2_11",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=12": {
+   "model": "wintertale:block/garland_color_2_12",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=13": {
+   "model": "wintertale:block/garland_color_2_13",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=14": {
+   "model": "wintertale:block/garland_color_2_14",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=15": {
+   "model": "wintertale:block/garland_color_2_15",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=16": {
+   "model": "wintertale:block/garland_color_2_16",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=17": {
+   "model": "wintertale:block/garland_color_2_17",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=18": {
+   "model": "wintertale:block/garland_color_2_18",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=19": {
+   "model": "wintertale:block/garland_color_2_19",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=20": {
+   "model": "wintertale:block/garland_color_2_20",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=21": {
+   "model": "wintertale:block/garland_color_2_21",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=22": {
+   "model": "wintertale:block/garland_color_2_22",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=23": {
+   "model": "wintertale:block/garland_color_2_23",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=24": {
+   "model": "wintertale:block/garland_color_2_24",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=25": {
+   "model": "wintertale:block/garland_color_2_25",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=26": {
+   "model": "wintertale:block/garland_color_2_26",
+   "y": 90
+  },
+  "facing=east,mode=2,shape=27": {
+   "model": "wintertale:block/garland_color_2_27",
+   "y": 90
+  },
+  "facing=south,mode=0,shape=0": {
+   "model": "wintertale:block/garland_color_0_0",
    "y": 180
   },
-  "facing=south,mode=1": {
-   "model": "wintertale:block/garland_color_1",
+  "facing=south,mode=0,shape=1": {
+   "model": "wintertale:block/garland_color_0_1",
    "y": 180
   },
-  "facing=south,mode=2": {
-   "model": "wintertale:block/garland_color_2",
+  "facing=south,mode=0,shape=2": {
+   "model": "wintertale:block/garland_color_0_2",
    "y": 180
   },
-  "facing=west,mode=0": {
-   "model": "wintertale:block/garland_color_0",
+  "facing=south,mode=0,shape=3": {
+   "model": "wintertale:block/garland_color_0_3",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=4": {
+   "model": "wintertale:block/garland_color_0_4",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=5": {
+   "model": "wintertale:block/garland_color_0_5",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=6": {
+   "model": "wintertale:block/garland_color_0_6",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=7": {
+   "model": "wintertale:block/garland_color_0_7",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=8": {
+   "model": "wintertale:block/garland_color_0_8",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=9": {
+   "model": "wintertale:block/garland_color_0_9",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=10": {
+   "model": "wintertale:block/garland_color_0_10",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=11": {
+   "model": "wintertale:block/garland_color_0_11",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=12": {
+   "model": "wintertale:block/garland_color_0_12",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=13": {
+   "model": "wintertale:block/garland_color_0_13",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=14": {
+   "model": "wintertale:block/garland_color_0_14",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=15": {
+   "model": "wintertale:block/garland_color_0_15",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=16": {
+   "model": "wintertale:block/garland_color_0_16",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=17": {
+   "model": "wintertale:block/garland_color_0_17",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=18": {
+   "model": "wintertale:block/garland_color_0_18",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=19": {
+   "model": "wintertale:block/garland_color_0_19",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=20": {
+   "model": "wintertale:block/garland_color_0_20",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=21": {
+   "model": "wintertale:block/garland_color_0_21",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=22": {
+   "model": "wintertale:block/garland_color_0_22",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=23": {
+   "model": "wintertale:block/garland_color_0_23",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=24": {
+   "model": "wintertale:block/garland_color_0_24",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=25": {
+   "model": "wintertale:block/garland_color_0_25",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=26": {
+   "model": "wintertale:block/garland_color_0_26",
+   "y": 180
+  },
+  "facing=south,mode=0,shape=27": {
+   "model": "wintertale:block/garland_color_0_27",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=0": {
+   "model": "wintertale:block/garland_color_1_0",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=1": {
+   "model": "wintertale:block/garland_color_1_1",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=2": {
+   "model": "wintertale:block/garland_color_1_2",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=3": {
+   "model": "wintertale:block/garland_color_1_3",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=4": {
+   "model": "wintertale:block/garland_color_1_4",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=5": {
+   "model": "wintertale:block/garland_color_1_5",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=6": {
+   "model": "wintertale:block/garland_color_1_6",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=7": {
+   "model": "wintertale:block/garland_color_1_7",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=8": {
+   "model": "wintertale:block/garland_color_1_8",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=9": {
+   "model": "wintertale:block/garland_color_1_9",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=10": {
+   "model": "wintertale:block/garland_color_1_10",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=11": {
+   "model": "wintertale:block/garland_color_1_11",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=12": {
+   "model": "wintertale:block/garland_color_1_12",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=13": {
+   "model": "wintertale:block/garland_color_1_13",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=14": {
+   "model": "wintertale:block/garland_color_1_14",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=15": {
+   "model": "wintertale:block/garland_color_1_15",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=16": {
+   "model": "wintertale:block/garland_color_1_16",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=17": {
+   "model": "wintertale:block/garland_color_1_17",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=18": {
+   "model": "wintertale:block/garland_color_1_18",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=19": {
+   "model": "wintertale:block/garland_color_1_19",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=20": {
+   "model": "wintertale:block/garland_color_1_20",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=21": {
+   "model": "wintertale:block/garland_color_1_21",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=22": {
+   "model": "wintertale:block/garland_color_1_22",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=23": {
+   "model": "wintertale:block/garland_color_1_23",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=24": {
+   "model": "wintertale:block/garland_color_1_24",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=25": {
+   "model": "wintertale:block/garland_color_1_25",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=26": {
+   "model": "wintertale:block/garland_color_1_26",
+   "y": 180
+  },
+  "facing=south,mode=1,shape=27": {
+   "model": "wintertale:block/garland_color_1_27",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=0": {
+   "model": "wintertale:block/garland_color_2_0",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=1": {
+   "model": "wintertale:block/garland_color_2_1",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=2": {
+   "model": "wintertale:block/garland_color_2_2",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=3": {
+   "model": "wintertale:block/garland_color_2_3",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=4": {
+   "model": "wintertale:block/garland_color_2_4",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=5": {
+   "model": "wintertale:block/garland_color_2_5",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=6": {
+   "model": "wintertale:block/garland_color_2_6",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=7": {
+   "model": "wintertale:block/garland_color_2_7",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=8": {
+   "model": "wintertale:block/garland_color_2_8",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=9": {
+   "model": "wintertale:block/garland_color_2_9",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=10": {
+   "model": "wintertale:block/garland_color_2_10",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=11": {
+   "model": "wintertale:block/garland_color_2_11",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=12": {
+   "model": "wintertale:block/garland_color_2_12",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=13": {
+   "model": "wintertale:block/garland_color_2_13",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=14": {
+   "model": "wintertale:block/garland_color_2_14",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=15": {
+   "model": "wintertale:block/garland_color_2_15",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=16": {
+   "model": "wintertale:block/garland_color_2_16",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=17": {
+   "model": "wintertale:block/garland_color_2_17",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=18": {
+   "model": "wintertale:block/garland_color_2_18",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=19": {
+   "model": "wintertale:block/garland_color_2_19",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=20": {
+   "model": "wintertale:block/garland_color_2_20",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=21": {
+   "model": "wintertale:block/garland_color_2_21",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=22": {
+   "model": "wintertale:block/garland_color_2_22",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=23": {
+   "model": "wintertale:block/garland_color_2_23",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=24": {
+   "model": "wintertale:block/garland_color_2_24",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=25": {
+   "model": "wintertale:block/garland_color_2_25",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=26": {
+   "model": "wintertale:block/garland_color_2_26",
+   "y": 180
+  },
+  "facing=south,mode=2,shape=27": {
+   "model": "wintertale:block/garland_color_2_27",
+   "y": 180
+  },
+  "facing=west,mode=0,shape=0": {
+   "model": "wintertale:block/garland_color_0_0",
    "y": 270
   },
-  "facing=west,mode=1": {
-   "model": "wintertale:block/garland_color_1",
+  "facing=west,mode=0,shape=1": {
+   "model": "wintertale:block/garland_color_0_1",
    "y": 270
   },
-  "facing=west,mode=2": {
-   "model": "wintertale:block/garland_color_2",
+  "facing=west,mode=0,shape=2": {
+   "model": "wintertale:block/garland_color_0_2",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=3": {
+   "model": "wintertale:block/garland_color_0_3",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=4": {
+   "model": "wintertale:block/garland_color_0_4",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=5": {
+   "model": "wintertale:block/garland_color_0_5",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=6": {
+   "model": "wintertale:block/garland_color_0_6",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=7": {
+   "model": "wintertale:block/garland_color_0_7",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=8": {
+   "model": "wintertale:block/garland_color_0_8",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=9": {
+   "model": "wintertale:block/garland_color_0_9",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=10": {
+   "model": "wintertale:block/garland_color_0_10",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=11": {
+   "model": "wintertale:block/garland_color_0_11",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=12": {
+   "model": "wintertale:block/garland_color_0_12",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=13": {
+   "model": "wintertale:block/garland_color_0_13",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=14": {
+   "model": "wintertale:block/garland_color_0_14",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=15": {
+   "model": "wintertale:block/garland_color_0_15",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=16": {
+   "model": "wintertale:block/garland_color_0_16",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=17": {
+   "model": "wintertale:block/garland_color_0_17",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=18": {
+   "model": "wintertale:block/garland_color_0_18",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=19": {
+   "model": "wintertale:block/garland_color_0_19",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=20": {
+   "model": "wintertale:block/garland_color_0_20",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=21": {
+   "model": "wintertale:block/garland_color_0_21",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=22": {
+   "model": "wintertale:block/garland_color_0_22",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=23": {
+   "model": "wintertale:block/garland_color_0_23",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=24": {
+   "model": "wintertale:block/garland_color_0_24",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=25": {
+   "model": "wintertale:block/garland_color_0_25",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=26": {
+   "model": "wintertale:block/garland_color_0_26",
+   "y": 270
+  },
+  "facing=west,mode=0,shape=27": {
+   "model": "wintertale:block/garland_color_0_27",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=0": {
+   "model": "wintertale:block/garland_color_1_0",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=1": {
+   "model": "wintertale:block/garland_color_1_1",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=2": {
+   "model": "wintertale:block/garland_color_1_2",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=3": {
+   "model": "wintertale:block/garland_color_1_3",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=4": {
+   "model": "wintertale:block/garland_color_1_4",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=5": {
+   "model": "wintertale:block/garland_color_1_5",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=6": {
+   "model": "wintertale:block/garland_color_1_6",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=7": {
+   "model": "wintertale:block/garland_color_1_7",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=8": {
+   "model": "wintertale:block/garland_color_1_8",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=9": {
+   "model": "wintertale:block/garland_color_1_9",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=10": {
+   "model": "wintertale:block/garland_color_1_10",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=11": {
+   "model": "wintertale:block/garland_color_1_11",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=12": {
+   "model": "wintertale:block/garland_color_1_12",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=13": {
+   "model": "wintertale:block/garland_color_1_13",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=14": {
+   "model": "wintertale:block/garland_color_1_14",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=15": {
+   "model": "wintertale:block/garland_color_1_15",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=16": {
+   "model": "wintertale:block/garland_color_1_16",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=17": {
+   "model": "wintertale:block/garland_color_1_17",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=18": {
+   "model": "wintertale:block/garland_color_1_18",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=19": {
+   "model": "wintertale:block/garland_color_1_19",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=20": {
+   "model": "wintertale:block/garland_color_1_20",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=21": {
+   "model": "wintertale:block/garland_color_1_21",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=22": {
+   "model": "wintertale:block/garland_color_1_22",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=23": {
+   "model": "wintertale:block/garland_color_1_23",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=24": {
+   "model": "wintertale:block/garland_color_1_24",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=25": {
+   "model": "wintertale:block/garland_color_1_25",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=26": {
+   "model": "wintertale:block/garland_color_1_26",
+   "y": 270
+  },
+  "facing=west,mode=1,shape=27": {
+   "model": "wintertale:block/garland_color_1_27",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=0": {
+   "model": "wintertale:block/garland_color_2_0",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=1": {
+   "model": "wintertale:block/garland_color_2_1",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=2": {
+   "model": "wintertale:block/garland_color_2_2",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=3": {
+   "model": "wintertale:block/garland_color_2_3",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=4": {
+   "model": "wintertale:block/garland_color_2_4",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=5": {
+   "model": "wintertale:block/garland_color_2_5",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=6": {
+   "model": "wintertale:block/garland_color_2_6",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=7": {
+   "model": "wintertale:block/garland_color_2_7",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=8": {
+   "model": "wintertale:block/garland_color_2_8",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=9": {
+   "model": "wintertale:block/garland_color_2_9",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=10": {
+   "model": "wintertale:block/garland_color_2_10",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=11": {
+   "model": "wintertale:block/garland_color_2_11",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=12": {
+   "model": "wintertale:block/garland_color_2_12",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=13": {
+   "model": "wintertale:block/garland_color_2_13",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=14": {
+   "model": "wintertale:block/garland_color_2_14",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=15": {
+   "model": "wintertale:block/garland_color_2_15",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=16": {
+   "model": "wintertale:block/garland_color_2_16",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=17": {
+   "model": "wintertale:block/garland_color_2_17",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=18": {
+   "model": "wintertale:block/garland_color_2_18",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=19": {
+   "model": "wintertale:block/garland_color_2_19",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=20": {
+   "model": "wintertale:block/garland_color_2_20",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=21": {
+   "model": "wintertale:block/garland_color_2_21",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=22": {
+   "model": "wintertale:block/garland_color_2_22",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=23": {
+   "model": "wintertale:block/garland_color_2_23",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=24": {
+   "model": "wintertale:block/garland_color_2_24",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=25": {
+   "model": "wintertale:block/garland_color_2_25",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=26": {
+   "model": "wintertale:block/garland_color_2_26",
+   "y": 270
+  },
+  "facing=west,mode=2,shape=27": {
+   "model": "wintertale:block/garland_color_2_27",
    "y": 270
   }
  }
