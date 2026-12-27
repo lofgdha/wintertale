@@ -34,6 +34,6 @@ def main(photo,source,target,caption=None):
         assert set(put)<=set(a.namelist()),'this jar has no painting'
         for i in a.infolist():
             data=put.get(i.filename,a.read(i))
-            if caption and i.filename.startswith(f'assets/{ID}/lang/'): t=json.loads(data); t[f'block.{ID}.photo_painting']=caption; data=json.dumps(t,ensure_ascii=False).encode()
+            if caption and i.filename.startswith(f'assets/{ID}/lang/') and i.filename.endswith('.json'): t=json.loads(data); t[f'block.{ID}.photo_painting']=caption; data=json.dumps(t,ensure_ascii=False).encode()
             b.writestr(i.filename,data)
 if __name__=='__main__': main(*sys.argv[1:])
