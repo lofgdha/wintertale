@@ -38,4 +38,9 @@ setblock 10 202 12 wintertale:big_tree[part=1,lights=2,balls=3]
 setblock 10 203 12 wintertale:big_tree[part=2,lights=2,balls=3]
 setblock 10 204 12 wintertale:big_tree[part=3,lights=2,balls=3]
 setblock 10 205 12 wintertale:big_tree[part=4,lights=2,balls=3]
+setblock 16 201 9 wintertale:ice_crown{components:{"minecraft:lore":["Petya"]}}
+summon wintertale:snowman_plain 20 201 20
+summon wintertale:snowman_quick 22 201 20
+summon wintertale:snowman_big 24 201 20
+summon wintertale:snowman_king 27 201 20
 schedule function smoke:check 20t

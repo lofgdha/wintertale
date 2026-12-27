@@ -1,0 +1,64 @@
+"""Plays the mod with two real clients on a real server: a fight between players, then the snowmen. Leaves pictures in shots/."""
+import os,re,socket,struct,subprocess,time
+NAMES=('Petya','Masha'); LOG='server.log'; T0=time.time(); shots=0
+def log(*a): print(f'[{time.time()-T0:5.0f}]',*a,flush=True)
+def text(): return open(LOG,errors='replace').read() if os.path.exists(LOG) else ''
+class Rcon:
+    def __init__(s): s.s=socket.create_connection(('127.0.0.1',25575),10); s.send(3,'test')
+    def send(s,kind,body):
+        d=struct.pack('<ii',7,kind)+body.encode()+b'\0\0'; s.s.sendall(struct.pack('<i',len(d))+d); n=struct.unpack('<i',s.read(4))[0]; return s.read(n)[8:-2].decode(errors='replace')
+    def read(s,n):
+        b=b''
+        while len(b)<n:
+            c=s.s.recv(n-len(b))
+            if not c: raise OSError('rcon closed')
+            b+=c
+        return b
+    def __call__(s,c): r=s.send(2,c); log('>',c,'|',r[:300]); return r
+def x(i,*a): return subprocess.run(['xdotool',*map(str,a)],env={**os.environ,'DISPLAY':f':{11+i}'},capture_output=True,text=True).stdout.strip()
+def focus(i): w=x(i,'search','--name','Minecraft').split(); w and x(i,'windowfocus',w[-1])
+def shoot(name=None):
+    global shots; shots+=1
+    for i in(0,1): subprocess.run(['import','-window','root','-quality','82',f'shots/{name or "t%03d"%shots}_{NAMES[i]}.jpg'],env={**os.environ,'DISPLAY':f':{11+i}'})
+def wait(cond,limit):
+    end=time.time()+limit
+    while time.time()<end:
+        if cond(): return True
+        time.sleep(1)
+    return False
+def hold(on):
+    for i in(0,1): x(i,'mousedown' if on else 'mouseup',3)
+def strafe(k): x(0,'keyup','a','keyup','d','keydown','ad'[k%2])
+if not wait(lambda:all(f'{n} joined the game' in text() for n in NAMES),420): log('FAIL players did not join'); shoot('nojoin'); raise SystemExit(1)
+time.sleep(12); r=Rcon(); r('function duo:build')
+def gather():
+    r('tp Petya 0.5 101 3.2 180 35'); r('tp Masha 3.2 101 0.5 90 35'); time.sleep(2)
+    for i in(0,1): focus(i)
+# --- players against each other
+gather(); shoot('start'); x(0,'keydown','shift'); time.sleep(.7); x(0,'click',3); time.sleep(.5); x(0,'keyup','shift'); time.sleep(1); shoot('pvp_start')
+r('tp Petya 0.5 101 6.5'); r('tp Masha 0.5 101 -4.5'); r('tag @a add pvp'); time.sleep(3); hold(True); t=time.time()
+while time.time()-t<30: time.sleep(5); shoot()
+hold(False); shoot('pvp'); r('tag @a remove pvp')
+wait(lambda:'Snow fight over' in text(),110); log('PVP',re.findall(r'Snow fight over.*',text())); shoot('pvp_end')
+# --- both against the snowmen
+r('clear @a'); gather(); x(0,'click',3); time.sleep(2); shoot('pve_start'); first=True; wave=1; end=time.time()+840; k=0
+if 'Snowman fight started with 2 players' not in text(): log('FAIL the heap did not start the fight')
+r('tag @a add pve'); hold(True); seen=set(); lost=0
+while time.time()<end:
+    time.sleep(1.2); k+=1; strafe(k//2); now=text()
+    if k%5==0: shoot()
+    for m in re.findall(r'Snowman fight: .*',now):
+        if m not in seen: seen.add(m); log(m); time.sleep(.6); shoot('ev%02d'%len(seen))
+    n=len(re.findall('Snowman fight lost',now))
+    if n>lost:
+        lost=n; wave=int(re.findall(r'lost on wave (\d)',now)[-1]); log('lost on wave',wave); shoot(f'lost{n}'); time.sleep(1.5); r('tp @a 2 101 2'); r(f'execute positioned 0 101 0 run snowmen {wave}'); hold(False); time.sleep(.3); hold(True)
+    if 'Snowman fight won' in now: log('PASS won'); break
+hold(False); x(0,'keyup','a','keyup','d'); shoot('won'); r('tag @a remove pve'); r('data get entity Petya Inventory'); r('execute if entity @e[type=#duo:snowmen] run say FAIL snowmen left'); r('attribute Masha minecraft:movement_speed get'); r('attribute Masha minecraft:jump_strength get')
+r('execute if items entity Masha container.* wintertale:ice_crown run say PASS crown')
+# --- the crown on the head and on the floor, and all four snowmen in a row
+r('item replace entity Masha armor.head with wintertale:ice_crown'); r('setblock 2 101 0 wintertale:ice_crown'); r('tp Petya 0.5 101 4.5 180 12'); r('tp Masha 0.5 101 1.4 0 0'); time.sleep(3); shoot('crown')
+r('tp Petya 2.5 101 2.5 180 40'); time.sleep(1); shoot('crown_block')
+r('fill 0 101 0 2 101 0 minecraft:air')
+for i,n in enumerate(('plain','quick','big','king')): r(f'summon wintertale:snowman_{n} {(-3.4,-1.2,1.4,5)[i]} 101 0.5 {{NoAI:1b,Rotation:[0f,0f]}}')
+r('tp Petya 1 101.5 9 180 2'); r('tp Masha 1 101 14 0 0'); time.sleep(3); shoot('row')
+hold(False); log('DONE')

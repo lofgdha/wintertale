@@ -59,6 +59,15 @@ neoForge {
             programArguments.addAll '--quickPlaySingleplayer', 'world', '--width', '1280', '--height', '800'
         }
 
+        // Two players for the local server, used by tools/duo.py.
+        ['Petya', 'Masha'].each { player ->
+            create('duo' + player) {
+                client()
+                gameDirectory = project.file('run-' + player)
+                programArguments.addAll '--quickPlayMultiplayer', '127.0.0.1:25565', '--username', player, '--width', '854', '--height', '480'
+            }
+        }
+
         server {
             server()
             programArgument '--nogui'

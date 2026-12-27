@@ -26,5 +26,7 @@ execute if block 9 203 1 wintertale:garland_color[shape=10] run say PASS split r
 execute unless block 9 203 1 wintertale:garland_color[shape=10] run say FAIL split right 4
 execute if entity @e[type=item,nbt={Item:{id:"minecraft:diamond"}}] run say PASS broken gift gives its content
 execute unless entity @e[type=item,nbt={Item:{id:"minecraft:diamond"}}] run say FAIL broken gift gives its content
+execute if entity @e[type=item,nbt={Item:{id:"wintertale:ice_crown",components:{"minecraft:lore":["Petya"]}}}] run say PASS crown keeps the names
+execute unless entity @e[type=item,nbt={Item:{id:"wintertale:ice_crown",components:{"minecraft:lore":["Petya"]}}}] run say FAIL crown keeps the names
 say SMOKE DONE
 stop

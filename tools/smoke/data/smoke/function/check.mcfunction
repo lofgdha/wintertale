@@ -1,3 +1,11 @@
+execute if entity @e[type=wintertale:snowman_king] run say PASS snowman king
+execute unless entity @e[type=wintertale:snowman_king] run say FAIL snowman king
+execute if entity @e[type=wintertale:snowman_big] run say PASS snowman big
+execute unless entity @e[type=wintertale:snowman_big] run say FAIL snowman big
+execute if entity @e[type=wintertale:snowman_quick] run say PASS snowman quick
+execute unless entity @e[type=wintertale:snowman_quick] run say FAIL snowman quick
+execute if entity @e[type=wintertale:snowman_plain] run say PASS snowman plain
+execute unless entity @e[type=wintertale:snowman_plain] run say FAIL snowman plain
 execute if block 10 205 12 wintertale:big_tree[part=4,lights=2] run say PASS big tree stands
 execute unless block 10 205 12 wintertale:big_tree[part=4,lights=2] run say FAIL big tree stands
 execute if block 0 203 1 wintertale:garland_color[shape=14] run say PASS garland 0
@@ -32,5 +40,6 @@ execute if block 0 201 9 wintertale:gift_red{note:"hi",content:{id:"minecraft:di
 execute unless block 0 201 9 wintertale:gift_red{note:"hi",content:{id:"minecraft:diamond",count:3}} run say FAIL gift data
 setblock 4 203 0 minecraft:air destroy
 setblock 0 201 9 minecraft:air destroy
+setblock 16 201 9 minecraft:air destroy
 setblock 10 203 12 minecraft:air destroy
 schedule function smoke:after 10t

@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -160,6 +161,7 @@ final class SnowFight {
     }
 
     private void finish(List<ServerPlayer> players) {
+        LogUtils.getLogger().info("Snow fight over: {}", table());
         int best = players.stream().mapToInt(player -> scores.get(player.getUUID())).max().orElse(0);
         List<ServerPlayer> winners = players.stream().filter(player -> scores.get(player.getUUID()) == best).toList();
         String result = winners.size() > 1 ? "Ничья! Какао всем"
