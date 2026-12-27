@@ -395,6 +395,7 @@ final class SnowmanFight {
 
     private void runWave(List<ServerPlayer> present) {
         waveAge++;
+        present.forEach(Rewards::reload);
         if (waveAge % REFILL_EVERY == 0) {
             present.forEach(player -> Rewards.refillSnowballs(player, REFILL_TO));
         }

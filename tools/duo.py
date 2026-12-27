@@ -33,7 +33,7 @@ def strafe(k):
 if not wait(lambda:all(f'{n} joined the game' in text() for n in NAMES),420): log('FAIL players did not join'); shoot('nojoin'); raise SystemExit(1)
 time.sleep(12); r=Rcon(); r('function duo:build')
 def gather():
-    r('tp Petya 0.5 101 3.2 180 35'); r('tp Masha 3.2 101 0.5 90 35'); time.sleep(2)
+    r('tp Petya 0.5 101 3.2 180 20'); r('tp Masha 3.2 101 0.5 90 20'); time.sleep(2)
     for i in(0,1): focus(i)
 # --- players against each other
 gather()

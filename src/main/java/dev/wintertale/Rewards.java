@@ -62,11 +62,27 @@ final class Rewards {
 
     /** Snowballs go to the hand if it is free: in the middle of a fight nobody wants to look for them. */
     static void giveSnowballs(Player player, int count) {
+        reload(player);
         ItemStack stack = new ItemStack(Items.SNOWBALL, count);
-        if (player.getMainHandItem().isEmpty() && !player.getInventory().contains(held -> held.is(Items.SNOWBALL))) {
+        if (player.getMainHandItem().isEmpty()) {
             player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         } else {
             give(player, stack);
+        }
+    }
+
+    /** Moves a spare stack of snowballs into an empty hand. */
+    static void reload(Player player) {
+        if (!player.getMainHandItem().isEmpty()) {
+            return;
+        }
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (stack.is(Items.SNOWBALL)) {
+                player.getInventory().setItem(slot, ItemStack.EMPTY);
+                player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+                return;
+            }
         }
     }
 
