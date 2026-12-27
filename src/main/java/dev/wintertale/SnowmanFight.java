@@ -32,7 +32,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -163,7 +162,7 @@ final class SnowmanFight {
             boolean wasAngry = fight.isKingAngry();
             thrower.level().playSound(null, thrower.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.4F, 1.5F);
             if (snowman.takeHit(motion)) {
-                Rewards.give(thrower, new ItemStack(Items.SNOWBALL, LOOT));
+                Rewards.giveSnowballs(thrower, LOOT);
                 if (snowman == fight.king) {
                     fight.snowmen.stream().filter(other -> other != snowman && !other.isMelting()).forEach(SnowmanEntity::melt);
                 }
@@ -196,10 +195,11 @@ final class SnowmanFight {
         return chosen;
     }
 
-    /** Only a few swing at once, and never two in the same moment. */
+    /** Only a few swing at once, and the throws are spread out in time. */
     boolean allowSwing() {
         int limit = Math.min(3, (wave >= 2 ? 1 : 0) + Math.min(2, fighters.size()));
-        if (sinceSwing < 8 || snowmen.stream().filter(SnowmanEntity::isSwinging).count() >= limit) {
+        int gap = fighters.size() == 1 ? 28 : wave < 2 ? 20 : 15;
+        if (sinceSwing < gap || snowmen.stream().filter(SnowmanEntity::isSwinging).count() >= limit) {
             return false;
         }
         sinceSwing = 0;
@@ -436,8 +436,9 @@ final class SnowmanFight {
     private void endWave(List<ServerPlayer> present) {
         ItemStack treat = TREATS.get(wave).get();
         for (ServerPlayer player : present) {
-            Rewards.give(player, treat.copy());
+            // Snowballs first, or the treat would take the empty hand.
             Rewards.refillSnowballs(player, REFILL_TO);
+            Rewards.give(player, treat.copy());
             Fighter fighter = fighters.get(player.getUUID());
             if (fighter.frozen) {
                 thaw(player, fighter, WARMTH_AFTER_THAW);

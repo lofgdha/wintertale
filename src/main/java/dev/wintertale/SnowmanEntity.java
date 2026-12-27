@@ -250,8 +250,13 @@ public final class SnowmanEntity extends PathfinderMob {
             act(Act.RISE);
             return;
         }
+        // Too close to dodge: back off instead of throwing.
+        boolean tooClose = distance < 4;
+        if (tooClose && restless > 15) {
+            restless = 0;
+        }
         if (--restless <= 0 || getNavigation().isDone() && restless < 20) {
-            restless = 40 + random.nextInt(40);
+            restless = tooClose ? 15 : 40 + random.nextInt(40);
             double want = switch (kind) {
                 case PLAIN -> 8 + random.nextInt(5);
                 case QUICK -> 6 + random.nextInt(5);
@@ -263,7 +268,7 @@ public final class SnowmanEntity extends PathfinderMob {
             double angle = Math.atan2(getZ() - target.getZ(), getX() - target.getX()) + turn;
             getNavigation().moveTo(target.getX() + Math.cos(angle) * want, target.getY(), target.getZ() + Math.sin(angle) * want, 1.0);
         }
-        if (--cooldown <= 0 && sees && fight.allowSwing()) {
+        if (--cooldown <= 0 && sees && !tooClose && fight.allowSwing()) {
             getNavigation().stop();
             restless = 0;
             startSwing();

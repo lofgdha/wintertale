@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -55,7 +56,17 @@ final class Rewards {
             }
         }
         if (have < upTo) {
-            give(player, new ItemStack(Items.SNOWBALL, upTo - have));
+            giveSnowballs(player, upTo - have);
+        }
+    }
+
+    /** Snowballs go to the hand if it is free: in the middle of a fight nobody wants to look for them. */
+    static void giveSnowballs(Player player, int count) {
+        ItemStack stack = new ItemStack(Items.SNOWBALL, count);
+        if (player.getMainHandItem().isEmpty() && !player.getInventory().contains(held -> held.is(Items.SNOWBALL))) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        } else {
+            give(player, stack);
         }
     }
 

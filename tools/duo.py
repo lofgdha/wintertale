@@ -28,13 +28,18 @@ def wait(cond,limit):
     return False
 def hold(on):
     for i in(0,1): x(i,'mousedown' if on else 'mouseup',3)
-def strafe(k): x(0,'keyup','a','keyup','d','keydown','ad'[k%2])
+def strafe(k):
+    for i in(0,1): x(i,'keyup','a','keyup','d','keydown','ad'[(k+i)%2])
 if not wait(lambda:all(f'{n} joined the game' in text() for n in NAMES),420): log('FAIL players did not join'); shoot('nojoin'); raise SystemExit(1)
 time.sleep(12); r=Rcon(); r('function duo:build')
 def gather():
     r('tp Petya 0.5 101 3.2 180 35'); r('tp Masha 3.2 101 0.5 90 35'); time.sleep(2)
     for i in(0,1): focus(i)
 # --- players against each other
+gather()
+# The first click only makes the game catch the mouse.
+r('tp @a ~ ~ ~ 0 -60'); time.sleep(1)
+for i in(0,1): x(i,'click',3)
 gather(); shoot('start'); x(0,'keydown','shift'); time.sleep(.7); x(0,'click',3); time.sleep(.5); x(0,'keyup','shift'); time.sleep(1); shoot('pvp_start')
 r('tp Petya 0.5 101 6.5'); r('tp Masha 0.5 101 -4.5'); r('tag @a add pvp'); time.sleep(3); hold(True); t=time.time()
 while time.time()-t<30: time.sleep(5); shoot()
@@ -46,19 +51,19 @@ if 'Snowman fight started with 2 players' not in text(): log('FAIL the heap did 
 r('tag @a add pve'); hold(True); seen=set(); lost=0
 while time.time()<end:
     time.sleep(1.2); k+=1; strafe(k//2); now=text()
-    if k%5==0: shoot()
+    if k%5==0: shoot(); r('time set 6000')
     for m in re.findall(r'Snowman fight: .*',now):
         if m not in seen: seen.add(m); log(m); time.sleep(.6); shoot('ev%02d'%len(seen))
     n=len(re.findall('Snowman fight lost',now))
     if n>lost:
         lost=n; wave=int(re.findall(r'lost on wave (\d)',now)[-1]); log('lost on wave',wave); shoot(f'lost{n}'); time.sleep(1.5); r('tp @a 2 101 2'); r(f'execute positioned 0 101 0 run snowmen {wave}'); hold(False); time.sleep(.3); hold(True)
     if 'Snowman fight won' in now: log('PASS won'); break
-hold(False); x(0,'keyup','a','keyup','d'); shoot('won'); r('tag @a remove pve'); r('data get entity Petya Inventory'); r('execute if entity @e[type=#duo:snowmen] run say FAIL snowmen left'); r('attribute Masha minecraft:movement_speed get'); r('attribute Masha minecraft:jump_strength get')
+hold(False); [x(i,'keyup','a','keyup','d') for i in(0,1)]; shoot('won'); r('tag @a remove pve'); r('data get entity Petya Inventory'); r('execute if entity @e[type=#duo:snowmen] run say FAIL snowmen left'); r('attribute Masha minecraft:movement_speed get'); r('attribute Masha minecraft:jump_strength get')
 r('execute if items entity Masha container.* wintertale:ice_crown run say PASS crown')
 # --- the crown on the head and on the floor, and all four snowmen in a row
 r('item replace entity Masha armor.head with wintertale:ice_crown'); r('setblock 2 101 0 wintertale:ice_crown'); r('tp Petya 0.5 101 4.5 180 12'); r('tp Masha 0.5 101 1.4 0 0'); time.sleep(3); shoot('crown')
 r('tp Petya 2.5 101 2.5 180 40'); time.sleep(1); shoot('crown_block')
 r('fill 0 101 0 2 101 0 minecraft:air')
 for i,n in enumerate(('plain','quick','big','king')): r(f'summon wintertale:snowman_{n} {(-3.4,-1.2,1.4,5)[i]} 101 0.5 {{NoAI:1b,Rotation:[0f,0f]}}')
-r('tp Petya 1 101.5 9 180 2'); r('tp Masha 1 101 14 0 0'); time.sleep(3); shoot('row')
-hold(False); log('DONE')
+r('tp Petya 1 101.5 9 180 2'); r('time set 6000'); r('tp Masha 1 101 14 0 0'); time.sleep(3); shoot('row')
+r('kill @e[type=#duo:snowmen]'); r('execute if entity @e[type=#duo:snowmen] run say FAIL kill'); r('tp Masha 1 101 2 0 0'); r('summon wintertale:snowdrift 1.5 101 2.5'); r('summon wintertale:snowman_king -4 101 0.5 {Rotation:[-40f,0f]}'); r('tp Petya 1 101.5 7 180 10'); time.sleep(2); shoot('drift'); log('DONE')
