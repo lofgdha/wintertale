@@ -6,11 +6,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** Client-only entry point; never loaded on a dedicated server. */
 @Mod(value = WinterTale.MODID, dist = Dist.CLIENT)
 public class WinterTaleClient {
     public WinterTaleClient(IEventBus modBus) {
+        StormSky.register(NeoForge.EVENT_BUS);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerEntityRenderer(WinterTale.SLED.get(), SledRenderer::new);
             WinterTale.SNOWMEN.values().forEach(type -> event.registerEntityRenderer(type.get(), SnowmanRenderer::new));
