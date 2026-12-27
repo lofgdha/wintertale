@@ -13,9 +13,9 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 /** Heavy clouds while the Snow King is around. Only the picture changes, the weather of the world does not. */
 final class StormSky {
     private static final float STEP = 1 / 60F;
-    private static final float SKY_RED = 0.33F;
-    private static final float SKY_GREEN = 0.38F;
-    private static final float SKY_BLUE = 0.45F;
+    private static final float SKY_RED = 0.29F;
+    private static final float SKY_GREEN = 0.34F;
+    private static final float SKY_BLUE = 0.41F;
     /** Clouds are a little lighter than the sky, or they would vanish in it. */
     private static final float CLOUD = 1.25F;
 

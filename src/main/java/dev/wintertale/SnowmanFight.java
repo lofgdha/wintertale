@@ -556,8 +556,6 @@ final class SnowmanFight {
         }
         present.forEach(bar::addPlayer);
         boolean boss = king != null && pause == 0;
-        // The clouds are drawn by StormSky; this dims the light under them.
-        bar.setDarkenScreen(boss);
         bar.setName(Component.literal(boss ? "Снежный король" : "Волна " + (wave + 1) + " из " + LAST_WAVE));
         bar.setColor(boss && isKingAngry() ? BossEvent.BossBarColor.PURPLE : BossEvent.BossBarColor.BLUE);
         int left = boss ? king.hitsLeft() : snowmen.stream().mapToInt(SnowmanEntity::hitsLeft).sum();
