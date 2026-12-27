@@ -39,7 +39,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 14
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers imagemagick > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers imagemagick xdotool > /dev/null
           rm -rf run/world/datapacks/smoke && mkdir -p run/saves && mv run/world run/saves/world && cp -r tools/scene run/saves/world/datapacks/
           printf 'onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\nrenderDistance:6\nmaxFps:30\nchatVisibility:2\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\njoinedFirstServer:true\n' > run/options.txt
           Xvfb :9 -screen 0 1280x800x24 +extension GLX > /dev/null 2>&1 &
@@ -48,9 +48,9 @@ jobs:
           for i in $(seq 1 330); do
             sleep 2
             N=$(grep -o "SHOT [0-9]*" client.log | tail -1 | cut -d' ' -f2)
-            if [ -n "$N" ] && [ ! -f shots/$N.jpg ]; then sleep 3; import -window root -quality 88 shots/$N.jpg; fi
+            if [ -n "$N" ] && [ ! -f shots/$N.jpg ]; then sleep 3; if [ "$N" = 8 ]; then W=$(xdotool search --name Minecraft | tail -1); xdotool windowfocus "$W"; sleep 1; xdotool key e; sleep 2; xdotool mousemove 424 601; sleep 2; fi; import -window root -quality 88 shots/$N.jpg; fi
             [ $((i % 30)) = 0 ] && import -window root -quality 60 shots/t$i.jpg
-            grep -q "SHOTS DONE" client.log && [ -f shots/7.jpg ] && break
+            grep -q "SHOTS DONE" client.log && [ -f shots/8.jpg ] && break
             pgrep -f runPreview > /dev/null || break
           done
           grep -v Masking client.log | grep -E "ERROR|WARN|Exception|Caused|OpenGL|Vulkan|SHOT|wintertale" | head -150 > shots/log.txt; tail -60 client.log >> shots/log.txt

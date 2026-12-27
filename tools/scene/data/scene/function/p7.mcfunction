@@ -1,2 +1,2 @@
 say SHOT 7
-say SHOTS DONE
+schedule function scene:s8 110t

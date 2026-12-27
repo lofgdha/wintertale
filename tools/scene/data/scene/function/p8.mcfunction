@@ -1,0 +1,2 @@
+say SHOT 8
+say SHOTS DONE
