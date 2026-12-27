@@ -38,7 +38,6 @@ jobs:
           gh release view "v$VERSION" >/dev/null 2>&1 || gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Winter Tale $VERSION" --notes "Minecraft 26.2, NeoForge"
           gh release upload "v$VERSION" "build/libs/wintertale-$VERSION.jar" --clobber
       - name: Take screenshots in the real game
-        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         timeout-minutes: 14
         run: |

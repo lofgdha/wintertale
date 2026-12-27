@@ -61,7 +61,7 @@ while time.time()<end:
 hold(False); [x(i,'keyup','a','keyup','d') for i in(0,1)]; shoot('won'); r('tag @a remove pve'); r('data get entity Petya Inventory'); r('execute if entity @e[type=#duo:snowmen] run say FAIL snowmen left'); r('attribute Masha minecraft:movement_speed get'); r('attribute Masha minecraft:jump_strength get')
 r('execute if items entity Masha container.* wintertale:ice_crown run say PASS crown')
 r('execute if block 14 101 0 minecraft:snow[layers=3] if block 13 101 -13 minecraft:wheat if block 13 100 -13 minecraft:farmland run say PASS crops and real snow untouched')
-r('execute if block -14 101 -12 minecraft:air run say PASS no snow in the house'); time.sleep(3); shoot('melting'); time.sleep(11); log('left after the fight:'); r('fill -21 95 -21 21 112 21 minecraft:air replace wintertale:fight_snow'); shoot('melted')
+r('execute if block -14 102 -12 minecraft:air run say PASS no snow in the house'); time.sleep(3); shoot('melting'); time.sleep(11); log('left after the fight:'); r('fill -21 97 -21 21 112 21 minecraft:air replace wintertale:fight_snow'); shoot('melted')
 # --- the crown on the head and on the floor, and all four snowmen in a row
 r('item replace entity Masha armor.head with wintertale:ice_crown'); r('setblock 2 101 0 wintertale:ice_crown'); r('tp Petya 0.5 101 4.5 180 12'); r('tp Masha 0.5 101 1.4 0 0'); time.sleep(3); shoot('crown')
 r('tp Petya 2.5 101 2.5 180 40'); time.sleep(1); shoot('crown_block')
