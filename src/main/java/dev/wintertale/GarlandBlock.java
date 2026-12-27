@@ -34,7 +34,7 @@ final class GarlandBlock extends WallDecorBlock {
     /** Position i in a curve of n blocks is stored as n * (n - 1) / 2 + i. */
     private static final IntegerProperty SHAPE = IntegerProperty.create("shape", 0, SPAN * (SPAN + 1) / 2 - 1);
     private static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
-    private static final String[] MODE_NAMES = {"горит ровно", "мигает", "бегущий огонёк"};
+    static final String[] MODE_NAMES = {"горит ровно", "мигает", "бегущий огонёк"};
     private static final int MAX_STRING = 256;
 
     GarlandBlock(Properties properties) {
@@ -43,7 +43,7 @@ final class GarlandBlock extends WallDecorBlock {
     }
 
     @Override
-    public int mood() {
+    public int mood(BlockState state) {
         return 2;
     }
 

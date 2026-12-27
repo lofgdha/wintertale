@@ -20,15 +20,13 @@ import net.minecraft.world.phys.BlockHitResult;
 final class StarBlock extends FloorDecorBlock {
     static final int MOOD_NEEDED = 60;
     private static final int RADIUS = 10;
-    /** One kind of decoration gives at most this much, so variety matters. */
-    private static final int MAX_PER_KIND = 12;
 
     StarBlock(Properties properties) {
         super(properties, 2, 16);
     }
 
     @Override
-    public int mood() {
+    public int mood(BlockState state) {
         return 0;
     }
 
@@ -63,9 +61,11 @@ final class StarBlock extends FloorDecorBlock {
         Map<Block, Integer> kinds = new HashMap<>();
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, -RADIUS * 2, -RADIUS), center.offset(RADIUS, RADIUS, RADIUS))) {
             if (level.getBlockState(pos).getBlock() instanceof Festive festive) {
-                kinds.merge(level.getBlockState(pos).getBlock(), festive.mood(), Integer::sum);
+                BlockState found = level.getBlockState(pos);
+                kinds.merge(found.getBlock(), festive.mood(found), Integer::sum);
             }
         }
-        return kinds.values().stream().mapToInt(value -> Math.min(value, MAX_PER_KIND)).sum();
+        return kinds.entrySet().stream()
+                .mapToInt(entry -> Math.min(entry.getValue(), ((Festive) entry.getKey()).moodLimit())).sum();
     }
 }

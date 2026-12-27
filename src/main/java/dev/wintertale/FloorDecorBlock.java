@@ -17,7 +17,7 @@ class FloorDecorBlock extends Block implements Festive {
     }
 
     @Override
-    public int mood() {
+    public int mood(BlockState state) {
         return 3;
     }
 

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " L ",
+  "LLL",
+  "LSL"
+ ],
+ "key": {
+  "L": "minecraft:spruce_leaves",
+  "S": "minecraft:spruce_log"
+ },
+ "result": {
+  "id": "wintertale:big_tree",
+  "count": 1
+ }
+}

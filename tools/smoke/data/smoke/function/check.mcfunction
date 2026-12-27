@@ -1,3 +1,5 @@
+execute if block 10 205 12 wintertale:big_tree[part=4,lights=2] run say PASS big tree stands
+execute unless block 10 205 12 wintertale:big_tree[part=4,lights=2] run say FAIL big tree stands
 execute if block 0 203 1 wintertale:garland_color[shape=14] run say PASS garland 0
 execute unless block 0 203 1 wintertale:garland_color[shape=14] run say FAIL garland 0
 execute if block 1 203 1 wintertale:garland_color[shape=13] run say PASS garland 1
@@ -30,4 +32,5 @@ execute if block 0 201 9 wintertale:gift_red{note:"hi",content:{id:"minecraft:di
 execute unless block 0 201 9 wintertale:gift_red{note:"hi",content:{id:"minecraft:diamond",count:3}} run say FAIL gift data
 setblock 4 203 0 minecraft:air destroy
 setblock 0 201 9 minecraft:air destroy
+setblock 10 203 12 minecraft:air destroy
 schedule function smoke:after 10t

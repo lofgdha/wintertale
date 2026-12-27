@@ -32,4 +32,10 @@ setblock 14 201 5 wintertale:gift_gold
 setblock 12 203 1 wintertale:wreath[facing=south]
 setblock 14 203 1 wintertale:stocking[facing=south]
 setblock 0 201 9 wintertale:gift_red{content:{id:"minecraft:diamond",count:3},giver_name:"Test",note:"hi"}
+setblock 10 200 12 minecraft:stone
+setblock 10 201 12 wintertale:big_tree[part=0,lights=2,balls=3]
+setblock 10 202 12 wintertale:big_tree[part=1,lights=2,balls=3]
+setblock 10 203 12 wintertale:big_tree[part=2,lights=2,balls=3]
+setblock 10 204 12 wintertale:big_tree[part=3,lights=2,balls=3]
+setblock 10 205 12 wintertale:big_tree[part=4,lights=2,balls=3]
 schedule function smoke:check 20t

@@ -26,7 +26,7 @@ final class OrnamentBlock extends AttachedBlock {
     }
 
     @Override
-    public int mood() {
+    public int mood(BlockState state) {
         return 1;
     }
 

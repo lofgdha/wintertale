@@ -41,10 +41,18 @@ public class WinterTale {
             block("ornament_" + color, OrnamentBlock::new, 3, SoundType.GLASS);
         }
         block("garland_color", GarlandBlock::new, 11, SoundType.LANTERN);
-        block("garland_warm", GarlandBlock::new, 13, SoundType.LANTERN);
+    }
+
+    static final DeferredBlock<GarlandBlock> GARLAND_WARM = block("garland_warm", GarlandBlock::new, 13, SoundType.LANTERN);
+
+    static {
         block("wreath", props -> new WallDecorBlock(props, 1, 1, 15, 15), 0, SoundType.GRASS);
         block("stocking", props -> new WallDecorBlock(props, 2, 1, 11, 15), 0, SoundType.WOOL);
     }
+
+    static final DeferredBlock<BigTreeBlock> BIG_TREE = add("big_tree", BLOCKS.registerBlock("big_tree", BigTreeBlock::new,
+            () -> BlockBehaviour.Properties.of().strength(0.8F).sound(SoundType.GRASS).noOcclusion()
+                    .lightLevel(BigTreeBlock::light)));
 
     static final DeferredBlock<StarBlock> STAR = block("tree_star", StarBlock::new, 14, SoundType.METAL);
 
@@ -68,7 +76,7 @@ public class WinterTale {
     static {
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup." + MODID))
-                .icon(() -> new ItemStack(STAR.get()))
+                .icon(() -> new ItemStack(BIG_TREE.get()))
                 .displayItems((params, output) -> ALL.forEach(block -> output.accept(new ItemStack(block.get()))))
                 .build());
     }
@@ -85,8 +93,11 @@ public class WinterTale {
 
     private static <B extends Block> DeferredBlock<B> block(String name, Function<BlockBehaviour.Properties, B> factory,
             int light, SoundType sound) {
-        DeferredBlock<B> block = BLOCKS.registerBlock(name, factory,
-                () -> BlockBehaviour.Properties.of().strength(0.3F).sound(sound).noOcclusion().lightLevel(state -> light));
+        return add(name, BLOCKS.registerBlock(name, factory,
+                () -> BlockBehaviour.Properties.of().strength(0.3F).sound(sound).noOcclusion().lightLevel(state -> light)));
+    }
+
+    private static <B extends Block> DeferredBlock<B> add(String name, DeferredBlock<B> block) {
         ITEMS.registerSimpleBlockItem(block);
         ALL.add(block);
         return block;

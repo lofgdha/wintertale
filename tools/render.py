@@ -107,31 +107,11 @@ def room():
     s.garland('warm',7,(6.2,5.6,0),(-1,0,0),180); s.garland('warm',4,(11.7,5.6,0),(-1,0,0),180); s.garland('warm',7,(0,5.2,0),(0,0,1),90)
     s.box((0,7.6,0),(X+2,8,.5),'v_dark')
     # tree
-    tx,tz=3,3; L=set()
-    for y,rad in((1,2),(2,2),(3,1),(4,1),(5,0)):
-        for a in range(-2,3):
-            for b in range(-2,3):
-                if abs(a)+abs(b)<=rad+(rad>1 and y==1) and max(abs(a),abs(b))<=rad: L.add((tx+a,y,tz+b))
-    s.box((tx+.0,0,tz),(tx+1,1,tz+1),'v_log')
-    for p in L:
-        sk=[k for k,d in AX.items() if (p[0]+d[0],p[1]+d[1],p[2]+d[2]) in L]; s.box(p,[v+1 for v in p],'v_leaf',skip=sk); s.box([v+.12 for v in p],[v+.88 for v in p],'needles',skip=sk)
-    yaw=dict(north=0,east=90,south=180,west=270); i=0; run=lambda f:dict(north=(1,0,0),east=(0,0,1),south=(-1,0,0),west=(0,0,-1))[f]; lit=set()
-    for f in yaw:
-        d=AX[f]; cells={(p[0]+d[0],p[1],p[2]+d[2]) for p in L if p[1] in(2,4)}-L; st=run(f)
-        for c in sorted(cells):
-            if tuple(a-b for a,b in zip(c,st)) in cells: continue
-            n=0
-            while tuple(a+b*n for a,b in zip(c,st)) in cells: lit.add((tuple(a+b*n for a,b in zip(c,st)),f)); n+=1
-            s.garland('color' if c[1]==2 else 'warm',n,c,st,yaw[f])
-    for p in sorted(L):
-        for k in('south','east','west'):
-            q=(p[0]+AX[k][0],p[1],p[2]+AX[k][2])
-            if q in L or (q,k) in lit: continue
-            i+=1
-            if random.random()<.85: s.model('ornament_'+BALLS[i%6]+'_wall',(q[0]+random.uniform(-.15,.15)*(k=='south'),q[1]+random.uniform(-.1,.15),q[2]),yaw[k])
-        if (p[0],p[1]-1,p[2]) not in L and p[1]==1 and p[2]>tz: s.model('ornament_'+BALLS[(i+2)%6]+'_ceiling',(p[0],0,p[2]))
-    s.model('tree_star',(tx,6,tz),32)
-    for g,x,z,y in(('red',4.2,5.1,15),('gold',2.1,5.3,-20),('blue',5.4,4.1,40),('green',3.2,6.1,8),('red',5.3,5.5,-12),('green',1.0,4.9,30)): s.model('gift_'+g,(x,.06,z),y,.95 if x<5 else .8)
+    tx,tz=2.35,3.1
+    for p in range(5):
+        for n in(f'big_tree_{p}',f'big_tree_lights_color_0_{p}',*[f'big_tree_balls_{l}_{p}' for l in range(3)]): s.model(n,(tx,p,tz))
+    s.model('tree_star',(tx,5,tz),32)
+    for g,x,z,y in(('red',3.7,4.9,15),('gold',1.5,5.0,-20),('blue',4.7,3.9,40),('green',2.6,5.6,8),('red',4.8,5.3,-12),('green',.5,4.4,30)): s.model('gift_'+g,(x,.06,z),y,.95 if x<5 else .8)
     s.box((8.1,.75,4),(10.1,.9,5.6),'v_dark'); 
     for x in(8.2,9.8):
         for z in(4.1,5.3): s.box((x,0,z),(x+.18,.75,z+.18),'v_log')
@@ -145,7 +125,7 @@ if __name__=='__main__':
     font=ImageFont.truetype([f for f in('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',) if os.path.exists(f)][0],21); n=list(C['items']); cw,ch=270,270; cols=4; rows=-(-len(n)//cols); im=Image.new('RGB',(cols*cw,rows*ch+70),(24,64,50)); d=ImageDraw.Draw(im); d.text((24,20),'Зимняя сказка: модели из мода',font=ImageFont.truetype(font.path,30),fill=(250,240,215))
     for i,k in enumerate(n):
         m=C['items'][k]; s=Scene(); w='wall' in m or k in('wreath','stocking') or 'garland' in k; (s.garland(m.split('_')[1],3,(-1.5,-.35,-.5),(1,0,0),0) if 'garland' in m else s.model(m,(-.5,-.5,-.5),0)); s.lights=[((-1.2,1.6,-2.2),(1.5,1.4,1.25))]
-        tall=k in('mini_tree','tree_star'); e=(-.8,.85,-1.75) if not w else(-.36,.22,-1.7); f=2.2 if tall else 1; at=(0,.42 if tall else -.06 if not w else 0,.1); p=s.render(480,440,[v*(1.95 if tall else 2.3 if 'garland' in m else 1.12)+(.4 if tall and j==1 else 0) for j,v in enumerate(e)],at,33,(.62,.63,.68),bg=None,bloom=.35)
+        tall=k in('mini_tree','tree_star','big_tree'); e=(-.8,.85,-1.75) if not w else(-.36,.22,-1.7); f=2.2 if tall else 1; at=(0,.42 if tall else -.06 if not w else 0,.1); p=s.render(480,440,[v*(1.95 if tall else 2.3 if 'garland' in m else 1.12)+(.4 if tall and j==1 else 0) for j,v in enumerate(e)],at,33,(.62,.63,.68),bg=None,bloom=.35)
         x,y=i%cols*cw,70+i//cols*ch; im.paste(p,(x+15,y)); t=C['names'][k]; ws=t.split(); ls=[t] if d.textlength(t,font=font)<cw-14 else [' '.join(ws[:-1]),ws[-1]]
         for j,q in enumerate(ls): d.text((x+cw/2,y+212+j*24),q,font=font,fill=(250,240,215),anchor='ma')
     im.save(f'{out}/winter_models.png')

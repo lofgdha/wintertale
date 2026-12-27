@@ -1,0 +1,449 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "part": "0"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "lights": "1"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_0_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "lights": "1"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_0_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "lights": "1"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_0_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "lights": "1"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_0_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "lights": "1"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_0_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "lights": "2"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_1_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "lights": "2"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_1_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "lights": "2"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_1_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "lights": "2"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_1_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "lights": "2"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_1_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "lights": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_2_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "lights": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_2_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "lights": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_2_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "lights": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_2_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "lights": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_color_2_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "lights": "4"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_0_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "lights": "4"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_0_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "lights": "4"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_0_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "lights": "4"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_0_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "lights": "4"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_0_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "lights": "5"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_1_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "lights": "5"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_1_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "lights": "5"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_1_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "lights": "5"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_1_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "lights": "5"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_1_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "lights": "6"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_2_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "lights": "6"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_2_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "lights": "6"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_2_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "lights": "6"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_2_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "lights": "6"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_lights_warm_2_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "balls": "1|2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_0_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "balls": "1|2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_0_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "balls": "1|2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_0_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "balls": "1|2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_0_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "balls": "1|2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_0_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "balls": "2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_1_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "balls": "2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_1_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "balls": "2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_1_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "balls": "2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_1_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "balls": "2|3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_1_4"
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "balls": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_2_0"
+   }
+  },
+  {
+   "when": {
+    "part": "1",
+    "balls": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_2_1"
+   }
+  },
+  {
+   "when": {
+    "part": "2",
+    "balls": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_2_2"
+   }
+  },
+  {
+   "when": {
+    "part": "3",
+    "balls": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_2_3"
+   }
+  },
+  {
+   "when": {
+    "part": "4",
+    "balls": "3"
+   },
+   "apply": {
+    "model": "wintertale:block/big_tree_balls_2_4"
+   }
+  }
+ ]
+}

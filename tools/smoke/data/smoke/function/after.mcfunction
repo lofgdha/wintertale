@@ -1,3 +1,9 @@
+execute if block 10 201 12 minecraft:air run say PASS whole tree falls
+execute unless block 10 201 12 minecraft:air run say FAIL whole tree falls
+execute if block 10 205 12 minecraft:air run say PASS tree top falls
+execute unless block 10 205 12 minecraft:air run say FAIL tree top falls
+execute if entity @e[type=item,nbt={Item:{id:"wintertale:big_tree",count:1}}] run say PASS tree drops itself
+execute unless entity @e[type=item,nbt={Item:{id:"wintertale:big_tree",count:1}}] run say FAIL tree drops itself
 execute if block 4 203 1 minecraft:air run say PASS garland drops without support
 execute unless block 4 203 1 minecraft:air run say FAIL garland drops without support
 execute if block 0 203 1 wintertale:garland_color[shape=9] run say PASS split left 0

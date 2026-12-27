@@ -1,0 +1,283 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "gold": "wintertale:block/gold",
+  "ornament_purple": "wintertale:block/ornament_purple",
+  "particle": "wintertale:block/gold"
+ },
+ "elements": [
+  {
+   "from": [
+    4.677384363301478,
+    -0.41200000000000614,
+    0.8183253175424379
+   ],
+   "to": [
+    8.877384363301477,
+    2.6119999999999948,
+    3.842325317542438
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.9,
+      6.488,
+      10.1,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "south": {
+     "uv": [
+      5.9,
+      6.488,
+      10.1,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "east": {
+     "uv": [
+      6.488,
+      6.488,
+      9.512,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "west": {
+     "uv": [
+      6.488,
+      6.488,
+      9.512,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "up": {
+     "uv": [
+      5.9,
+      6.488,
+      10.1,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "down": {
+     "uv": [
+      5.9,
+      6.488,
+      10.1,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    }
+   }
+  },
+  {
+   "from": [
+    5.265384363301477,
+    -1.000000000000007,
+    0.8183253175424379
+   ],
+   "to": [
+    8.289384363301478,
+    3.1999999999999886,
+    3.842325317542438
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.488,
+      5.9,
+      9.512,
+      10.1
+     ],
+     "texture": "#ornament_purple"
+    },
+    "south": {
+     "uv": [
+      6.488,
+      5.9,
+      9.512,
+      10.1
+     ],
+     "texture": "#ornament_purple"
+    },
+    "east": {
+     "uv": [
+      6.488,
+      5.9,
+      9.512,
+      10.1
+     ],
+     "texture": "#ornament_purple"
+    },
+    "west": {
+     "uv": [
+      6.488,
+      5.9,
+      9.512,
+      10.1
+     ],
+     "texture": "#ornament_purple"
+    },
+    "up": {
+     "uv": [
+      6.488,
+      6.488,
+      9.512,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "down": {
+     "uv": [
+      6.488,
+      6.488,
+      9.512,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    }
+   }
+  },
+  {
+   "from": [
+    5.265384363301477,
+    -0.41200000000000614,
+    0.2303253175424378
+   ],
+   "to": [
+    8.289384363301478,
+    2.6119999999999948,
+    4.430325317542438
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.488,
+      6.488,
+      9.512,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "south": {
+     "uv": [
+      6.488,
+      6.488,
+      9.512,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "east": {
+     "uv": [
+      5.9,
+      6.488,
+      10.1,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "west": {
+     "uv": [
+      5.9,
+      6.488,
+      10.1,
+      9.512
+     ],
+     "texture": "#ornament_purple"
+    },
+    "up": {
+     "uv": [
+      6.488,
+      5.9,
+      9.512,
+      10.1
+     ],
+     "texture": "#ornament_purple"
+    },
+    "down": {
+     "uv": [
+      6.488,
+      5.9,
+      9.512,
+      10.1
+     ],
+     "texture": "#ornament_purple"
+    }
+   }
+  },
+  {
+   "from": [
+    5.577384363301477,
+    3.094999999999999,
+    1.130325317542438
+   ],
+   "to": [
+    7.977384363301478,
+    4.094999999999999,
+    3.530325317542438
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.023,
+      11.905,
+      10.423,
+      12.905
+     ],
+     "texture": "#gold"
+    },
+    "south": {
+     "uv": [
+      5.577,
+      11.905,
+      7.977,
+      12.905
+     ],
+     "texture": "#gold"
+    },
+    "east": {
+     "uv": [
+      12.47,
+      11.905,
+      14.87,
+      12.905
+     ],
+     "texture": "#gold"
+    },
+    "west": {
+     "uv": [
+      1.13,
+      11.905,
+      3.53,
+      12.905
+     ],
+     "texture": "#gold"
+    },
+    "up": {
+     "uv": [
+      5.577,
+      1.13,
+      7.977,
+      3.53
+     ],
+     "texture": "#gold"
+    },
+    "down": {
+     "uv": [
+      5.577,
+      12.47,
+      7.977,
+      14.87
+     ],
+     "texture": "#gold"
+    }
+   }
+  }
+ ],
+ "ambientocclusion": false
+}
