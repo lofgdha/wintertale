@@ -171,7 +171,11 @@ public class WinterTale {
                     var center = BlockPos.containing(context.getSource().getPosition());
                     for (BlockPos pos : BlockPos.withinManhattan(center, 16, 16, 16)) {
                         if (level.getBlockState(pos).is(STAR.get())) {
-                            return NightGuest.visit(level, pos.immutable()) ? 1 : 0;
+                            if (NightGuest.visit(level, pos.immutable())) {
+                                return 1;
+                            }
+                            context.getSource().sendFailure(Component.literal("У ёлки нет свободного места на полу"));
+                            return 0;
                         }
                     }
                     context.getSource().sendFailure(Component.literal("Рядом нет ёлки со звездой"));

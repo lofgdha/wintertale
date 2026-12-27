@@ -1,7 +1,10 @@
 package dev.wintertale;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -23,6 +26,8 @@ final class NightGuest {
     private static final int STAY = 200;
     private static final int NEARBY = 32;
     private static final int MAX_GIFTS = 4;
+    private static final int REACH = 3;
+    private static final int MAX_TREE = 24;
 
     private NightGuest() {}
 
@@ -76,19 +81,28 @@ final class NightGuest {
         return true;
     }
 
+    /** Free spots around the tree: in every column, the first floor met going down from the star. */
     private static List<BlockPos> freeFloor(ServerLevel level, BlockPos star) {
-        BlockPos base = star.below();
-        while (star.getY() - base.getY() < 24 && !level.getBlockState(base.below()).isFaceSturdy(level, base.below(), Direction.UP)) {
-            base = base.below();
-        }
-        List<BlockPos> free = new ArrayList<>();
-        for (BlockPos pos : BlockPos.betweenClosed(base.offset(-3, -1, -3), base.offset(3, 1, 3))) {
-            int distance = Math.max(Math.abs(pos.getX() - base.getX()), Math.abs(pos.getZ() - base.getZ()));
-            if (distance >= 2 && level.getBlockState(pos).isAir() && level.getBlockState(pos.above()).isAir()
-                    && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) {
-                free.add(pos.immutable());
+        Map<Integer, List<BlockPos>> byHeight = new HashMap<>();
+        for (int x = -REACH; x <= REACH; x++) {
+            for (int z = -REACH; z <= REACH; z++) {
+                BlockPos pos = star.offset(x, 0, z);
+                if (Math.max(Math.abs(x), Math.abs(z)) < 2) {
+                    continue;
+                }
+                for (int i = 0; i < MAX_TREE && level.getBlockState(pos).isAir(); i++) {
+                    BlockPos below = pos.below();
+                    if (level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) {
+                        if (level.getBlockState(pos.above()).isAir()) {
+                            byHeight.computeIfAbsent(pos.getY(), y -> new ArrayList<>()).add(pos);
+                        }
+                        break;
+                    }
+                    pos = below;
+                }
             }
         }
-        return free;
+        // The floor is the most common height; tables and shelves are not.
+        return byHeight.values().stream().max(Comparator.comparingInt(List::size)).orElseGet(ArrayList::new);
     }
 }
