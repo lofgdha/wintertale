@@ -268,18 +268,6 @@ def balls(layer):
     return out
 for l in range(3):
     for p,es in enumerate(balls(l)): model(f'big_tree_balls_{l}_{p}',es,'gold',ambientocclusion=False)
-def small(name,k): # the item shows the whole tree at once
-    es=[]
-    for p in range(PARTS):
-        for n in (f'big_tree_{p}',f'big_tree_lights_color_0_{p}',f'big_tree_balls_0_{p}'):
-            for e in json.loads(json.dumps(M[n]['elements'])):
-                if any('glow' in f['texture'] for f in e['faces'].values()): continue
-                f=lambda v:[8+(v[0]-8)*k,(v[1]+16*p)*k-6,8+(v[2]-8)*k]
-                e['from'],e['to']=f(e['from']),f(e['to'])
-                if 'rotation' in e: e['rotation']['origin']=[8,8,8]
-                es.append(e)
-    model(name,es,'needles',display={'gui':{'rotation':[20,20,0],'translation':[0,-2.6,0],'scale':[.4]*3}})
-small('big_tree_item',.44)
 # ---- blockstates, items, names, recipes, loot
 ROT=dict(north=0,east=90,south=180,west=270); NAMES={}; ITEMS={}
 def variant(m,y=0): return {'model':f'{ID}:block/{m}',**({'y':y} if y else {})}
@@ -296,25 +284,14 @@ reg('mandarins','Мандарины в миске','Bowl of Mandarins',{f'left={
 reg('mistletoe','Омела','Mistletoe',{'':variant('mistletoe')},'mistletoe')
 reg('advent_calendar','Адвент-календарь','Advent Calendar',{f'facing={d},opened={n}':variant(f'advent_{n}',r) for d,r in ROT.items() for n in range(13)},'advent_4')
 for n,ru,en in(('ded_moroz','Дед Мороз','Ded Moroz'),('snegurochka','Снегурочка','Snegurochka')): reg(n,ru,en,{f'facing={d}':variant(n,r) for d,r in ROT.items()},n)
-reg('big_tree','Большая новогодняя ёлка','Big New Year Tree',{},'big_tree_item'); names3=[(s,m) for s in SETS for m in range(3)]
+reg('big_tree','Большая новогодняя ёлка','Big New Year Tree',{},'big_tree_0'); names3=[(s,m) for s in SETS for m in range(3)]
 js(f'{A}/blockstates/big_tree.json',{'multipart':[{'when':{'part':str(p)},'apply':variant(f'big_tree_{p}')} for p in range(PARTS)]
  +[{'when':{'part':str(p),'lights':str(i+1)},'apply':variant(f'big_tree_lights_{s}_{m}_{p}')} for i,(s,m) in enumerate(names3) for p in range(PARTS)]
  +[{'when':{'part':str(p),'balls':'|'.join(map(str,range(l+1,4)))},'apply':variant(f'big_tree_balls_{l}_{p}')} for l in range(3) for p in range(PARTS) if M[f'big_tree_balls_{l}_{p}']['elements']]})
 js(f'{DT}/loot_table/blocks/big_tree.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:big_tree'}],'conditions':[{'condition':'minecraft:block_state_property','block':f'{ID}:big_tree','properties':{'part':'0'}}]}]})
 for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)
-# ---- food: 16 x 16 pictures drawn as text
-PIC=dict(mandarin=dict(names=('Мандарин','Mandarin'),pal=dict(o='f58a1f',O='ffab4a',d='d96f12',g='3c9a3f',G='2c7a35'),rows='................|................|.........gg.....|.......Gggg.....|......GG........|.....ddddd......|...ddooooodd....|..dooOOoooood...|..doOOoooooodd..|.dooOooooooood..|.dooooooooooodd.|.doooooooooood..|..dooooooooodd..|...ddoooooodd...|.....dddddd.....|................'),
-gingerbread=dict(names=('Имбирный пряник','Gingerbread'),pal=dict(b='a8622c',B='c07a3c',w='fff6e6',r='d3202c',k='3a2010'),rows='................|.....bbbbbb.....|....bBBBBBBb....|....bBkBBkBb....|....bBBBBBBb....|.....bBwwBb.....|.bbb..bBBb..bbb.|bBBBbbBrrBbbBBBb|bwBBBBBBBBBBBBwb|.bbbbBBrrBBbbbb.|....bBBBBBBb....|....bBBrrBBb....|...bBBBbbBBBb...|..bBBBb..bBBBb..|..bwwBb..bBwwb..|...bbb....bbb...'),
-olivier=dict(names=('Оливье','Olivier Salad'),pal=dict(p='dfe6ee',P='aebccb',y='f6e27a',g='6cb04a',w='fbf7e8',r='ee7f5a'),rows='................|................|................|......wgw.......|....wywrwgw.....|...ygwwygwwyr...|..wrwgyrwywgwy..|.gwywwgwwrwywgw.|PppppppppppppppP|.PpppppppppppPP.|.PppppppppppppP.|..PppppppppppP..|...PPppppppPP...|.....PPPPPP.....|................|................'),
-cocoa=dict(names=('Какао с маршмеллоу','Hot Cocoa'),pal=dict(m='c9303c',M='e2555f',d='96202b',c='5a3218',w='fff8ef',s='c9d3dc'),rows='................|.....s...s......|......s...s.....|.....s...s......|................|...wwcwwcwc.....|..mccwwccwwcm...|..mMmmmmmmmmmdd.|..mMmmwwmmmmd.d.|..mMmwmmwmmmd.d.|..mMmmwwmmmmd.d.|..mMmmmmmmmmdd..|..mMmmmmmmmmd...|...mmmmmmmmd....|....dddddddd....|................'))
-FOOD={}
-for n,d in PIC.items():
-    im=Image.new('RGBA',(16,16)); rows=d['rows'].split('|'); assert len(rows)==16 and all(len(r)==16 for r in rows),n
-    for y,r in enumerate(rows):
-        for x,ch in enumerate(r):
-            if ch!='.': im.putpixel((x,y),(*hx(d['pal'][ch]),255))
-    p=f'{A}/textures/item/{n}.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p)
-    js(f'{A}/models/item/{n}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'{ID}:item/{n}'}}); js(f'{A}/items/{n}.json',{'model':{'type':'minecraft:model','model':f'{ID}:item/{n}'}}); FOOD[n]=d['names']
+# ---- food
+FOOD=dict(mandarin=('Мандарин','Mandarin'),gingerbread=('Имбирный пряник','Gingerbread'),olivier=('Оливье','Olivier Salad'),cocoa=('Какао с маршмеллоу','Hot Cocoa'))
 for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i]})
 def rec(name,n,pat,**key): js(f'{DT}/recipe/{name}.json',{'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':key,'result':{'id':f'{ID}:{name}','count':n}})
 mc=lambda s:'minecraft:'+s
@@ -329,6 +306,11 @@ rec('mistletoe',1,['R','L','B'],R=mc('red_dye'),L=mc('oak_leaves'),B=mc('bone_me
 rec('ded_moroz',1,[' W ','RSR','RRR'],W=mc('white_wool'),R=mc('red_wool'),S=mc('snow_block')); rec('snegurochka',1,[' W ','BSB','BBB'],W=mc('white_wool'),B=mc('light_blue_wool'),S=mc('snow_block'))
 js(f'{DT}/loot_table/blocks/mandarins.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:alternatives','children':[{'type':'minecraft:item','name':f'{ID}:mandarins','conditions':[{'condition':'minecraft:block_state_property','block':f'{ID}:mandarins','properties':{'left':'5'}}]},{'type':'minecraft:item','name':'minecraft:bowl'}]}]}]})
 for k,d in(('red','red_dye'),('green','green_dye'),('blue','blue_dye'),('gold','yellow_dye')): rec('gift_'+k,1,['PDP','PSP','PPP'],P=mc('paper'),D=mc(d),S=mc('string'))
+# ---- inventory icons: everything but the gift boxes is a flat vanilla-style sprite
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from icons import icons
+for n,im in icons().items():
+    p=f'{A}/textures/item/{n}.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p)
+    js(f'{A}/models/item/{n}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'{ID}:item/{n}'}}); js(f'{A}/items/{n}.json',{'model':{'type':'minecraft:model','model':f'{ID}:item/{n}'}})
 json.dump({'names':{k:v[0] for k,v in NAMES.items()},'items':ITEMS},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalog.json'),'w'),ensure_ascii=False)
 bad=[(n,e['from'],e['to']) for n,m in M.items() for e in m['elements'] for a in(*e['from'],*e['to']) if not -16<=a<=32]; bad+=[(n,f['uv']) for n,m in M.items() for e in m['elements'] for f in e['faces'].values() if min(f['uv'])<0 or max(f['uv'])>16 or f['uv'][0]>=f['uv'][2] or f['uv'][1]>=f['uv'][3]]
 print(len(NAMES),'blocks',len(M),'models; bad:',bad[:5])

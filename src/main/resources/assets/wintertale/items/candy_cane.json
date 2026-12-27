@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "wintertale:block/candy_cane"
+  "model": "wintertale:item/candy_cane"
  }
 }

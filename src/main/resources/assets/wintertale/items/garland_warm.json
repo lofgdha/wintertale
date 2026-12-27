@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "wintertale:block/garland_warm_0_0"
+  "model": "wintertale:item/garland_warm"
  }
 }

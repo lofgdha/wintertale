@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "wintertale:block/ornament_silver_ceiling"
+  "model": "wintertale:item/ornament_silver"
  }
 }

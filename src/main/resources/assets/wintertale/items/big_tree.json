@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "wintertale:block/big_tree_item"
+  "model": "wintertale:item/big_tree"
  }
 }
