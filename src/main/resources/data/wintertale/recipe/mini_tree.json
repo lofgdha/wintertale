@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "T",
+  "P"
+ ],
+ "key": {
+  "T": "minecraft:spruce_sapling",
+  "P": "minecraft:flower_pot"
+ },
+ "result": {
+  "id": "wintertale:mini_tree",
+  "count": 1
+ }
+}

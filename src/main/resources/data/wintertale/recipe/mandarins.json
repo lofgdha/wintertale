@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "OAO",
+  " B "
+ ],
+ "key": {
+  "O": "minecraft:orange_dye",
+  "A": "minecraft:apple",
+  "B": "minecraft:bowl"
+ },
+ "result": {
+  "id": "wintertale:mandarins",
+  "count": 1
+ }
+}

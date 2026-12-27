@@ -1,0 +1,350 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "gold": "wintertale:block/gold",
+  "ornament_gold": "wintertale:block/ornament_gold",
+  "particle": "wintertale:block/ornament_gold"
+ },
+ "elements": [
+  {
+   "from": [
+    4.6,
+    5.552,
+    5.552
+   ],
+   "to": [
+    11.4,
+    10.448,
+    10.448
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "south": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "east": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "west": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "up": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "down": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    5.552,
+    4.6,
+    5.552
+   ],
+   "to": [
+    10.448,
+    11.4,
+    10.448
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_gold"
+    },
+    "south": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_gold"
+    },
+    "east": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_gold"
+    },
+    "west": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_gold"
+    },
+    "up": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "down": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    5.552,
+    5.552,
+    4.6
+   ],
+   "to": [
+    10.448,
+    10.448,
+    11.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "south": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "east": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "west": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_gold"
+    },
+    "up": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_gold"
+    },
+    "down": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    6.8,
+    11.3,
+    6.8
+   ],
+   "to": [
+    9.2,
+    12.3,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.8,
+      3.7,
+      9.2,
+      4.7
+     ],
+     "texture": "#gold"
+    },
+    "south": {
+     "uv": [
+      6.8,
+      3.7,
+      9.2,
+      4.7
+     ],
+     "texture": "#gold"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      3.7,
+      9.2,
+      4.7
+     ],
+     "texture": "#gold"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      3.7,
+      9.2,
+      4.7
+     ],
+     "texture": "#gold"
+    },
+    "up": {
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ],
+     "texture": "#gold"
+    },
+    "down": {
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ],
+     "texture": "#gold"
+    }
+   }
+  },
+  {
+   "from": [
+    7.75,
+    12.3,
+    7.75
+   ],
+   "to": [
+    8.25,
+    16,
+    8.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      3.7
+     ],
+     "texture": "#gold"
+    },
+    "south": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      3.7
+     ],
+     "texture": "#gold"
+    },
+    "east": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      3.7
+     ],
+     "texture": "#gold"
+    },
+    "west": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      3.7
+     ],
+     "texture": "#gold"
+    },
+    "up": {
+     "uv": [
+      7.75,
+      7.75,
+      8.25,
+      8.25
+     ],
+     "texture": "#gold"
+    },
+    "down": {
+     "uv": [
+      7.75,
+      7.75,
+      8.25,
+      8.25
+     ],
+     "texture": "#gold"
+    }
+   }
+  }
+ ]
+}

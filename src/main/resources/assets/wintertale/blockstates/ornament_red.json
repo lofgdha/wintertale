@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "wintertale:block/ornament_red_wall"
+  },
+  "facing=east": {
+   "model": "wintertale:block/ornament_red_wall",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "wintertale:block/ornament_red_wall",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "wintertale:block/ornament_red_wall",
+   "y": 270
+  },
+  "facing=down": {
+   "model": "wintertale:block/ornament_red_ceiling"
+  },
+  "facing=up": {
+   "model": "wintertale:block/ornament_red_floor"
+  }
+ }
+}

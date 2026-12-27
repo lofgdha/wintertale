@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " G ",
+  "GSG",
+  "PPP"
+ ],
+ "key": {
+  "G": "minecraft:glass",
+  "S": "minecraft:snow_block",
+  "P": "minecraft:spruce_planks"
+ },
+ "result": {
+  "id": "wintertale:snow_globe",
+  "count": 1
+ }
+}

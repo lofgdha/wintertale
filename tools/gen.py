@@ -1,0 +1,153 @@
+"""Draws every texture and writes every model, blockstate, recipe, loot table and translation."""
+import json,os,math,random
+from PIL import Image
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src/main/resources'); ID='wintertale'
+A=f'{ROOT}/assets/{ID}'; DT=f'{ROOT}/data/{ID}'
+def js(p,o):
+    os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(o,open(p,'w'),ensure_ascii=False,indent=1)
+def hx(h): return tuple(int(h[i:i+2],16) for i in(0,2,4))
+def mul(c,k): return tuple(max(0,min(255,int(v*k))) for v in c)
+def mix(a,b,t): return tuple(int(x+(y-x)*t) for x,y in zip(a,b))
+def tex(name,fn,w=16,h=16,anim=None):
+    random.seed(name); im=Image.new('RGBA',(w,h))
+    for y in range(h):
+        for x in range(w):
+            c=fn(x,y); im.putpixel((x,y),(*c,255) if len(c)==3 else c)
+    p=f'{A}/textures/block/{name}.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p)
+    if anim: json.dump({'animation':anim},open(p+'.mcmeta','w'))
+def noisy(c,a=.08): return lambda x,y:mul(c,1+random.uniform(-a,a))
+BALL=dict(red='d3202c',gold='f0b429',blue='2f6fd6',green='1f9b4d',silver='c9d3dc',purple='8a3fc0')
+def ball(c):
+    def f(x,y):
+        d=math.hypot(x-5.6,y-5.2); k=1.35-.085*d
+        if d<.8: return mix(c,(255,255,255),.8)
+        if d<1.7: return mix(c,(255,255,255),.35)
+        if y==8: return mix(c,(255,244,214),.5 if x%2 else .28)
+        return mul(c,k)
+    return f
+for k,v in BALL.items(): tex('ornament_'+k,ball(hx(v)))
+tex('gold',lambda x,y:mul(hx('f2c23c'),1.12-.03*((x+y)%7)+random.uniform(-.04,.04)))
+tex('needles',lambda x,y:mul(hx(random.choice(['1f5a35','2a6e40','174a2c','347d49'])),1))
+tex('ribbon_red',lambda x,y:mul(hx('d21f2f'),1.1-.05*(x%4)))
+tex('bark',lambda x,y:mul(hx('5b3d24'),1+.12*((x*7+y//3)%3-1)))
+tex('white_fluff',noisy(hx('f1f3f4'),.05)); tex('snow',noisy(hx('eef4fa'),.03))
+tex('knit_red',lambda x,y:mul(hx('b81d2a'),1.12 if (x+(y%2))%2 else .92))
+tex('star',lambda x,y:mix(hx('ffd64a'),(255,255,235),max(0,1-math.hypot(x-7.5,y-7.5)/7)))
+tex('cane',lambda x,y:hx('d4202e') if (x+y)%6<3 else hx('fbf7f2'))
+tex('bowl',lambda x,y:mul(hx('9b6a3c'),1.1-.1*(y%3)))
+tex('mandarin',lambda x,y:mul(hx('f58a1f'),random.uniform(.92,1.1))); tex('leaf',noisy(hx('3c9a3f')))
+tex('pot',lambda x,y:mul(hx('b4552f'),1.05-.02*(x%5)))
+tex('glass',lambda x,y:(240,250,255,95) if x+y in(9,12) and 3<x<9 else (205,232,250,38))
+tex('house',lambda x,y:hx('ffd76a') if (x in(6,7,9,10) and y in(9,10)) else mul(hx('a8683a'),1.1 if y%2 else .95))
+tex('roof',lambda x,y:mul(hx('9e2b2b'),1.1 if y%2 else .9))
+WRAP=dict(red=('c9202d','f4d27a'),green=('1d7a45','e63946'),blue=('2559b8','f1f3f7'),gold=('e3a72f','b3202c'))
+for k,(a,b) in WRAP.items():
+    a,b=hx(a),hx(b)
+    pat=dict(red=lambda x,y:(x%5==2 and y%5==2) or ((x+3)%5==2 and (y+2)%5 in(2,)),green=lambda x,y:(x+y)%6==0,blue=lambda x,y:(x%8==3 and y%8 in(2,3,4)) or (y%8==3 and x%8 in(2,3,4)),gold=lambda x,y:x%4==0)[k]
+    tex('wrap_'+k,lambda x,y,a=a,b=b,p=pat:mix(a,b,.75) if p(x,y) else mul(a,random.uniform(.95,1.05))); tex('band_'+k,lambda x,y,b=b:mul(b,1.05-.06*(x%3)))
+# one 2x2 cell per bulb, five bulbs; frames are stacked vertically
+SETS=dict(color=['ff3b3b','ffd23b','3bd16f','3b9bff','ff5fd0'],warm=['ffd27a']*5)
+def bulbs(cols,on):
+    def f(x,y):
+        i=min(4,x//3); fr=y//16; k=1.0 if on(i,fr) else .32
+        return mix(mul(hx(cols[i]),k),(255,255,255),.45 if k==1 and y%16<4 and x%3==0 else 0)
+    return f
+for s,c in SETS.items():
+    tex(f'garland_{s}_0',bulbs(c,lambda i,f:True))
+    tex(f'garland_{s}_1',bulbs(c,lambda i,f:i%2==f),16,32,{'frametime':14,'interpolate':True})
+    tex(f'garland_{s}_2',bulbs(c,lambda i,f:i==f),16,80,{'frametime':5})
+tex('wire',noisy(hx('1c3a24')))
+# ---- models
+FACES=('north','south','east','west','up','down')
+def auto(f,t,face,o=(0,0,0)):
+    x0,y0,z0=(a-b for a,b in zip(f,o)); x1,y1,z1=(a-b for a,b in zip(t,o))
+    u={'north':(16-x1,16-y1,16-x0,16-y0),'south':(x0,16-y1,x1,16-y0),'west':(z0,16-y1,z1,16-y0),'east':(16-z1,16-y1,16-z0,16-y0),'up':(x0,z0,x1,z1),'down':(x0,16-z1,x1,16-z0)}[face]
+    def fit(a,b):
+        s=math.floor(min(a,b)/16)*16; a-=s;b-=s
+        if b>16: a,b=max(0,16-(b-a)),16
+        return a,b
+    a,c=fit(u[0],u[2]); b,d=fit(u[1],u[3]); return [round(v,3) for v in(a,b,c,d)]
+def el(f,t,tx,o=(0,0,0),uv=None,rot=None,glow=0):
+    e={'from':list(f),'to':list(t),'faces':{k:{'uv':uv or auto(f,t,k,o),'texture':'#'+tx} for k in FACES}}
+    if rot: e['rotation']={'origin':rot[0],'axis':rot[1],'angle':rot[2]}
+    if glow: e['light_emission']=glow
+    return e
+M={}
+def model(name,els,particle,**k):
+    tx=sorted({f['texture'][1:] for e in els for f in e['faces'].values()})
+    m={'parent':'minecraft:block/block','textures':{**{t:f'{ID}:block/{t}' for t in tx},'particle':f'{ID}:block/{particle}'},'elements':els,**k}
+    M[name]=m; js(f'{A}/models/block/{name}.json',m)
+def sphere(c,r,t):
+    x,y,z=c; a=r; b=r*.72; o=(x-8,y-8,z-8); q=lambda i,j,k:el((x-i,y-j,z-k),(x+i,y+j,z+k),t,o); return [q(a,b,b),q(b,a,b),q(b,b,a)]
+def cap(x,y,z,top): return [el((x-1.2,y,z-1.2),(x+1.2,y+1,z+1.2),'gold')]+([el((x-.25,y+1,z-.25),(x+.25,top,z+.25),'gold')] if top>y+1 else [])
+for k in BALL:
+    t='ornament_'+k; model(t+'_ceiling',sphere((8,8,8),3.4,t)+cap(8,11.3,8,16),t); model(t+'_wall',sphere((8,7.6,12),3.4,t)+cap(8,10.9,12,13.5)+[el((7.75,13,12),(8.25,13.5,16),'gold')],t); model(t+'_floor',sphere((8,3.4,8),3.4,t)+cap(8,6.7,8,7.7),t)
+def garland(s,m):
+    t=f'garland_{s}_{m}'; e=[]; pts=[(0,3,13),(3,6,11.6),(6,10,11),(10,13,11.6),(13,16,13)]
+    for i,(a,b,y) in enumerate(pts):
+        e.append(el((a,y,15),(b,y+.7,15.7),'wire')); c=(a+b)/2; u=i*3
+        e.append(el((c-.5,y-.8,14.8),(c+.5,y,15.8),'wire')); e.append(el((c-1,y-3.4,14.2),(c+1,y-.8,16),t,uv=[u,0,u+3,8],glow=15))
+    return e
+for s in SETS:
+    for m in range(3): model(f'garland_{s}_{m}',garland(s,m),'wire')
+e=[]
+for i in range(12):
+    a=i*math.pi/6; x,y=8+5*math.cos(a),8+5*math.sin(a); e.append(el((x-1.7,y-1.7,13.2-.3*(i%2)),(x+1.7,y+1.7,16),'needles'))
+    if i%3==1: e.append(el((x-.7,y-.7,12.2),(x+.7,y+.7,13.2),'ornament_red'))
+e+=[el((4.6,1.6,12),(7.6,4.6,13),'ribbon_red',rot=([8,3,12.5],'z',-22.5)),el((8.4,1.6,12),(11.4,4.6,13),'ribbon_red',rot=([8,3,12.5],'z',22.5)),el((7,2,11.7),(9,4,13.2),'gold')]
+model('wreath',e,'needles')
+model('stocking',[el((5,10.5,12.6),(11,13.5,16),'white_fluff'),el((5.6,4,13),(10.4,10.5,15.8),'knit_red'),el((2.6,1.6,13),(10.4,5,15.8),'knit_red'),el((2,1.6,12.9),(4.2,4.6,15.9),'white_fluff'),el((8.8,1.4,12.9),(10.8,3.6,15.9),'white_fluff'),el((9.6,13.5,14.3),(10.4,15.5,15),'gold')],'knit_red')
+rows=['.....##.....','.....##.....','....####....','############','.##########.','..########..','...######...','..########..','..###..###..','.##......##.']; e=[]
+for r,l in enumerate(rows):
+    i=0
+    while i<12:
+        if l[i]=='#':
+            j=i
+            while j<12 and l[j]=='#': j+=1
+            y=14.5-r; e.append(el((2+i,y-1+1.0,7),(2+j,y+1.0,9),'star',glow=15)); i=j
+        else: i+=1
+e+=[el((7,0,7),(9,6,9),'gold'),el((6,0,6),(10,1.5,10),'gold')]; model('tree_star',e,'gold')
+def gift(k):
+    w,b='wrap_'+k,'band_'+k
+    return [el((2,0,2),(14,9,14),w),el((1.4,9,1.4),(14.6,12,14.6),w),el((6.8,0,1.8),(9.2,9,14.2),b),el((1.8,0,6.8),(14.2,9,9.2),b),el((6.7,8.9,1.2),(9.3,12.2,14.8),b),el((1.2,8.9,6.7),(14.8,12.2,9.3),b),
+    el((3.6,12.2,7),(7.6,15,9),b,rot=([8,12.2,8],'z',-22.5)),el((8.4,12.2,7),(12.4,15,9),b,rot=([8,12.2,8],'z',22.5)),el((7,12.2,6.8),(9,14.2,9.2),b)]
+for k in WRAP: model('gift_'+k,gift(k),'wrap_'+k)
+model('snow_globe',[el((3,0,3),(13,2,13),'bark'),el((3.8,2,3.8),(12.2,3,12.2),'gold'),el((4,3,4),(12,4,12),'snow'),el((5,4,6.2),(8.4,6.6,9.6),'house',(0,-4,0)),el((4.6,6.6,5.8),(8.8,7.6,10),'roof'),el((5.6,7.6,5.8),(7.8,8.5,10),'roof'),el((9.6,4,6),(10.2,5,6.6),'bark'),el((8.7,5,5.1),(11.1,6.4,7.5),'needles'),el((9.2,6.4,5.6),(10.6,7.8,7),'needles'),el((9.7,7.8,6.1),(10.1,8.8,6.5),'snow'),
+ *[el((x,y,z),(x+.5,y+.5,z+.5),'snow') for x,y,z in((5,9.6,5),(9,10.4,9),(7,10.8,6),(10.6,9.2,10),(4.8,8,10.4),(8.6,8.6,4.8))],el((3.6,3,3.6),(12.4,11,12.4),'glass'),el((4.8,11,4.8),(11.2,12.4,11.2),'glass')],'glass')
+model('candy_cane',[el((9,0,7),(11,12,9),'cane'),el((8.4,12,7),(10.4,14,9),'cane'),el((5.2,13.6,7),(9,15.6,9),'cane'),el((3.8,12,7),(5.8,14,9),'cane'),el((3.4,9.6,7),(5.4,12,9),'cane'),el((7,0,5),(13,1,11),'snow'),el((8.2,4.6,6.4),(11.8,6.4,9.6),'ribbon_red'),el((6.4,4.2,7.2),(8.4,6.8,8.8),'ribbon_red'),el((11.6,4.2,7.2),(13.6,6.8,8.8),'ribbon_red')],'cane')
+e=[el((5,0,5),(11,4,11),'pot'),el((4.6,3.4,4.6),(11.4,4.6,11.4),'pot'),el((7.2,4.6,7.2),(8.8,8,8.8),'bark')]
+cols=list(BALL); n=0
+for i,(r,y) in enumerate(((6.4,7),(5.4,11),(4.3,15),(3.2,19),(2,23))):
+    e.append(el((8-r,y,8-r),(8+r,y+2,8+r),'needles')); e.append(el((8-r+1,y+2,8-r+1),(8+r-1,y+4,8+r-1),'needles'))
+    for sx,sz in((1,.35),(-.35,1),(-1,-.35),(.35,-1)):
+        x,z=8+sx*r,8+sz*r; t='ornament_'+cols[n%6]; n+=1; e.append(el((x-.9,y-1.2,z-.9),(x+.9,y+.6,z+.9),t,(x-8,y-8.3,z-8)))
+        x,z=8-sx*r*.98,8+sz*r*.6; e.append(el((x-.4,y+.9,z-.4),(x+.4,y+1.7,z+.4),'star',glow=15))
+e+=[el((7.4,26.6,7.4),(8.6,30.6,8.6),'star',glow=15),el((6,27.9,7.4),(10,29.3,8.6),'star',glow=15),el((7.4,27.9,6),(8.6,29.3,10),'star',glow=15)]
+model('mini_tree',e,'needles',display={'gui':{'rotation':[30,225,0],'translation':[0,-3.2,0],'scale':[.4]*3},'fixed':{'rotation':[0,0,0],'translation':[0,-3,0],'scale':[.4]*3}})
+model('mandarins',[el((3,0,3),(13,1.4,13),'bowl'),el((2,1.4,2),(14,4,3.4),'bowl'),el((2,1.4,12.6),(14,4,14),'bowl'),el((2,1.4,3.4),(3.4,4,12.6),'bowl'),el((12.6,1.4,3.4),(14,4,12.6),'bowl')]+[v for x,y,z in((5.6,4,5.8),(10.3,4,5.6),(5.8,4,10.4),(10.4,4,10.2),(8,7,8)) for v in sphere((x,y,z),2.2,'mandarin')+[el((x-.4,y+2.1,z-.3),(x+1.4,y+2.5,z+.6),'leaf')]],'mandarin')
+# ---- blockstates, items, names, recipes, loot
+ROT=dict(north=0,east=90,south=180,west=270); NAMES={}; ITEMS={}
+def variant(m,y=0): return {'model':f'{ID}:block/{m}',**({'y':y} if y else {})}
+def reg(name,ru,en,states,item):
+    js(f'{A}/blockstates/{name}.json',{'variants':states}); js(f'{A}/items/{name}.json',{'model':{'type':'minecraft:model','model':f'{ID}:block/{item}'}}); NAMES[name]=(ru,en); ITEMS[name]=item
+    js(f'{DT}/loot_table/blocks/{name}.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:{name}'}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
+wall=lambda m:{f'facing={d}':variant(m,r) for d,r in ROT.items()}
+RU=dict(red='Красный',gold='Золотой',blue='Синий',green='Зелёный',silver='Серебряный',purple='Фиолетовый')
+for k in BALL: reg('ornament_'+k,RU[k]+' ёлочный шар',k.title()+' Ornament',{**wall(f'ornament_{k}_wall'),'facing=down':variant(f'ornament_{k}_ceiling'),'facing=up':variant(f'ornament_{k}_floor')},f'ornament_{k}_ceiling')
+for s,ru,en in(('color','Разноцветная гирлянда','Colorful Garland'),('warm','Тёплая гирлянда','Warm Garland')): reg('garland_'+s,ru,en,{f'facing={d},mode={m}':variant(f'garland_{s}_{m}',r) for d,r in ROT.items() for m in range(3)},f'garland_{s}_0')
+reg('wreath','Новогодний венок','Wreath',wall('wreath'),'wreath'); reg('stocking','Носок для подарков','Stocking',wall('stocking'),'stocking')
+for n,ru,en in(('tree_star','Звезда на ёлку','Tree Star'),('snow_globe','Снежный шар','Snow Globe'),('candy_cane','Леденец-трость','Candy Cane'),('mini_tree','Маленькая ёлка','Little Tree'),('mandarins','Мандарины','Mandarins')): reg(n,ru,en,{'':variant(n)},n)
+for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)
+for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i]})
+def rec(name,n,pat,**key): js(f'{DT}/recipe/{name}.json',{'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':key,'result':{'id':f'{ID}:{name}','count':n}})
+mc=lambda s:'minecraft:'+s
+DYE=dict(red='red_dye',gold='yellow_dye',blue='blue_dye',green='green_dye',silver='light_gray_dye',purple='purple_dye')
+for k,d in DYE.items(): rec('ornament_'+k,4,[' N ','GDG',' G '],N=mc('gold_nugget'),G=mc('glass'),D=mc(d))
+rec('garland_color',4,['SSS','RGB'],S=mc('string'),R=mc('red_dye'),G=mc('glowstone_dust'),B=mc('blue_dye')); rec('garland_warm',4,['SSS','GGG'],S=mc('string'),G=mc('glowstone_dust'))
+rec('wreath',1,['LLL','LRL','LLL'],L=mc('spruce_leaves'),R=mc('red_dye')); rec('stocking',1,['W ','R ','RR'],W=mc('white_wool'),R=mc('red_wool'))
+rec('tree_star',1,[' N ','NGN',' N '],N=mc('gold_ingot'),G=mc('glowstone')); rec('snow_globe',1,[' G ','GSG','PPP'],G=mc('glass'),S=mc('snow_block'),P=mc('spruce_planks'))
+rec('candy_cane',2,['SS','SR','S '],S=mc('sugar'),R=mc('red_dye')); rec('mini_tree',1,['T','P'],T=mc('spruce_sapling'),P=mc('flower_pot')); rec('mandarins',1,['OAO',' B '],O=mc('orange_dye'),A=mc('apple'),B=mc('bowl'))
+for k,d in(('red','red_dye'),('green','green_dye'),('blue','blue_dye'),('gold','yellow_dye')): rec('gift_'+k,1,['PDP','PSP','PPP'],P=mc('paper'),D=mc(d),S=mc('string'))
+json.dump({'names':{k:v[0] for k,v in NAMES.items()},'items':ITEMS},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'catalog.json'),'w'),ensure_ascii=False)
+bad=[(n,e['from'],e['to']) for n,m in M.items() for e in m['elements'] for a in(*e['from'],*e['to']) if not -16<=a<=32]; bad+=[(n,f['uv']) for n,m in M.items() for e in m['elements'] for f in e['faces'].values() if min(f['uv'])<0 or max(f['uv'])>16 or f['uv'][0]>=f['uv'][2] or f['uv'][1]>=f['uv'][3]]
+print(len(NAMES),'blocks',len(M),'models; bad:',bad[:5])

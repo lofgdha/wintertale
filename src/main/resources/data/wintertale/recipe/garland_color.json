@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS",
+  "RGB"
+ ],
+ "key": {
+  "S": "minecraft:string",
+  "R": "minecraft:red_dye",
+  "G": "minecraft:glowstone_dust",
+  "B": "minecraft:blue_dye"
+ },
+ "result": {
+  "id": "wintertale:garland_color",
+  "count": 4
+ }
+}

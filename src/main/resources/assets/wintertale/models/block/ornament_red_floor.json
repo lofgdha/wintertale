@@ -1,0 +1,282 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "gold": "wintertale:block/gold",
+  "ornament_red": "wintertale:block/ornament_red",
+  "particle": "wintertale:block/ornament_red"
+ },
+ "elements": [
+  {
+   "from": [
+    4.6,
+    0.952,
+    5.552
+   ],
+   "to": [
+    11.4,
+    5.848,
+    10.448
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "south": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "east": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "west": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "up": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "down": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    }
+   }
+  },
+  {
+   "from": [
+    5.552,
+    0.0,
+    5.552
+   ],
+   "to": [
+    10.448,
+    6.8,
+    10.448
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_red"
+    },
+    "south": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_red"
+    },
+    "east": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_red"
+    },
+    "west": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_red"
+    },
+    "up": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "down": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    }
+   }
+  },
+  {
+   "from": [
+    5.552,
+    0.952,
+    4.6
+   ],
+   "to": [
+    10.448,
+    5.848,
+    11.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "south": {
+     "uv": [
+      5.552,
+      5.552,
+      10.448,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "east": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "west": {
+     "uv": [
+      4.6,
+      5.552,
+      11.4,
+      10.448
+     ],
+     "texture": "#ornament_red"
+    },
+    "up": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_red"
+    },
+    "down": {
+     "uv": [
+      5.552,
+      4.6,
+      10.448,
+      11.4
+     ],
+     "texture": "#ornament_red"
+    }
+   }
+  },
+  {
+   "from": [
+    6.8,
+    6.7,
+    6.8
+   ],
+   "to": [
+    9.2,
+    7.7,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.8,
+      8.3,
+      9.2,
+      9.3
+     ],
+     "texture": "#gold"
+    },
+    "south": {
+     "uv": [
+      6.8,
+      8.3,
+      9.2,
+      9.3
+     ],
+     "texture": "#gold"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      8.3,
+      9.2,
+      9.3
+     ],
+     "texture": "#gold"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      8.3,
+      9.2,
+      9.3
+     ],
+     "texture": "#gold"
+    },
+    "up": {
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ],
+     "texture": "#gold"
+    },
+    "down": {
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ],
+     "texture": "#gold"
+    }
+   }
+  }
+ ]
+}

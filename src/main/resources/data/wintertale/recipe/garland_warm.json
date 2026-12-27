@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS",
+  "GGG"
+ ],
+ "key": {
+  "S": "minecraft:string",
+  "G": "minecraft:glowstone_dust"
+ },
+ "result": {
+  "id": "wintertale:garland_warm",
+  "count": 4
+ }
+}

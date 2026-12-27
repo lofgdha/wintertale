@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " N ",
+  "NGN",
+  " N "
+ ],
+ "key": {
+  "N": "minecraft:gold_ingot",
+  "G": "minecraft:glowstone"
+ },
+ "result": {
+  "id": "wintertale:tree_star",
+  "count": 1
+ }
+}

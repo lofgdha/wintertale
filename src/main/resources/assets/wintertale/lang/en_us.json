@@ -1,0 +1,22 @@
+{
+ "block.wintertale.ornament_red": "Red Ornament",
+ "block.wintertale.ornament_gold": "Gold Ornament",
+ "block.wintertale.ornament_blue": "Blue Ornament",
+ "block.wintertale.ornament_green": "Green Ornament",
+ "block.wintertale.ornament_silver": "Silver Ornament",
+ "block.wintertale.ornament_purple": "Purple Ornament",
+ "block.wintertale.garland_color": "Colorful Garland",
+ "block.wintertale.garland_warm": "Warm Garland",
+ "block.wintertale.wreath": "Wreath",
+ "block.wintertale.stocking": "Stocking",
+ "block.wintertale.tree_star": "Tree Star",
+ "block.wintertale.snow_globe": "Snow Globe",
+ "block.wintertale.candy_cane": "Candy Cane",
+ "block.wintertale.mini_tree": "Little Tree",
+ "block.wintertale.mandarins": "Mandarins",
+ "block.wintertale.gift_red": "Red Gift",
+ "block.wintertale.gift_green": "Green Gift",
+ "block.wintertale.gift_blue": "Blue Gift",
+ "block.wintertale.gift_gold": "Gold Gift",
+ "itemGroup.wintertale": "Winter Tale"
+}

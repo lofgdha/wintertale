@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LLL",
+  "LRL",
+  "LLL"
+ ],
+ "key": {
+  "L": "minecraft:spruce_leaves",
+  "R": "minecraft:red_dye"
+ },
+ "result": {
+  "id": "wintertale:wreath",
+  "count": 1
+ }
+}
