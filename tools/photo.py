@@ -2,7 +2,7 @@
 As a script it puts a photo into a finished jar, so that the photo itself never has to be in the repository:
 python3 tools/photo.py photo.jpg in.jar out.jar ["Caption"]"""
 import json,math,random,sys,zipfile,io
-from PIL import Image,ImageDraw,ImageFilter,ImageOps
+from PIL import Image,ImageCms,ImageDraw,ImageFilter,ImageOps
 ID='wintertale'; SIDE=512; LONG=43; FRAME=2; MODEL=f'assets/{ID}/models/block/photo_painting.json'; TEXTURE=f'assets/{ID}/textures/block/photo.png'
 def model(width,height):
     """A framed picture on one block of wall, up to three blocks long, keeping the proportions of the photo."""
@@ -14,7 +14,15 @@ def model(width,height):
     for sx in(-1,1):
         for sy in(-1,1): x,y=sx*(w+F/2),sy*(h+F/2); e.append(el(x-1.2,y-1.2,13.7,x+1.2,y+1.2,15,'#gold'))
     return {'parent':'minecraft:block/block','ambientocclusion':False,'textures':{'photo':f'{ID}:block/photo','wood':'minecraft:block/dark_oak_planks','gold':f'{ID}:block/gold','particle':'minecraft:block/dark_oak_planks'},'elements':e}
-def texture(im): return im.convert('RGB').resize((SIDE,SIDE),Image.LANCZOS)
+def texture(im):
+    """Sides are powers of two, as the game likes it; the model gives the picture its true proportions back."""
+    w,h=im.size; size=(SIDE,2*SIDE) if h>w*1.2 else (2*SIDE,SIDE) if w>h*1.2 else (SIDE,SIDE)
+    return srgb(im).resize(size,Image.LANCZOS)
+def srgb(im):
+    """Phones save wide colours; the game knows only sRGB."""
+    profile=im.info.get('icc_profile')
+    if profile: im=ImageCms.profileToProfile(im,ImageCms.ImageCmsProfile(io.BytesIO(profile)),ImageCms.createProfile('sRGB'),outputMode='RGB')
+    return im.convert('RGB')
 def drawn():
     """What the painting shows until a photo is put in: a winter night with a tree and a lit house."""
     random.seed(7); W,H=768,512; im=Image.new('RGB',(W,H)); d=ImageDraw.Draw(im)
