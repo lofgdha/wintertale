@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -32,6 +33,7 @@ public final class SledEntity extends AbstractBoat {
     /** Blocks laid in front, enough for the slower road from the server to the player who steers. */
     private static final int AHEAD = 5;
     private static final int BELLS_EVERY = 12;
+    private static final double REAR_SEAT = 0.42;
 
     private double lastX = Double.NaN;
     private double lastZ;
@@ -44,6 +46,13 @@ public final class SledEntity extends AbstractBoat {
     @Override
     protected double rideHeight(EntityDimensions dimensions) {
         return 0.4;
+    }
+
+    /** Whoever sits behind is raised to see the road over the driver's head. */
+    @Override
+    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+        Vec3 seat = super.getPassengerAttachmentPoint(passenger, dimensions, scale);
+        return getPassengers().indexOf(passenger) > 0 ? seat.add(0, REAR_SEAT, 0) : seat;
     }
 
     @Override

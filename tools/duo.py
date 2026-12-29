@@ -53,7 +53,11 @@ if os.environ.get('ONLY')=='sled':
     x(0,'keyup','w','keyup','space'); log('TRACK',track)
     v=[(b[1]-a[1])/(b[0]-a[0]) for a,b in zip(track,track[2:]) if len(a)>3 and len(b)>3]; log('top speed',round(max(v),1),'max height',max(p[2] for p in track if len(p)>3))
     r('execute if entity @e[type=wintertale:sled,x=20,y=100,z=-10,dx=30,dy=10,dz=20] run say PASS sled crossed the river and the fence'); r('execute if block -20 101 -3 minecraft:poppy run say PASS flower stays'); shoot('sled_end')
-    time.sleep(14); shoot('sled_melted'); r('fill -40 101 -20 40 103 20 minecraft:air replace wintertale:fight_snow'); r('fill -6 100 -10 2 100 10 minecraft:water replace minecraft:frosted_ice'); log('DONE'); raise SystemExit(0)
+    time.sleep(14); shoot('sled_melted')
+    # What it looks like from outside.
+    r('ride Petya dismount'); r('ride Masha dismount'); r('kill @e[type=wintertale:sled]'); r('setblock 0 101 0 minecraft:air'); r('summon wintertale:sled 30 102.1 0.5 {Rotation:[-90f,0f]}')
+    r('summon minecraft:armor_stand 30 103 3'); r('ride Masha mount @e[type=wintertale:sled,limit=1]'); time.sleep(1)
+    r('execute as Petya at @s run tp @s 33 102.5 4.2 135 14'); time.sleep(1); shoot('sled_side_one'); x(1,'keydown','w'); time.sleep(.5); x(1,'keyup','w'); time.sleep(.6); shoot('sled_side'); r('fill -40 101 -20 40 103 20 minecraft:air replace wintertale:fight_snow'); r('fill -6 100 -10 2 100 10 minecraft:water replace minecraft:frosted_ice'); log('DONE'); raise SystemExit(0)
 # --- the calendar: both open a window every game day, the painting comes once
 r('fill -3 101 -21 3 105 -21 minecraft:spruce_planks'); r('setblock 0 102 -20 wintertale:advent_calendar[facing=south]')
 def aim(): r('tp Petya -0.4 101 -17.4 -160.2 3'); r('tp Masha 1.4 101 -17.4 160.2 3')

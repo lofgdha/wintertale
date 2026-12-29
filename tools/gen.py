@@ -185,6 +185,7 @@ for x in(0,14.4):
     e+=[el((x,0,-8),(x+1.6,1.4,24),'ribbon_red'),el((x+.1,.6,-11),(x+1.5,2,-7),'ribbon_red',rot=([8,1,-8],'x',-22.5)),el((x+.1,2,-13),(x+1.5,6.6,-11.6),'ribbon_red')]
     e+=[el((x+.2,1.4,z),(x+1.4,5,z+1.4),'bark') for z in(-4,7,18)]
 e+=[el((0,5.8,-13.2),(16,7.2,-11.8),'ribbon_red'),el((-.6,4,-4.2),(16.6,5,-2.4),'bark'),el((-.6,4,17.8),(16.6,5,19.6),'bark'),el((2,6.2,-3),(14,7,18),'knit_red'),el((-1,6.2,21),(17,11,22.4),'sled_wood'),el((3,8,22.4),(13,10,22.8),'gold')]
+e+=[el((2.6,7,11.8),(13.4,12.2,20.6),'sled_wood'),el((2,12.2,11.2),(14,13.4,20.8),'knit_red'),el((1.6,11,21),(14.4,17,22.4),'sled_wood'),el((4.4,13,20.6),(11.6,16,21),'knit_red')] # the rear seat is higher: whoever sits there sees the road
 model('sled',e,'sled_wood')
 ball3=lambda x,y,z,r:sphere((x,y,z),r,'snowball')
 model('snow_fight',[v for x,z in((4,4),(12,4),(4,12),(12,12)) for v in ball3(x,2.8,z,2.8)]+[v for x,z in((8,5),(5.6,9.6),(10.6,9.8)) for v in ball3(x,7,z,2.6)]+ball3(8,10.6,8,2.4)+[el((7.6,11,7.6),(8.4,24,8.4),'bark'),el((8.4,18.4,7.8),(15,23.4,8.2),'ribbon_red'),el((10.4,20,7.7),(12.4,22,8.3),'white_fluff')],'snowball')
