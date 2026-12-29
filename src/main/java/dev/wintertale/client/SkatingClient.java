@@ -58,7 +58,11 @@ public final class SkatingClient {
         double pull = distance > FAR ? Math.min(0.12, (distance - FAR) * 0.14) : distance < NEAR ? (distance - NEAR) * 0.08 : 0;
         // A little of the partner's speed passes through the hands, so the two glide as one.
         Vec3 theirs = new Vec3(partner.getX() - partner.xo, 0, partner.getZ() - partner.zo);
-        Vec3 shared = Skating.isOnIce(me) ? theirs.subtract(motion.multiply(1, 0, 1)).scale(0.06) : Vec3.ZERO;
+        if (theirs.length() > 1) {
+            // Not a glide but a teleport or a lag.
+            theirs = Vec3.ZERO;
+        }
+        Vec3 shared = Skating.isOnIce(me) && theirs != Vec3.ZERO ? theirs.subtract(motion.multiply(1, 0, 1)).scale(0.06) : Vec3.ZERO;
         // Shoulder to shoulder: whoever is ahead waits a little, whoever is behind catches up.
         double facing = Math.toRadians(me.getYRot());
         Vec3 ahead = new Vec3(-Math.sin(facing), 0, Math.cos(facing));

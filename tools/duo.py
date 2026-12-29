@@ -38,12 +38,12 @@ def gather():
 if os.environ.get('ONLY')=='build':
     # Three balls are rolled by hand, stacked and dressed; the snowman wakes up, greets, guards at night and is taken apart.
     for c in('setblock 0 101 0 minecraft:air','fill 9 101 4 9 104 4 minecraft:air','fill -17 101 -15 -7 104 -5 minecraft:air','fill -14 101 9 -11 102 9 minecraft:air','fill 12 101 -14 15 101 -11 minecraft:air','time set 6000'): r(c)
-    def lumps(): return re.findall(r'(-?[\\d.]+)d, (-?[\\d.]+)d, (-?[\\d.]+)d',r('execute as @e[type=wintertale:snow_lump] run data get entity @s Pos'))
+    def lumps(): return re.findall(r'(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d',r('execute as @e[type=wintertale:snow_lump] run data get entity @s Pos'))
     r('give Petya minecraft:snowball 8'); r('tp Petya -20 101 0.5 -90 50'); r('tp Masha -20 101 6 -90 10'); time.sleep(2)
     for i in(0,1): focus(i); x(i,'click',2)
     time.sleep(.5); x(0,'keydown','shift'); time.sleep(.6); x(0,'click',3); time.sleep(.5); x(0,'keyup','shift'); time.sleep(.5); shoot('lump_new'); log('lumps',lumps())
     # Petya alone, then both together: how far must it roll?
-    def size(): m=re.findall(r'([\\d.]+)f',r('data get entity @e[type=wintertale:snow_lump,limit=1,sort=nearest] size')); return float(m[-1]) if m else 0
+    def size(): m=re.findall(r'([\d.]+)f',r('data get entity @e[type=wintertale:snow_lump,limit=1,sort=nearest] size')); return float(m[-1]) if m else 0
     r('tp Petya -20.5 101 0.5 -90 25'); time.sleep(.5); x(0,'keydown','w'); a=size(); t=time.time()
     for k in range(6): time.sleep(.45); k in(1,4) and shoot('roll%d'%k)
     x(0,'keyup','w'); log('alone',round(a,2),'->',round(size(),2),'in',round(time.time()-t,1),lumps())
@@ -99,7 +99,7 @@ if os.environ.get('ONLY')=='skate':
     for q in track: print('   ',q[0],[round(v,1) for v in q[1]],[round(v,1) for v in q[2]],'apart',round(((q[1][0]-q[2][0])**2+(q[1][2]-q[2][2])**2)**.5,2),flush=True)
     p,m=at('Petya'),at('Masha'); log('PASS both are above the water' if min(p[1],m[1])>100.9 and p[0]>-18 else 'FAIL wet')
     # The spin: look at the partner and click again.
-    x(0,'key','F5'); x(0,'key','F5'); r('tp Petya 0 101 0 0 12'); r('tp Masha 0 101 1.5 180 12'); time.sleep(1.2); shoot('spin_before'); x(0,'click',3); time.sleep(.1); x(0,'key','F5')
+    x(0,'key','F5'); x(0,'key','F5'); r('tp Petya 0 101 0 0 12'); r('tp Masha 0 101 1.3 180 12'); time.sleep(1.5); shoot('spin_before'); x(0,'click',3); time.sleep(.4); log('duet',at('Petya'),at('Masha')); shoot('spin_eyes'); x(0,'key','F5')
     for k in range(8): time.sleep(.2); shoot('spin%d'%k)
     time.sleep(3); r('time set 18000'); r('execute as Petya at @s run tp @s 0 101 0 90 12'); r('tp Masha 0 101 -1.4 90 12'); r('effect give @a minecraft:night_vision 1 0 true'); time.sleep(2)
     for i in(0,1): x(i,'keydown','w')
