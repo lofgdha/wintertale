@@ -1,0 +1,254 @@
+[   51] > function duo:build | Running function duo:build
+
+[   51] > setblock 0 101 0 minecraft:air | Changed the block at 0, 101, 0
+
+[   52] > fill -20 99 -20 38 100 20 minecraft:water | Successfully filled 4838 block(s)
+
+[   52] > fill -40 100 -20 -21 100 20 minecraft:grass_block | Successfully filled 260 block(s)
+
+[   52] > fill 9 101 4 9 104 4 minecraft:air | Successfully filled 4 block(s)
+
+[   52] > fill -17 101 -15 -7 104 -5 minecraft:air | Successfully filled 84 block(s)
+
+[   52] > fill -14 101 9 -11 102 9 minecraft:air | Successfully filled 8 block(s)
+
+[   52] > fill 12 101 -14 15 101 -11 minecraft:air | No blocks were filled
+
+[   52] > time set 6000 | Set minecraft:overworld to 6000 tick(s)
+
+[   52] > item replace entity Petya armor.feet with wintertale:skates | Replaced a slot on Petya with [Skates]
+
+[   52] > item replace entity Masha armor.feet with wintertale:skates | Replaced a slot on Masha with [Skates]
+
+[   52] > tp Petya -24 101 0 -90 5 | Teleported Petya to -23.500000, 101.000000, 0.500000
+
+[   52] > tp Masha -24 101 2.2 180 5 | Teleported Masha to -23.500000, 101.000000, 2.200000
+
+[   54] > tp Petya -24 101 0.4 0 10 | Teleported Petya to -23.500000, 101.000000, 0.400000
+
+[   54] > tp Masha -24 101 2.2 180 10 | Teleported Masha to -23.500000, 101.000000, 2.200000
+
+[   57] > tp Petya -24 101 0 -90 12 | Teleported Petya to -23.500000, 101.000000, 0.500000
+
+[   57] > tp Masha -24 101 1.4 -90 12 | Teleported Masha to -23.500000, 101.000000, 1.400000
+
+[   58] > data get entity Petya Pos | Petya has the following entity data: [-23.5d, 101.0d, 0.48560961886277726d]
+
+[   58] > data get entity Masha Pos | Masha has the following entity data: [-23.401999996632338d, 101.0d, 1.4801775199410305d]
+
+[   58] > data get entity Petya Pos | Petya has the following entity data: [-22.289784573607573d, 101.0d, 0.48560961886277726d]
+
+[   58] > data get entity Masha Pos | Masha has the following entity data: [-22.166376876802033d, 101.0d, 1.4801775199410305d]
+
+[   59] > data get entity Petya Pos | Petya has the following entity data: [-20.6326719598036d, 101.0d, 0.534898025510475d]
+
+[   59] > data get entity Masha Pos | Masha has the following entity data: [-20.508853934262614d, 101.0d, 1.4796172123048765d]
+
+[   59] > data get entity Petya Pos | Petya has the following entity data: [-19.398381400793077d, 101.0d, 0.5906762938893612d]
+
+[   59] > data get entity Masha Pos | Masha has the following entity data: [-19.08741378914617d, 101.0d, 1.4991835555926853d]
+
+[   60] > data get entity Petya Pos | Petya has the following entity data: [-17.707481733024576d, 101.0d, 0.6290403407697974d]
+
+[   60] > data get entity Masha Pos | Masha has the following entity data: [-17.406482422131905d, 101.0d, 1.541564785009325d]
+
+[   60] > data get entity Petya Pos | Petya has the following entity data: [-15.984911088295917d, 101.0d, 0.6447882359004544d]
+
+[   60] > data get entity Masha Pos | Masha has the following entity data: [-16.573511740796086d, 101.0d, 1.5528899951506199d]
+
+[   61] > data get entity Petya Pos | Petya has the following entity data: [-14.743068279324012d, 101.0d, 0.6523014243542191d]
+
+[   61] > data get entity Masha Pos | Masha has the following entity data: [-14.741120236254877d, 101.0d, 1.5835669729228143d]
+
+[   61] > data get entity Petya Pos | Petya has the following entity data: [-13.715133117754164d, 101.0d, 0.6715736400095611d]
+
+[   61] > data get entity Masha Pos | Masha has the following entity data: [-13.503118881402505d, 101.0d, 1.6079828151393172d]
+
+[   61] > data get entity Petya Pos | Petya has the following entity data: [-12.43386866848964d, 101.0d, 0.6841772863490058d]
+
+[   61] > data get entity Masha Pos | Masha has the following entity data: [-12.403975439579835d, 101.0d, 1.622330026908804d]
+
+[   62] > data get entity Petya Pos | Petya has the following entity data: [-11.181125905925525d, 101.0d, 0.69135352008877d]
+
+[   62] > data get entity Masha Pos | Masha has the following entity data: [-11.390417995849342d, 101.0d, 1.6284223196502476d]
+
+[   62] > data get entity Petya Pos | Petya has the following entity data: [-10.446849371180956d, 101.0d, 0.6951329882637811d]
+
+[   62] > data get entity Masha Pos | Masha has the following entity data: [-10.730291563430052d, 101.0d, 1.6361600951172035d]
+
+[   62] > data get entity Petya Pos | Petya has the following entity data: [-10.050361883072096d, 101.0d, 0.6970764194516844d]
+
+[   62] > data get entity Masha Pos | Masha has the following entity data: [-10.470722910881753d, 101.0d, 1.645242613437833d]
+
+[   63] > data get entity Petya Pos | Petya has the following entity data: [-9.434989598776118d, 101.0d, 0.7003087918820473d]
+
+[   63] > data get entity Masha Pos | Masha has the following entity data: [-10.193313101267043d, 101.0d, 1.6522656164158689d]
+
+[   63] > data get entity Petya Pos | Petya has the following entity data: [-8.713417129850056d, 101.0d, 0.8473538342251218d]
+
+[   63] > data get entity Masha Pos | Masha has the following entity data: [-9.973772642528154d, 101.0d, 1.6556600067054017d]
+
+    0.0 [-23.5, 101.0, 0.5] [-23.4, 101.0, 1.5] apart 1.0
+    0.34 [-22.3, 101.0, 0.5] [-22.2, 101.0, 1.5] apart 1.0
+    0.86 [-20.6, 101.0, 0.5] [-20.5, 101.0, 1.5] apart 0.95
+    1.36 [-19.4, 101.0, 0.6] [-19.1, 101.0, 1.5] apart 0.96
+    1.83 [-17.7, 101.0, 0.6] [-17.4, 101.0, 1.5] apart 0.96
+    2.26 [-16.0, 101.0, 0.6] [-16.6, 101.0, 1.6] apart 1.08
+    2.69 [-14.7, 101.0, 0.7] [-14.7, 101.0, 1.6] apart 0.93
+    3.01 [-13.7, 101.0, 0.7] [-13.5, 101.0, 1.6] apart 0.96
+    3.36 [-12.4, 101.0, 0.7] [-12.4, 101.0, 1.6] apart 0.94
+    3.71 [-11.2, 101.0, 0.7] [-11.4, 101.0, 1.6] apart 0.96
+    3.97 [-10.4, 101.0, 0.7] [-10.7, 101.0, 1.6] apart 0.98
+    4.22 [-10.1, 101.0, 0.7] [-10.5, 101.0, 1.6] apart 1.04
+    4.5 [-9.4, 101.0, 0.7] [-10.2, 101.0, 1.7] apart 1.22
+    4.8 [-8.7, 101.0, 0.8] [-10.0, 101.0, 1.7] apart 1.5
+[   65] > data get entity Petya Pos | Petya has the following entity data: [-8.327982493616892d, 101.0d, 1.9091565398743144d]
+
+[   65] > data get entity Masha Pos | Masha has the following entity data: [-9.390086297806505d, 101.0d, 2.0836142825257133d]
+
+[   65] PASS both are above the water
+[   65] > tp Petya 0 101 0 0 12 | Teleported Petya to 0.500000, 101.000000, 0.500000
+
+[   65] > tp Masha 0 101 1.3 180 12 | Teleported Masha to 0.500000, 101.000000, 1.300000
+
+[   67] > data get entity Petya Pos | Petya has the following entity data: [0.41838510167942683d, 101.0d, 1.1841456920275204d]
+
+[   67] > data get entity Masha Pos | Masha has the following entity data: [-0.6485232584171587d, 101.0d, 1.465226246937397d]
+
+[   67] duet [0.41838510167942683, 101.0, 1.1841456920275204] [-0.6485232584171587, 101.0, 1.465226246937397]
+[   72] > time set 18000 | Set minecraft:overworld to 18000 tick(s)
+
+[   72] > execute as Petya at @s run tp @s 0 101 0 90 12 | Teleported Petya to 0.500000, 101.000000, 0.500000
+
+[   72] > tp Masha 0 101 -1.4 90 12 | Teleported Masha to 0.500000, 101.000000, -1.400000
+
+[   72] > effect give @a minecraft:night_vision 1 0 true | Applied effect Night Vision to 2 targets
+
+[   78] > time set 6000 | Set minecraft:overworld to 6000 tick(s)
+
+[   78] > tp @a -24 101 0 | Teleported 2 entities to -23.500000, 101.000000, 0.500000
+
+[   78] > execute if block -18 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -18 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -18 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -16 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -16 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -16 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -14 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -14 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -14 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -12 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -12 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -12 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -10 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -10 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -10 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -8 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -8 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -8 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -6 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -6 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -6 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -4 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -4 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -4 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -2 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -2 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block -2 100 2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block 0 100 -2 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block 0 100 0 minecraft:frosted_ice | Test passed
+
+[   78] > execute if block 0 100 2 minecraft:frosted_ice | Test passed
+
+[   78] ICE 0 s: 30 of 30
+[   98] > execute if block -18 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -18 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -18 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -16 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -16 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -16 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -14 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -14 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -14 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -12 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -12 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -12 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -10 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -10 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -10 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -8 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -8 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -8 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -6 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -6 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -6 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -4 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -4 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -4 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -2 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -2 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block -2 100 2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block 0 100 -2 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block 0 100 0 minecraft:frosted_ice | Test failed
+
+[   98] > execute if block 0 100 2 minecraft:frosted_ice | Test failed
+
+[   98] ICE 20 s: 0 of 30
+[   98] PASS the lake is water again
+[   98] DONE
