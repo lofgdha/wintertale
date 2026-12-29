@@ -144,7 +144,7 @@ public final class Photos {
             level.setBlockAndUpdate(pos, state.setValue(PhotoBlock.FILLED, !hash.isEmpty()));
             level.sendBlockUpdated(pos, state, level.getBlockState(pos), 3);
             Messages.overlay(player, Component.literal(hash.isEmpty() ? "Фото убрано" : "Фото на картине!").withStyle(ChatFormatting.GREEN));
-        } else if (state.is(WinterTale.ADVENT_CALENDAR.get())) {
+        } else if (state.getBlock() instanceof AdventCalendarBlock) {
             level.getServer().overworld().setData(WinterTale.PHOTO_READY.get(), hash);
             Messages.overlay(player, Component.literal(hash.isEmpty() ? "Фото из календаря убрано" : "Фото спрятано в последнем окошке")
                     .withStyle(ChatFormatting.GREEN));
