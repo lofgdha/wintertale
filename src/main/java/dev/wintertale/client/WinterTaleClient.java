@@ -18,9 +18,10 @@ import net.neoforged.neoforge.common.NeoForge;
 public class WinterTaleClient {
     public WinterTaleClient(IEventBus modBus) {
         StormSky.register(NeoForge.EVENT_BUS);
-        PhotoBlock.menu = (pos, calendar) -> Minecraft.getInstance().gui.setScreen(new PhotoScreen(pos, calendar));
+        PhotoBlock.menu = pos -> Minecraft.getInstance().gui.setScreen(new PhotoScreen(pos));
         modBus.addListener((RegisterClientPayloadHandlersEvent event) ->
                 event.register(Photos.Piece.TYPE, (payload, context) -> PhotoTextures.receive(payload)));
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event) -> SurprisePhoto.offer());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> PhotoTextures.clear());
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerBlockEntityRenderer(WinterTale.PHOTO_ENTITY.get(), PhotoRenderer::new);

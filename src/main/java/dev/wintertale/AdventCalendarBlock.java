@@ -41,13 +41,6 @@ final class AdventCalendarBlock extends WallDecorBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        // The surprise is prepared in secret: a sneaking click hides a photo behind the last window.
-        if (player.isShiftKeyDown()) {
-            if (level.isClientSide()) {
-                PhotoBlock.menu.accept(pos, true);
-            }
-            return InteractionResult.SUCCESS;
-        }
         if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResult.SUCCESS;
         }

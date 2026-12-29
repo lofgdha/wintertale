@@ -39,12 +39,13 @@ def gather():
 r('fill -3 101 -21 3 105 -21 minecraft:spruce_planks'); r('setblock 0 102 -20 wintertale:advent_calendar[facing=south]')
 def aim(): r('tp Petya -0.4 101 -17.4 -160.2 3'); r('tp Masha 1.4 101 -17.4 160.2 3')
 r('time set 1000'); aim(); time.sleep(2)
-# Petya hides a photo behind the last window. The first click only makes the game catch the mouse.
+# The first click only makes the game catch the mouse.
 MIDDLE=(427,256)
 def choose(i,name): time.sleep(1); shoot(name); x(i,'mousemove',*MIDDLE); time.sleep(.3); x(i,'click',1); time.sleep(4)
 for i in(0,1): focus(i)
-r('tp Petya -0.4 101 -17.4 0 -60'); time.sleep(.7); x(0,'click',3); time.sleep(.5); aim(); time.sleep(1)
-x(0,'keydown','shift'); time.sleep(.6); x(0,'click',3); x(0,'keyup','shift'); choose(0,'photo_menu_calendar'); shoot('photo_hidden')
+r('tp @a ~ ~ ~ 0 -60'); time.sleep(.7); [x(i,'click',3) for i in(0,1)]; time.sleep(.5); aim(); time.sleep(1)
+# A sneaking click must be an ordinary one: nothing may hint at the photo.
+x(0,'keydown','shift'); time.sleep(.6); x(0,'click',3); time.sleep(.6); shoot('calendar_sneak'); x(0,'keyup','shift')
 for i in(0,1): focus(i); x(i,'click',3)
 time.sleep(1); 
 for i in(0,1): x(i,'click',3)
@@ -55,6 +56,7 @@ for day in range(1,13):
     if day==4: shoot('calendar_mid')
 time.sleep(1.5); shoot('calendar_end')
 logs=[open(n+'.log',errors='replace').read() for n in NAMES]
+log('PASS only Petya knows' if 'всё готово' in logs[0] and 'всё готово' not in logs[1] else 'FAIL secret',re.findall(r'CHAT\] (Зимняя сказка.*|\?+ \?+: .*)',logs[0]))
 for n,l in zip(NAMES,logs): w=re.findall(r'(?:Окошко|\?{6}) (\d+) .. 12',l); log('windows',n,w)
 r('execute as @e[type=item] run tp @s Petya'); time.sleep(2); r('execute if items entity @a container.* wintertale:photo_painting[wintertale:photo] run say PASS calendar painting has the photo'); c=r('clear @a wintertale:photo_painting 0'); log('PASS one painting' if re.search(r'\b1 ',c) else 'FAIL painting count'); r('clear @a')
 r('setblock 0 103 -20 minecraft:air'); r('setblock 0 102 -20 wintertale:photo_painting[facing=south]'); r('tp Petya 0.5 101 -15.5 180 -3'); r('tp Masha 3 101 -13 180 0'); time.sleep(2); shoot('painting')

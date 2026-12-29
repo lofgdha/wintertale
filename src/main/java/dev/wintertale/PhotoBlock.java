@@ -1,6 +1,6 @@
 package dev.wintertale;
 
-import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,8 +31,8 @@ public final class PhotoBlock extends WallDecorBlock implements EntityBlock {
     /** With a photo the painting is drawn by a renderer, without one by an ordinary model. */
     static final BooleanProperty FILLED = BooleanProperty.create("filled");
 
-    /** Opens the menu; set by the client. The flag tells the calendar from a painting. */
-    public static BiConsumer<BlockPos, Boolean> menu = (pos, calendar) -> {};
+    /** Opens the menu; set by the client. */
+    public static Consumer<BlockPos> menu = pos -> {};
 
     /** Remembers only the hash; the picture itself is kept by {@link Photos}. */
     public static final class Picture extends BlockEntity {
@@ -117,7 +117,7 @@ public final class PhotoBlock extends WallDecorBlock implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) {
-            menu.accept(pos, false);
+            menu.accept(pos);
         }
         return InteractionResult.SUCCESS;
     }

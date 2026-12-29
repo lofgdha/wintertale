@@ -187,7 +187,8 @@ public class WinterTale {
                 .title(Component.translatable("itemGroup." + MODID))
                 .icon(() -> new ItemStack(BIG_TREE.get()))
                 .displayItems((params, output) -> {
-                    ALL.forEach(block -> output.accept(new ItemStack(block.get())));
+                    // The painting is a surprise: neither the tab nor recipe viewers may show it.
+                    ALL.stream().filter(block -> block != PHOTO_PAINTING).forEach(block -> output.accept(new ItemStack(block.get())));
                     List.of(ICE_CROWN_ITEM, SLED_ITEM, MANDARIN, GINGERBREAD, OLIVIER, COCOA).forEach(item -> output.accept(new ItemStack(item.get())));
                 })
                 .build());

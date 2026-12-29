@@ -43,10 +43,13 @@ public final class Photos {
 
     private static final Map<UUID, ByteArrayOutputStream> UPLOADS = new HashMap<>();
 
-    /** A piece of a new photo for the painting or the calendar at this position; no pieces at all remove the photo. */
-    public record Upload(BlockPos pos, int index, int total, byte[] data) implements CustomPacketPayload {
+    /**
+     * A piece of a new photo for the painting at this position; no pieces at all remove the photo.
+     * A surprise goes behind the last window of the calendar instead, and the position means nothing.
+     */
+    public record Upload(boolean surprise, BlockPos pos, int index, int total, byte[] data) implements CustomPacketPayload {
         static final Type<Upload> TYPE = new Type<>(id("photo_upload"));
-        static final StreamCodec<ByteBuf, Upload> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Upload::pos,
+        static final StreamCodec<ByteBuf, Upload> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Upload::surprise, BlockPos.STREAM_CODEC, Upload::pos,
                 ByteBufCodecs.VAR_INT, Upload::index, ByteBufCodecs.VAR_INT, Upload::total, ByteBufCodecs.byteArray(PIECE), Upload::data, Upload::new);
 
         @Override
@@ -83,7 +86,7 @@ public final class Photos {
     }
 
     static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1")
+        event.registrar("2")
                 .playToServer(Upload.TYPE, Upload.CODEC, (payload, context) -> receive((ServerPlayer) context.player(), payload))
                 .playToServer(Request.TYPE, Request.CODEC, (payload, context) -> send((ServerPlayer) context.player(), payload.hash()))
                 .playToClient(Piece.TYPE, Piece.CODEC);
@@ -112,7 +115,8 @@ public final class Photos {
         }
         UPLOADS.remove(player.getUUID());
         byte[] photo = bytes.toByteArray();
-        if (photo.length < 4 || (photo[0] & 255) != 0xFF || (photo[1] & 255) != 0xD8 || !canChange(player, upload.pos())) {
+        if (photo.length < 4 || (photo[0] & 255) != 0xFF || (photo[1] & 255) != 0xD8
+                || !upload.surprise() && !canChange(player, upload.pos())) {
             return;
         }
         try {
@@ -122,7 +126,11 @@ public final class Photos {
                 Files.createDirectories(file.getParent());
                 Files.write(file, photo);
             }
-            apply(player, upload.pos(), hash);
+            if (upload.surprise()) {
+                hide(player, hash);
+            } else {
+                apply(player, upload.pos(), hash);
+            }
         } catch (IOException | NoSuchAlgorithmException e) {
             LOGGER.error("Could not keep a photo", e);
             Messages.overlay(player, Component.literal("Сервер не смог сохранить фото").withStyle(ChatFormatting.RED));
@@ -144,10 +152,15 @@ public final class Photos {
             level.setBlockAndUpdate(pos, state.setValue(PhotoBlock.FILLED, !hash.isEmpty()));
             level.sendBlockUpdated(pos, state, level.getBlockState(pos), 3);
             Messages.overlay(player, Component.literal(hash.isEmpty() ? "Фото убрано" : "Фото на картине!").withStyle(ChatFormatting.GREEN));
-        } else if (state.getBlock() instanceof AdventCalendarBlock) {
-            level.getServer().overworld().setData(WinterTale.PHOTO_READY.get(), hash);
-            Messages.overlay(player, Component.literal(hash.isEmpty() ? "Фото из календаря убрано" : "Фото спрятано в последнем окошке")
-                    .withStyle(ChatFormatting.GREEN));
+        }
+    }
+
+    /** The words say nothing of the calendar: somebody may be looking at the screen. */
+    private static void hide(ServerPlayer player, String hash) {
+        ServerLevel overworld = player.level().getServer().overworld();
+        if (!hash.equals(overworld.getData(WinterTale.PHOTO_READY.get()))) {
+            overworld.setData(WinterTale.PHOTO_READY.get(), hash);
+            Messages.chat(player, Component.literal("Зимняя сказка: всё готово").withStyle(ChatFormatting.GRAY));
         }
     }
 

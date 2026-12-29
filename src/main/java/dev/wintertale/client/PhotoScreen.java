@@ -30,16 +30,13 @@ final class PhotoScreen extends Screen {
     private static final @Nullable String TEST_FILE = System.getProperty("wintertale.photo");
 
     private final BlockPos pos;
-    private final boolean calendar;
     private Component status;
     private boolean busy;
 
-    PhotoScreen(BlockPos pos, boolean calendar) {
-        super(Component.literal(calendar ? "Фото для последнего окошка" : "Фото на картине"));
+    PhotoScreen(BlockPos pos) {
+        super(Component.literal("Фото на картине"));
         this.pos = pos;
-        this.calendar = calendar;
-        this.status = Component.literal(calendar ? "Картина с этим фото выпадет из 12-го окошка. До тех пор его никто не увидит."
-                : "Выберите JPG или PNG либо перетащите файл прямо в окно игры. Фото увидят все на сервере.");
+        this.status = Component.literal("Выберите JPG или PNG либо перетащите файл прямо в окно игры. Фото увидят все на сервере.");
     }
 
     @Override
@@ -50,7 +47,7 @@ final class PhotoScreen extends Screen {
         text(status, top + 16);
         Button choose = Button.builder(Component.literal("Выбрать файл..."), button -> choose()).bounds(left, top + 60, WIDTH, 20).build();
         Button remove = Button.builder(Component.literal("Убрать фото"), button -> {
-            ClientPacketDistributor.sendToServer(new Photos.Upload(pos, 0, 0, new byte[0]));
+            ClientPacketDistributor.sendToServer(new Photos.Upload(false, pos, 0, 0, new byte[0]));
             onClose();
         }).bounds(left, top + 60 + GAP, WIDTH, 20).build();
         choose.active = !busy;
@@ -134,10 +131,7 @@ final class PhotoScreen extends Screen {
                 show(heic ? "Формат HEIC не подходит, сохраните фото как JPG" : reason == null ? "Не получилось открыть картинку" : reason,
                         ChatFormatting.RED, false);
             } else if (minecraft.getConnection() != null) {
-                int total = Photos.pieces(photo);
-                for (int i = 0; i < total; i++) {
-                    ClientPacketDistributor.sendToServer(new Photos.Upload(pos, i, total, Photos.piece(photo, i)));
-                }
+                SurprisePhoto.send(photo, false, pos);
                 if (minecraft.gui.screen() == this) {
                     onClose();
                 }
