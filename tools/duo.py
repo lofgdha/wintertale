@@ -116,7 +116,12 @@ if os.environ.get('ONLY')=='skate':
     for k in range(4): time.sleep(.5); shoot('night%d'%k)
     for i in(0,1): x(i,'keyup','w')
     time.sleep(1); x(1,'keydown','shift'); time.sleep(.6); x(1,'keyup','shift'); time.sleep(.5); shoot('let_go'); r('time set 6000')
-    r('tp @a -24 101 0'); time.sleep(30); r('execute if block -10 100 0 minecraft:water run say PASS ice melts behind'); log('DONE'); raise SystemExit(0)
+    r('tp @a -24 101 0'); spots=[(x_,z_) for x_ in range(-18,2,2) for z_ in(-2,0,2)]
+    for k in range(7):
+        left=sum('passed' in r(f'execute if block {a_} 100 {b_} minecraft:frosted_ice') for a_,b_ in spots); log('ICE',k*20,'s:',left,'of',len(spots))
+        if left==0: break
+        time.sleep(20)
+    log('PASS the lake is water again' if left==0 else 'FAIL ice stays'); log('DONE'); raise SystemExit(0)
 if os.environ.get('ONLY')=='sled':
     # A meadow, a river, sand and a hill; Petya steers, Masha sits behind.
     for c in('fill -6 99 -10 2 100 10 minecraft:water','fill 3 100 -10 12 100 10 minecraft:sand','fill 24 101 -10 40 101 10 minecraft:grass_block','fill -20 101 -3 -20 101 -3 minecraft:poppy','fill 14 101 -10 14 101 10 minecraft:oak_fence','time set 6000'): r(c)
