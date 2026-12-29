@@ -35,6 +35,25 @@ time.sleep(12); r=Rcon(); r('function duo:build')
 def gather():
     r('tp Petya 0.5 101 3.2 180 20'); r('tp Masha 3.2 101 0.5 90 20'); time.sleep(2)
     for i in(0,1): focus(i)
+if os.environ.get('ONLY')=='sled':
+    # A meadow, a river, sand and a hill; Petya steers, Masha sits behind.
+    for c in('fill -6 99 -10 2 100 10 minecraft:water','fill 3 100 -10 12 100 10 minecraft:sand','fill 24 101 -10 40 101 10 minecraft:grass_block','fill -20 101 -3 -20 101 -3 minecraft:poppy','fill 14 101 -10 14 101 10 minecraft:oak_fence','time set 6000'): r(c)
+    r('summon wintertale:sled -36 101.1 0.5 {Rotation:[-90f,0f]}'); r('tp @a -36 102 3 -90 10'); time.sleep(3)
+    for i in(0,1): focus(i); x(i,'click',2)
+    for n in NAMES: r(f'ride {n} mount @e[type=wintertale:sled,limit=1]'); time.sleep(.5)
+    def where(): m=re.findall(r'(-?[\d.]+)d',r('data get entity @e[type=wintertale:sled,limit=1] Pos')); return [float(v) for v in m]
+    time.sleep(1); shoot('sled_start'); x(0,'keydown','w'); track=[]; t=time.time(); jumped=False
+    while time.time()-t<9:
+        p=where(); track.append((round(time.time()-t,2),*p))
+        if p and p[0]>7 and not jumped: jumped=True; x(0,'keydown','space')
+        if p and p[0]>17: x(0,'keyup','space')
+        if len(track)%4==0: shoot('sled%02d'%len(track))
+        if p and p[0]>36: break
+        time.sleep(.05)
+    x(0,'keyup','w','keyup','space'); log('TRACK',track)
+    v=[(b[1]-a[1])/(b[0]-a[0]) for a,b in zip(track,track[2:]) if len(a)>3 and len(b)>3]; log('top speed',round(max(v),1),'max height',max(p[2] for p in track if len(p)>3))
+    r('execute if entity @e[type=wintertale:sled,x=20,y=100,z=-10,dx=30,dy=10,dz=20] run say PASS sled crossed the river and the fence'); r('execute if block -20 101 -3 minecraft:poppy run say PASS flower stays'); shoot('sled_end')
+    time.sleep(14); shoot('sled_melted'); r('fill -40 101 -20 40 103 20 minecraft:air replace wintertale:fight_snow'); r('fill -6 100 -10 2 100 10 minecraft:water replace minecraft:frosted_ice'); log('DONE'); raise SystemExit(0)
 # --- the calendar: both open a window every game day, the painting comes once
 r('fill -3 101 -21 3 105 -21 minecraft:spruce_planks'); r('setblock 0 102 -20 wintertale:advent_calendar[facing=south]')
 def aim(): r('tp Petya -0.4 101 -17.4 -160.2 3'); r('tp Masha 1.4 101 -17.4 160.2 3')

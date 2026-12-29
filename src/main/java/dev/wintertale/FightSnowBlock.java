@@ -13,7 +13,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The snow that a snowman fight brings. It melts by itself once no fight is near: its ticks are saved with the chunk,
+ * The snow that a snowman fight or a sled brings. It melts by itself once no fight is near: its ticks are saved with the chunk,
  * so it goes away even if the server stops in the middle of a battle. Real snow is never touched.
  */
 final class FightSnowBlock extends Block {
