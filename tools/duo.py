@@ -42,27 +42,27 @@ if os.environ.get('ONLY')=='skate':
     r('tp Petya -24 101 0 -90 5'); r('tp Masha -24 101 2.2 180 5'); time.sleep(2)
     for i in(0,1): focus(i); x(i,'click',2)
     def at(n): return [float(v) for v in re.findall(r'(-?[\d.]+)d',r(f'data get entity {n} Pos'))]
-    r('tp Petya -24 101 0 0 0'); time.sleep(1); x(0,'click',3); time.sleep(.4); x(0,'click',3); time.sleep(.6); shoot('skate_hands')
-    log('attachment',r('data get entity Petya neoforge:attachments'))
-    r('tp Petya -24 101 0 -90 8'); r('tp Masha -24 101 1.6 -90 8'); time.sleep(.5)
+    r('tp Petya -24 101 0.4 0 10'); r('tp Masha -24 101 2.2 180 10'); time.sleep(1); x(0,'click',3); time.sleep(1); shoot('skate_hands')
+    for i in(0,1): x(i,'key','F5')
+    r('tp Petya -24 101 0 -90 12'); r('tp Masha -24 101 1.4 -90 12'); time.sleep(1); shoot('skate_ready')
     for i in(0,1): x(i,'keydown','w')
     t=time.time(); track=[]
-    while time.time()-t<4.5: track.append((round(time.time()-t,2),at('Petya'),at('Masha'))); shoot('glide%02d'%len(track))
-    x(1,'keyup','w'); time.sleep(.2); shoot('pull')
-    for k in range(4): track.append((round(time.time()-t,2),at('Petya'),at('Masha'))); time.sleep(.3)
-    x(0,'keyup','w'); shoot('pull2'); log('TRACK',track); time.sleep(1.5)
-    p,m=at('Petya'),at('Masha'); log('apart',round(((p[0]-m[0])**2+(p[2]-m[2])**2)**.5,2)); log('PASS both are above the water' if min(p[1],m[1])>100.9 else 'FAIL wet')
-    # Spin: look at the partner and click again. A camera stand-in is not needed, each sees the other.
-    r('execute as Petya at @s rotated as @s run rotate @s facing entity Masha eyes'); time.sleep(.5); x(0,'click',3)
-    for k in range(6): time.sleep(.35); shoot('spin%d'%k)
-    time.sleep(3); r('time set 18000'); time.sleep(1)
-    r('execute as Petya at @s run rotate @s 90 5'); r('execute as Masha at @s run rotate @s 90 5'); time.sleep(.4)
+    for k in range(9): track.append((round(time.time()-t,2),at('Petya'),at('Masha'))); shoot('glide%d'%k); time.sleep(.25)
+    # Masha stops pushing: Petya has to pull her along.
+    x(1,'keyup','w')
+    for k in range(5): track.append((round(time.time()-t,2),at('Petya'),at('Masha'))); shoot('pull%d'%k); time.sleep(.2)
+    x(0,'keyup','w'); time.sleep(1.5)
+    for q in track: print('   ',q[0],[round(v,1) for v in q[1]],[round(v,1) for v in q[2]],'apart',round(((q[1][0]-q[2][0])**2+(q[1][2]-q[2][2])**2)**.5,2),flush=True)
+    p,m=at('Petya'),at('Masha'); log('PASS both are above the water' if min(p[1],m[1])>100.9 and p[0]>-18 else 'FAIL wet')
+    # The spin: look at the partner and click again.
+    x(0,'key','F5'); x(0,'key','F5'); r('execute as Petya at @s facing entity Masha feet rotated ~ 5 run rotate @s ~ ~'); time.sleep(.6); shoot('spin_before'); x(0,'click',3); time.sleep(.1); x(0,'key','F5')
+    for k in range(8): time.sleep(.2); shoot('spin%d'%k)
+    time.sleep(3); r('time set 18000'); r('execute as Petya at @s run tp @s 0 101 0 90 12'); r('tp Masha 0 101 -1.4 90 12'); r('effect give @a minecraft:night_vision 1 0 true'); time.sleep(2)
     for i in(0,1): x(i,'keydown','w')
-    for k in range(3): time.sleep(.7); shoot('night%d'%k)
-    x(0,'keyup','w'); x(1,'keyup','w')
-    x(1,'keydown','shift'); time.sleep(.6); x(1,'keyup','shift'); time.sleep(.5); shoot('let_go')
-    # From the side, as another player would see it.
-    r('time set 6000'); r('gamemode spectator Petya'); time.sleep(8); r('execute if block -10 100 0 minecraft:water run say PASS ice melts behind'); log('DONE'); raise SystemExit(0)
+    for k in range(4): time.sleep(.5); shoot('night%d'%k)
+    for i in(0,1): x(i,'keyup','w')
+    time.sleep(1); x(1,'keydown','shift'); time.sleep(.6); x(1,'keyup','shift'); time.sleep(.5); shoot('let_go'); r('time set 6000')
+    r('tp @a -24 101 0'); time.sleep(9); r('execute if block -10 100 0 minecraft:water run say PASS ice melts behind'); log('DONE'); raise SystemExit(0)
 if os.environ.get('ONLY')=='sled':
     # A meadow, a river, sand and a hill; Petya steers, Masha sits behind.
     for c in('fill -6 99 -10 2 100 10 minecraft:water','fill 3 100 -10 12 100 10 minecraft:sand','fill 24 101 -10 40 101 10 minecraft:grass_block','fill -20 101 -3 -20 101 -3 minecraft:poppy','fill 14 101 -10 14 101 10 minecraft:oak_fence','time set 6000'): r(c)
