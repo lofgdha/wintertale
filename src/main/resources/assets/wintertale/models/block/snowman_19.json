@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "carrot": "wintertale:block/carrot",
+  "particle": "wintertale:block/snowman"
+ },
+ "elements": [
+  {
+   "from": [
+    7.2,
+    3.1,
+    2.0000000000000004
+   ],
+   "to": [
+    8.8,
+    4.6,
+    4.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.2,
+      11.4,
+      8.8,
+      12.9
+     ],
+     "texture": "#carrot"
+    },
+    "south": {
+     "uv": [
+      7.2,
+      11.4,
+      8.8,
+      12.9
+     ],
+     "texture": "#carrot"
+    },
+    "east": {
+     "uv": [
+      11.6,
+      11.4,
+      14.0,
+      12.9
+     ],
+     "texture": "#carrot"
+    },
+    "west": {
+     "uv": [
+      2.0,
+      11.4,
+      4.4,
+      12.9
+     ],
+     "texture": "#carrot"
+    },
+    "up": {
+     "uv": [
+      7.2,
+      2.0,
+      8.8,
+      4.4
+     ],
+     "texture": "#carrot"
+    },
+    "down": {
+     "uv": [
+      7.2,
+      11.6,
+      8.8,
+      14.0
+     ],
+     "texture": "#carrot"
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    3.4,
+    -0.7999999999999998
+   ],
+   "to": [
+    8.5,
+    4.4,
+    2.0000000000000004
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.5,
+      11.6,
+      8.5,
+      12.6
+     ],
+     "texture": "#carrot"
+    },
+    "south": {
+     "uv": [
+      7.5,
+      11.6,
+      8.5,
+      12.6
+     ],
+     "texture": "#carrot"
+    },
+    "east": {
+     "uv": [
+      13.2,
+      11.6,
+      16,
+      12.6
+     ],
+     "texture": "#carrot"
+    },
+    "west": {
+     "uv": [
+      13.2,
+      11.6,
+      16,
+      12.6
+     ],
+     "texture": "#carrot"
+    },
+    "up": {
+     "uv": [
+      7.5,
+      13.2,
+      8.5,
+      16
+     ],
+     "texture": "#carrot"
+    },
+    "down": {
+     "uv": [
+      7.5,
+      13.2,
+      8.5,
+      16
+     ],
+     "texture": "#carrot"
+    }
+   }
+  }
+ ],
+ "ambientocclusion": false
+}

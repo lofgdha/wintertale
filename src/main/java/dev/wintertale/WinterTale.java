@@ -167,6 +167,11 @@ public class WinterTale {
             () -> BlockBehaviour.Properties.of().replaceable().noCollision().instabreak().noOcclusion().noLootTable()
                     .sound(SoundType.SNOW).pushReaction(PushReaction.DESTROY));
 
+    public static final Supplier<EntityType<SnowLump>> SNOW_LUMP = ENTITIES.registerEntityType("snow_lump", SnowLump::new,
+            MobCategory.MISC, builder -> builder.noLootTable().sized(1.0F, 1.0F).clientTrackingRange(8).updateInterval(1));
+    public static final Supplier<EntityType<SnowFriend>> SNOW_FRIEND = ENTITIES.registerEntityType("snow_friend", SnowFriend::new,
+            MobCategory.MISC, builder -> builder.noLootTable().sized(0.9F, 1.9F).eyeHeight(1.45F).clientTrackingRange(10));
+
     static final DeferredBlock<CrownBlock> ICE_CROWN = BLOCKS.registerBlock("ice_crown", CrownBlock::new,
             () -> BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(state -> 12));
     static final DeferredItem<BlockItem> ICE_CROWN_ITEM = ITEMS.registerItem("ice_crown", props -> new BlockItem(ICE_CROWN.get(),
@@ -214,6 +219,7 @@ public class WinterTale {
         ATTACHMENTS.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener(Photos::register);
+        modBus.addListener((EntityAttributeCreationEvent event) -> event.put(SNOW_FRIEND.get(), SnowFriend.attributes()));
         modBus.addListener((EntityAttributeCreationEvent event) ->
                 SNOWMEN.forEach((kind, type) -> event.put(type.get(), SnowmanEntity.attributes(kind))));
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
@@ -224,6 +230,8 @@ public class WinterTale {
         });
         NeoForge.EVENT_BUS.addListener(SnowFight::onImpact);
         NeoForge.EVENT_BUS.addListener(Skating::onInteract);
+        NeoForge.EVENT_BUS.addListener(SnowLump::onUse);
+        NeoForge.EVENT_BUS.addListener(SnowFriend::onImpact);
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickItem event) -> {
             if (event.getItemStack().is(Items.SNOWBALL) && event.getEntity() instanceof ServerPlayer player && SnowmanFight.isFrozen(player)) {
                 event.setCanceled(true);

@@ -29,6 +29,8 @@ public class WinterTaleClient {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> PhotoTextures.clear());
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerBlockEntityRenderer(WinterTale.PHOTO_ENTITY.get(), PhotoRenderer::new);
+            event.registerEntityRenderer(WinterTale.SNOW_LUMP.get(), SnowLumpRenderer::new);
+            event.registerEntityRenderer(WinterTale.SNOW_FRIEND.get(), SnowFriendRenderer::new);
             event.registerEntityRenderer(WinterTale.SLED.get(), SledRenderer::new);
             WinterTale.SNOWMEN.values().forEach(type -> event.registerEntityRenderer(type.get(), SnowmanRenderer::new));
             event.registerEntityRenderer(WinterTale.SNOWMAN_BALL.get(), context -> new PartRenderer<>(context, PartBlock.BALL, 0.4F, true));

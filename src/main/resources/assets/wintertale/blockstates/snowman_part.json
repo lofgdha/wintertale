@@ -41,6 +41,75 @@
   },
   "part=13": {
    "model": "wintertale:block/snowman_13"
+  },
+  "part=14": {
+   "model": "wintertale:block/snowman_14"
+  },
+  "part=15": {
+   "model": "wintertale:block/snowman_15"
+  },
+  "part=16": {
+   "model": "wintertale:block/snowman_16"
+  },
+  "part=17": {
+   "model": "wintertale:block/snowman_17"
+  },
+  "part=18": {
+   "model": "wintertale:block/snowman_18"
+  },
+  "part=19": {
+   "model": "wintertale:block/snowman_19"
+  },
+  "part=20": {
+   "model": "wintertale:block/snowman_20"
+  },
+  "part=21": {
+   "model": "wintertale:block/snowman_21"
+  },
+  "part=22": {
+   "model": "wintertale:block/snowman_22"
+  },
+  "part=23": {
+   "model": "wintertale:block/snowman_23"
+  },
+  "part=24": {
+   "model": "wintertale:block/snowman_24"
+  },
+  "part=25": {
+   "model": "wintertale:block/snowman_25"
+  },
+  "part=26": {
+   "model": "wintertale:block/snowman_26"
+  },
+  "part=27": {
+   "model": "wintertale:block/snowman_27"
+  },
+  "part=28": {
+   "model": "wintertale:block/snowman_28"
+  },
+  "part=29": {
+   "model": "wintertale:block/snowman_29"
+  },
+  "part=30": {
+   "model": "wintertale:block/snowman_30"
+  },
+  "part=31": {
+   "model": "wintertale:block/snowman_31"
+  },
+  "part=32": {
+   "model": "wintertale:block/snowman_32"
+  },
+  "part=33": {
+   "model": "wintertale:block/snowman_33"
+  },
+  "part=34": {
+   "model": "wintertale:block/snowman_34"
+  },
+  "part=35": {
+   "model": "wintertale:block/snowman_35"
+  },
+  "part=36": {
+   "model": "wintertale:block/snowman_36"
   }
  }
 }

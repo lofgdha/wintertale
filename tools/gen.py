@@ -93,7 +93,7 @@ def el(f,t,tx,o=(0,0,0),uv=None,rot=None,glow=0):
 M={}
 def model(name,els,particle,**k):
     tx=sorted({f['texture'][1:] for e in els for f in e['faces'].values()})
-    m={'parent':'minecraft:block/block','textures':{**{t:f'{ID}:block/{t}' for t in tx},'particle':f'{ID}:block/{particle}'},'elements':els,**k}
+    m={'parent':'minecraft:block/block','textures':{**{t:'minecraft:block/'+t[3:] if t[:3]=='mc_' else f'{ID}:block/{t}' for t in tx},'particle':f'{ID}:block/{particle}'},'elements':els,**k}
     M[name]=m; js(f'{A}/models/block/{name}.json',m)
 def sphere(c,r,t):
     x,y,z=c; a=r; b=r*.72; o=(x-8,y-8,z-8); q=lambda i,j,k:el((x-i,y-j,z-k),(x+i,y+j,z+k),t,o); return [q(a,b,b),q(b,a,b),q(b,b,a)]
@@ -238,6 +238,10 @@ man(blob(6,8.6,6.4)+blob(14,6.8,5.2)+[el((-1.4,0,-1.2),(17.4,1.8,17.2),'white_fl
  head(5.4,5,brow=22.5,smile=False,eye='king_eye',nose=4.8)+[el((4.4,-1.6,2.2),(11.6,2.6,4.4),'ice'),el((5.4,-4.4,2.4),(10.6,-1.6,4),'ice'),el((6.9,-6.6,2.6),(9.1,-4.4,3.8),'ice')]+crown(8,9.2,8,4.8,.95,11),arm('cape','snow_blue',1.8,11))
 MEN+=[sphere((8,8,8),8,'snowball'),
  blob(2.4,12,3.2,'snowman')+blob(6,9.6,5.4,'snowman')+blob(10.6,7,4,'snowman')+[el((1,10,2),(5,13,6),'snow_blue'),el((11,8,-1),(15,12,3),'snow_blue'),el((10,11,10),(14.4,14,14),'snow_blue')]]
+# the snowman of the players, piece by piece, with a scarf of every wool
+FACE_=head(4.6,4); DYES='white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'.split()
+MEN+=[blob(5.4,6.6,5.6),blob(13.2,5,4.4),FACE_[:3],FACE_[3:5]+FACE_[7:],[dot(8,y,z,.7,'coal') for y,z in((12,3.1),(14.6,3.2),(7.6,1.6))],FACE_[5:7],
+ [el((4.4,7.2,4.4),(11.6,8.2,11.6),'bucket'),el((4.8,8.2,4.8),(11.2,13.4,11.2),'bucket'),el((4.6,9,4.6),(11.4,10.2,11.4),'ribbon_red')]]+[scarf(16,4.4,'mc_'+d+'_wool') for d in DYES]
 for i,e in enumerate(MEN): model(f'snowman_{i}',e,'snowman',ambientocclusion=False)
 model('ice_crown',[el((3,0,3),(13,1.6,13),'snow_blue'),el((4.2,1.6,4.2),(11.8,4.4,11.8),'ice',glow=5),el((3.4,4.4,3.4),(12.6,6.2,12.6),'cape'),el((3,4.2,3),(13,4.9,13),'gold')]+crown(8,6.9,8,3.9,.86),'ice',ambientocclusion=False)
 model('ice_crown_worn',crown(8,11.6,8,7,1.25),'ice',ambientocclusion=False)
@@ -372,7 +376,7 @@ js(f'{DT}/loot_table/blocks/big_tree.json',{'type':'minecraft:block','pools':[{'
 for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)
 # ---- food
 FOOD=dict(skates=('Коньки','Skates'),sled=('Санки','Sled'),mandarin=('Мандарин','Mandarin'),gingerbread=('Имбирный пряник','Gingerbread'),olivier=('Оливье','Olivier Salad'),cocoa=('Какао с маршмеллоу','Hot Cocoa'))
-for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i],f'entity.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.fight_snow':('Снег битвы','Battle Snow')[i],f'block.{ID}.snowman_part':('Снеговик','Snowman')[i],**{f'entity.{ID}.{k}':v[i] for k,v in dict(snowman_plain=('Снеговик','Snowman'),snowman_quick=('Быстрый снеговик','Quick Snowman'),snowman_big=('Крепыш','Burly Snowman'),snowman_king=('Снежный король','Snow King'),snowman_ball=('Снежок снеговика','Snowman Snowball'),giant_ball=('Огромный снежок','Giant Snowball'),snowdrift=('Сугроб','Snowdrift')).items()}})
+for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i],f'entity.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.fight_snow':('Снег битвы','Battle Snow')[i],f'block.{ID}.snowman_part':('Снеговик','Snowman')[i],**{f'entity.{ID}.{k}':v[i] for k,v in dict(snowman_plain=('Снеговик','Snowman'),snowman_quick=('Быстрый снеговик','Quick Snowman'),snowman_big=('Крепыш','Burly Snowman'),snowman_king=('Снежный король','Snow King'),snowman_ball=('Снежок снеговика','Snowman Snowball'),giant_ball=('Огромный снежок','Giant Snowball'),snowdrift=('Сугроб','Snowdrift'),snow_lump=('Снежный ком','Snow Ball'),snow_friend=('Снеговик','Snowman')).items()}})
 def rec(name,n,pat,**key): js(f'{DT}/recipe/{name}.json',{'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':key,'result':{'id':f'{ID}:{name}','count':n}})
 mc=lambda s:'minecraft:'+s
 DYE=dict(red='red_dye',gold='yellow_dye',blue='blue_dye',green='green_dye',silver='light_gray_dye',purple='purple_dye')

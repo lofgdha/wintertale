@@ -1,0 +1,215 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "bucket": "wintertale:block/bucket",
+  "ribbon_red": "wintertale:block/ribbon_red",
+  "particle": "wintertale:block/snowman"
+ },
+ "elements": [
+  {
+   "from": [
+    4.4,
+    7.2,
+    4.4
+   ],
+   "to": [
+    11.6,
+    8.2,
+    11.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.4,
+      7.8,
+      11.6,
+      8.8
+     ],
+     "texture": "#bucket"
+    },
+    "south": {
+     "uv": [
+      4.4,
+      7.8,
+      11.6,
+      8.8
+     ],
+     "texture": "#bucket"
+    },
+    "east": {
+     "uv": [
+      4.4,
+      7.8,
+      11.6,
+      8.8
+     ],
+     "texture": "#bucket"
+    },
+    "west": {
+     "uv": [
+      4.4,
+      7.8,
+      11.6,
+      8.8
+     ],
+     "texture": "#bucket"
+    },
+    "up": {
+     "uv": [
+      4.4,
+      4.4,
+      11.6,
+      11.6
+     ],
+     "texture": "#bucket"
+    },
+    "down": {
+     "uv": [
+      4.4,
+      4.4,
+      11.6,
+      11.6
+     ],
+     "texture": "#bucket"
+    }
+   }
+  },
+  {
+   "from": [
+    4.8,
+    8.2,
+    4.8
+   ],
+   "to": [
+    11.2,
+    13.4,
+    11.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.8,
+      2.6,
+      11.2,
+      7.8
+     ],
+     "texture": "#bucket"
+    },
+    "south": {
+     "uv": [
+      4.8,
+      2.6,
+      11.2,
+      7.8
+     ],
+     "texture": "#bucket"
+    },
+    "east": {
+     "uv": [
+      4.8,
+      2.6,
+      11.2,
+      7.8
+     ],
+     "texture": "#bucket"
+    },
+    "west": {
+     "uv": [
+      4.8,
+      2.6,
+      11.2,
+      7.8
+     ],
+     "texture": "#bucket"
+    },
+    "up": {
+     "uv": [
+      4.8,
+      4.8,
+      11.2,
+      11.2
+     ],
+     "texture": "#bucket"
+    },
+    "down": {
+     "uv": [
+      4.8,
+      4.8,
+      11.2,
+      11.2
+     ],
+     "texture": "#bucket"
+    }
+   }
+  },
+  {
+   "from": [
+    4.6,
+    9,
+    4.6
+   ],
+   "to": [
+    11.4,
+    10.2,
+    11.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.6,
+      5.8,
+      11.4,
+      7
+     ],
+     "texture": "#ribbon_red"
+    },
+    "south": {
+     "uv": [
+      4.6,
+      5.8,
+      11.4,
+      7
+     ],
+     "texture": "#ribbon_red"
+    },
+    "east": {
+     "uv": [
+      4.6,
+      5.8,
+      11.4,
+      7
+     ],
+     "texture": "#ribbon_red"
+    },
+    "west": {
+     "uv": [
+      4.6,
+      5.8,
+      11.4,
+      7
+     ],
+     "texture": "#ribbon_red"
+    },
+    "up": {
+     "uv": [
+      4.6,
+      4.6,
+      11.4,
+      11.4
+     ],
+     "texture": "#ribbon_red"
+    },
+    "down": {
+     "uv": [
+      4.6,
+      4.6,
+      11.4,
+      11.4
+     ],
+     "texture": "#ribbon_red"
+    }
+   }
+  }
+ ],
+ "ambientocclusion": false
+}

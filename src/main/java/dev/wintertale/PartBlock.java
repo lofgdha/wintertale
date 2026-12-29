@@ -12,7 +12,17 @@ public final class PartBlock extends Block {
     public static final int ARM = 2;
     public static final int BALL = 12;
     public static final int DRIFT = 13;
-    static final IntegerProperty PART = IntegerProperty.create("part", 0, DRIFT);
+    /** Pieces of the snowman that players build themselves. */
+    public static final int LOWER = 14;
+    public static final int MIDDLE = 15;
+    public static final int BARE_HEAD = 16;
+    public static final int FACE = 17;
+    public static final int BUTTONS = 18;
+    public static final int NOSE = 19;
+    public static final int HAT = 20;
+    /** One scarf for each of the sixteen dyes. */
+    public static final int SCARVES = 21;
+    static final IntegerProperty PART = IntegerProperty.create("part", 0, SCARVES + 15);
 
     PartBlock(Properties properties) {
         super(properties);

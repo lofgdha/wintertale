@@ -43,5 +43,7 @@
  "entity.wintertale.snowman_king": "Snow King",
  "entity.wintertale.snowman_ball": "Snowman Snowball",
  "entity.wintertale.giant_ball": "Giant Snowball",
- "entity.wintertale.snowdrift": "Snowdrift"
+ "entity.wintertale.snowdrift": "Snowdrift",
+ "entity.wintertale.snow_lump": "Snow Ball",
+ "entity.wintertale.snow_friend": "Snowman"
 }

@@ -43,5 +43,7 @@
  "entity.wintertale.snowman_king": "Снежный король",
  "entity.wintertale.snowman_ball": "Снежок снеговика",
  "entity.wintertale.giant_ball": "Огромный снежок",
- "entity.wintertale.snowdrift": "Сугроб"
+ "entity.wintertale.snowdrift": "Сугроб",
+ "entity.wintertale.snow_lump": "Снежный ком",
+ "entity.wintertale.snow_friend": "Снеговик"
 }

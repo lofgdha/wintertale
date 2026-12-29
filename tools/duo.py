@@ -35,6 +35,50 @@ time.sleep(12); r=Rcon(); r('function duo:build')
 def gather():
     r('tp Petya 0.5 101 3.2 180 20'); r('tp Masha 3.2 101 0.5 90 20'); time.sleep(2)
     for i in(0,1): focus(i)
+if os.environ.get('ONLY')=='build':
+    # Three balls are rolled by hand, stacked and dressed; the snowman wakes up, greets, guards at night and is taken apart.
+    for c in('setblock 0 101 0 minecraft:air','fill 9 101 4 9 104 4 minecraft:air','fill -17 101 -15 -7 104 -5 minecraft:air','fill -14 101 9 -11 102 9 minecraft:air','fill 12 101 -14 15 101 -11 minecraft:air','time set 6000'): r(c)
+    def lumps(): return re.findall(r'(-?[\\d.]+)d, (-?[\\d.]+)d, (-?[\\d.]+)d',r('execute as @e[type=wintertale:snow_lump] run data get entity @s Pos'))
+    r('give Petya minecraft:snowball 8'); r('tp Petya -20 101 0.5 -90 50'); r('tp Masha -20 101 6 -90 10'); time.sleep(2)
+    for i in(0,1): focus(i); x(i,'click',2)
+    time.sleep(.5); x(0,'keydown','shift'); time.sleep(.6); x(0,'click',3); time.sleep(.5); x(0,'keyup','shift'); time.sleep(.5); shoot('lump_new'); log('lumps',lumps())
+    # Petya alone, then both together: how far must it roll?
+    def size(): m=re.findall(r'([\\d.]+)f',r('data get entity @e[type=wintertale:snow_lump,limit=1,sort=nearest] size')); return float(m[-1]) if m else 0
+    r('tp Petya -20.5 101 0.5 -90 25'); time.sleep(.5); x(0,'keydown','w'); a=size(); t=time.time()
+    for k in range(6): time.sleep(.45); k in(1,4) and shoot('roll%d'%k)
+    x(0,'keyup','w'); log('alone',round(a,2),'->',round(size(),2),'in',round(time.time()-t,1),lumps())
+    q=lumps()[0]; px,pz=float(q[0]),float(q[2]); r(f'tp Petya {px-.95:.2f} 101 {pz+.2:.2f} -90 25'); r(f'tp Masha {px-.95:.2f} 101 {pz-.5:.2f} -90 25'); time.sleep(.6); a=size(); t=time.time()
+    for i in(0,1): x(i,'keydown','w')
+    for k in range(6): time.sleep(.45); k in(1,4) and shoot('together%d'%k)
+    for i in(0,1): x(i,'keyup','w')
+    log('together',round(a,2),'->',round(size(),2),'in',round(time.time()-t,1),lumps())
+    # The rest of the balls are given grown, only the last blocks are rolled.
+    r('kill @e[type=wintertale:snow_lump]'); time.sleep(.5); r('summon wintertale:snow_lump 0 101 0.5 {size:1.0f}'); r('summon wintertale:snow_lump -3 101 0.5 {size:1.0f}'); r('tp Petya -5 101 0.5 -90 20'); r('tp Masha 2 101 4.5 145 15'); time.sleep(1); shoot('two_balls')
+    def push(name):
+        x(0,'keydown','w')
+        for k in range(12):
+            time.sleep(.3)
+            if k==5: shoot(name)
+        x(0,'keyup','w')
+    push('meeting'); r('execute if entity @e[type=wintertale:snow_friend] run say PASS two balls made a snowman'); shoot('two_stacked')
+    r('execute at @e[type=wintertale:snow_friend,limit=1] run summon wintertale:snow_lump ~-3 101 ~ {size:0.9f}'); r('execute at @e[type=wintertale:snow_friend,limit=1] run tp Petya ~-5 101 ~ -90 20'); time.sleep(1); push('head'); r('execute as @e[type=wintertale:snow_friend] if data entity @s {balls:3} run say PASS head is on'); shoot('bare')
+    def use(item):
+        r('execute at @e[type=wintertale:snow_friend,limit=1] run tp Petya ~-2 101 ~ -90 12'); r(f'item replace entity Petya hotbar.0 with minecraft:{item}'); time.sleep(.5); x(0,'click',3); time.sleep(.5)
+    for item in('coal','carrot','red_wool','bucket'): use(item)
+    shoot('dressed'); use('stick'); shoot('alive0')
+    for k in range(4): time.sleep(.4); shoot('alive%d'%(k+1))
+    log(r('data get entity @e[type=wintertale:snow_friend,limit=1] parts')); r('item replace entity Petya hotbar.0 with minecraft:name_tag[minecraft:custom_name="Olaf"]'.replace('Olaf','Морковкин')); time.sleep(.4); x(0,'click',3); time.sleep(.5)
+    r('clear Petya'); time.sleep(2.5); x(0,'click',3)
+    for k in range(3): time.sleep(.5); shoot('cheer%d'%k)
+    # A zombie comes at night.
+    r('difficulty easy'); r('time set 18000'); r('gamemode creative @a'); time.sleep(3); r('execute at @e[type=wintertale:snow_friend,limit=1] run summon minecraft:zombie ~2 101 ~9 {Tags:["z"],NoAI:1b}'); r('effect give @a minecraft:night_vision 60 0 true')
+    r('execute at @e[type=wintertale:snow_friend,limit=1] run tp Petya ~-3 101 ~-3 -40 10'); t=time.time()
+    for k in range(6): time.sleep(.5); shoot('guard%d'%k)
+    gone=wait(lambda:'No entity' in r('data get entity @e[tag=z,limit=1] Health'),40); log('PASS the guard beat a zombie' if gone else 'FAIL guard','in',round(time.time()-t))
+    r('difficulty peaceful'); r('time set 6000'); r('gamemode survival @a')
+    # An ordinary punch does nothing, a sneaking one takes it apart.
+    r('execute at @e[type=wintertale:snow_friend,limit=1] run tp Petya ~-2 101 ~ -90 12'); time.sleep(.6); x(0,'click',1); time.sleep(.5); r('execute if entity @e[type=wintertale:snow_friend] run say PASS a punch is harmless')
+    x(0,'keydown','shift'); time.sleep(.6); x(0,'click',1); time.sleep(.4); x(0,'keyup','shift'); time.sleep(1); shoot('apart'); r('execute unless entity @e[type=wintertale:snow_friend] run say PASS taken apart'); r('execute as @e[type=item] run data get entity @s Item.id'); r('data get entity Petya Inventory'); log('DONE'); raise SystemExit(0)
 if os.environ.get('ONLY')=='skate':
     # A lake with a shore. Petya and Masha skate over open water, take hands, glide, spin and let go.
     for c in('setblock 0 101 0 minecraft:air','fill -20 99 -20 38 100 20 minecraft:water','fill -40 100 -20 -21 100 20 minecraft:grass_block','fill 9 101 4 9 104 4 minecraft:air','fill -17 101 -15 -7 104 -5 minecraft:air','fill -14 101 9 -11 102 9 minecraft:air','fill 12 101 -14 15 101 -11 minecraft:air','time set 6000'): r(c)
