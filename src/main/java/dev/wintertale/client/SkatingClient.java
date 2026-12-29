@@ -66,7 +66,7 @@ public final class SkatingClient {
         return (float) Math.toDegrees(Math.atan2(-direction.x, direction.z));
     }
 
-    static final class Pose implements AvatarRenderStateModifier {
+    static final class Pose extends AvatarRenderStateModifier {
         @Override
         public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
             if (!(avatar instanceof Player player) || !Skating.wearsSkates(player)) {
