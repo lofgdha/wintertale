@@ -396,7 +396,7 @@ def skate(x,y):
         if y<27: return c('ffffff',.97 if (x+y)%2 else 1.)
         if y==30: return c('c22a33')
         if y==31: return c('dfe8f2') if x%4 in(1,2) or 4<=x<8 else c('9fb0c2')
-        return c('d8343f') if 4<=x<8 and (x+y)%2 else c('f4efe6',1-.05*(y-27))
+        return c('d8343f') if x in(5,6) and (x+y)%2 else c('f4efe6',1-.05*(y-27))
     return (0,0,0,0)
 random.seed('skates'); im=Image.new('RGBA',(64,32)); [im.putpixel((x,y),skate(x,y)) for x in range(64) for y in range(32)]
 p=f'{A}/textures/entity/equipment/humanoid/skates.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p); js(f'{A}/equipment/skates.json',{'layers':{'humanoid':[{'texture':f'{ID}:skates'}]}})

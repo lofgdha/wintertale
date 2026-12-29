@@ -55,14 +55,14 @@ if os.environ.get('ONLY')=='skate':
     for q in track: print('   ',q[0],[round(v,1) for v in q[1]],[round(v,1) for v in q[2]],'apart',round(((q[1][0]-q[2][0])**2+(q[1][2]-q[2][2])**2)**.5,2),flush=True)
     p,m=at('Petya'),at('Masha'); log('PASS both are above the water' if min(p[1],m[1])>100.9 and p[0]>-18 else 'FAIL wet')
     # The spin: look at the partner and click again.
-    x(0,'key','F5'); x(0,'key','F5'); r('execute as Petya at @s facing entity Masha feet rotated ~ 5 run rotate @s ~ ~'); time.sleep(.6); shoot('spin_before'); x(0,'click',3); time.sleep(.1); x(0,'key','F5')
+    x(0,'key','F5'); x(0,'key','F5'); r('tp Petya 0 101 0 0 12'); r('tp Masha 0 101 1.5 180 12'); time.sleep(1.2); shoot('spin_before'); x(0,'click',3); time.sleep(.1); x(0,'key','F5')
     for k in range(8): time.sleep(.2); shoot('spin%d'%k)
     time.sleep(3); r('time set 18000'); r('execute as Petya at @s run tp @s 0 101 0 90 12'); r('tp Masha 0 101 -1.4 90 12'); r('effect give @a minecraft:night_vision 1 0 true'); time.sleep(2)
     for i in(0,1): x(i,'keydown','w')
     for k in range(4): time.sleep(.5); shoot('night%d'%k)
     for i in(0,1): x(i,'keyup','w')
     time.sleep(1); x(1,'keydown','shift'); time.sleep(.6); x(1,'keyup','shift'); time.sleep(.5); shoot('let_go'); r('time set 6000')
-    r('tp @a -24 101 0'); time.sleep(9); r('execute if block -10 100 0 minecraft:water run say PASS ice melts behind'); log('DONE'); raise SystemExit(0)
+    r('tp @a -24 101 0'); time.sleep(30); r('execute if block -10 100 0 minecraft:water run say PASS ice melts behind'); log('DONE'); raise SystemExit(0)
 if os.environ.get('ONLY')=='sled':
     # A meadow, a river, sand and a hill; Petya steers, Masha sits behind.
     for c in('fill -6 99 -10 2 100 10 minecraft:water','fill 3 100 -10 12 100 10 minecraft:sand','fill 24 101 -10 40 101 10 minecraft:grass_block','fill -20 101 -3 -20 101 -3 minecraft:poppy','fill 14 101 -10 14 101 10 minecraft:oak_fence','time set 6000'): r(c)

@@ -59,7 +59,12 @@ public final class SkatingClient {
         // A little of the partner's speed passes through the hands, so the two glide as one.
         Vec3 theirs = new Vec3(partner.getX() - partner.xo, 0, partner.getZ() - partner.zo);
         Vec3 shared = Skating.isOnIce(me) ? theirs.subtract(motion.multiply(1, 0, 1)).scale(0.06) : Vec3.ZERO;
-        me.setDeltaMovement(motion.add(towards.scale(pull)).add(shared));
+        // Shoulder to shoulder: whoever is ahead waits a little, whoever is behind catches up.
+        double facing = Math.toRadians(me.getYRot());
+        Vec3 ahead = new Vec3(-Math.sin(facing), 0, Math.cos(facing));
+        boolean gliding = motion.horizontalDistance() > 0.08 && theirs.length() > 0.08;
+        Vec3 level = gliding ? ahead.scale(Mth.clamp(apart.dot(ahead) * 0.05, -0.05, 0.05)) : Vec3.ZERO;
+        me.setDeltaMovement(motion.add(towards.scale(pull)).add(shared).add(level));
     }
 
     private static float yaw(Vec3 direction) {
