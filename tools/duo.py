@@ -38,6 +38,16 @@ def gather():
 if os.environ.get('ONLY')=='build':
     # Three balls are rolled by hand, stacked and dressed; the snowman wakes up, greets, guards at night and is taken apart.
     for c in('setblock 0 101 0 minecraft:air','fill 9 101 4 9 104 4 minecraft:air','fill -17 101 -15 -7 104 -5 minecraft:air','fill -14 101 9 -11 102 9 minecraft:air','fill 12 101 -14 15 101 -11 minecraft:air','time set 6000'): r(c)
+    # Skaters first: take hands, then spin.
+    def at(n): return [float(v) for v in re.findall(r'(-?[\d.]+)d',r(f'data get entity {n} Pos'))]
+    for n in NAMES: r(f'item replace entity {n} armor.feet with wintertale:skates')
+    r('tp Petya 0 101 0 0 12'); r('tp Masha 0 101 1.4 180 12'); time.sleep(2)
+    for i in(0,1): focus(i); x(i,'click',2)
+    x(0,'click',3); time.sleep(1); x(1,'key','F5'); r('tp Petya 0 101 0 0 12'); r('tp Masha 0 101 1.2 180 12'); time.sleep(.8); shoot('spin_before'); x(0,'click',3); time.sleep(.3); x(0,'key','F5'); path=[]
+    for k in range(8): path.append(at('Petya')[::2]); time.sleep(.2); shoot('spin%d'%k)
+    log('SPIN',[[round(v,2) for v in p] for p in path]); time.sleep(2.5); shoot('spin_after')
+    for i in(0,1): x(i,'key','F5'); x(i,'key','F5')
+    r('item replace entity Petya armor.feet with minecraft:air'); r('item replace entity Masha armor.feet with minecraft:air')
     def lumps(): return re.findall(r'(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d',r('execute as @e[type=wintertale:snow_lump] run data get entity @s Pos'))
     r('give Petya minecraft:snowball 8'); r('tp Petya -20 101 0.5 -90 50'); r('tp Masha -20 101 6 -90 10'); time.sleep(2)
     for i in(0,1): focus(i); x(i,'click',2)

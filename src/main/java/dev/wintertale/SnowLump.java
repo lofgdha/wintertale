@@ -39,7 +39,8 @@ public final class SnowLump extends Entity {
     private static final float LARGEST = 1.0F;
     /** Size gained per block, by one player. */
     private static final float GROWTH = 0.035F;
-    private static final double PUSH = 0.07;
+    /** Ticks between a step of a player and the moment that player sees the ball answer. */
+    private static final double DELAY = 5;
     private static final double FRICTION = 0.78;
     private static final double GRAVITY = 0.06;
 
@@ -131,12 +132,7 @@ public final class SnowLump extends Entity {
         List<Player> near = level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(3), player -> !player.isSpectator());
         Vec3 motion = getDeltaMovement();
         for (Player player : near) {
-            if (player.getBoundingBox().inflate(0.12, 0, 0.12).intersects(getBoundingBox())) {
-                Vec3 away = position().subtract(player.position()).multiply(1, 0, 1);
-                if (away.lengthSqr() > 0.0001) {
-                    motion = motion.add(away.normalize().scale(PUSH));
-                }
-            }
+            motion = pushedBy(player, motion);
         }
         setDeltaMovement(motion.add(0, -GRAVITY, 0));
         double x = getX();
@@ -159,6 +155,26 @@ public final class SnowLump extends Entity {
         if (size() >= GROWN) {
             meet(level);
         }
+    }
+
+    /**
+     * The ball keeps the pace of whoever pushes it. Players see it a few ticks late, so on the server it has to run a little
+     * ahead, or it would seem to hide under their feet.
+     */
+    private Vec3 pushedBy(Player player, Vec3 motion) {
+        Vec3 away = position().subtract(player.position()).multiply(1, 0, 1);
+        double distance = Math.max(0.01, away.length());
+        away = away.scale(1 / distance);
+        Vec3 walk = player.getKnownMovement().multiply(1, 0, 1);
+        double pace = Math.min(0.5, walk.dot(away));
+        double gap = distance - (player.getBbWidth() + size()) / 2;
+        double wanted = 0.05 + Math.max(0, pace) * DELAY;
+        if (gap > wanted || Math.abs(player.getY() - getY()) > 1.5 || pace <= 0.02 && gap > 0) {
+            return motion;
+        }
+        Vec3 along = pace > 0.02 ? walk.normalize().scale(0.8).add(away.scale(0.2)).normalize() : away;
+        double speed = Math.max(0, pace) + (wanted - gap) * 0.18;
+        return motion.dot(along) >= speed ? motion : along.scale(speed);
     }
 
     private void tell(List<Player> near, float before) {
