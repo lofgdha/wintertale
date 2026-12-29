@@ -73,6 +73,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers imagemagick xdotool > /dev/null
           bash ./gradlew classes > /dev/null
+          convert src/main/resources/assets/wintertale/textures/block/photo.png -crop 300x512+0+0 +repage -resize '1500x2000!' -quality 92 test-photo.jpg
           mkdir -p run/world/datapacks shots run-Petya run-Masha && cp -r tools/duo run/world/datapacks/
           echo 'eula=true' > run/eula.txt
           printf 'online-mode=false\nlevel-type=minecraft\\:flat\nfunction-permission-level=4\ndifficulty=peaceful\nview-distance=5\nsimulation-distance=5\nspawn-protection=0\nenable-rcon=true\nrcon.password=test\nrcon.port=25575\n' > run/server.properties

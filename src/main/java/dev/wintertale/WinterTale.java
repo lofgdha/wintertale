@@ -16,6 +16,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -69,6 +71,8 @@ public class WinterTale {
     static final Supplier<AttachmentType<Long>> WINDOW_DAY = ATTACHMENTS.register("window_day",
             () -> AttachmentType.builder(() -> -1L).serialize(Codec.LONG.fieldOf("value")).copyOnDeath().build());
     /** Whether the calendar has already given its only painting; kept in the overworld. */
+    static final Supplier<AttachmentType<String>> PHOTO_READY = ATTACHMENTS.register("photo_ready",
+            () -> AttachmentType.builder(() -> "").serialize(Codec.STRING.fieldOf("value")).build());
     static final Supplier<AttachmentType<Boolean>> PHOTO_GIVEN = ATTACHMENTS.register("photo_given",
             () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("value")).build());
     /** Game time of the last visit of Ded Moroz to a level. */
@@ -139,9 +143,14 @@ public class WinterTale {
     public static final Supplier<EntityType<SnowdriftEntity>> SNOWDRIFT = ENTITIES.registerEntityType("snowdrift", SnowdriftEntity::new,
             MobCategory.MISC, builder -> builder.noLootTable().noSave().sized(1.2F, 1.0F).clientTrackingRange(10));
 
-    /** The last window of the calendar. The picture itself is put in by tools/photo.py. */
-    static final DeferredBlock<? extends Block> PHOTO_PAINTING =
-            block("photo_painting", props -> new WallDecorBlock(props, 0, 0, 16, 16), 0, SoundType.WOOD);
+    /** The last window of the calendar. Players put their photo in themselves. */
+    static final DeferredBlock<? extends Block> PHOTO_PAINTING = block("photo_painting", PhotoBlock::new, 0, SoundType.WOOD);
+    public static final Supplier<BlockEntityType<PhotoBlock.Picture>> PHOTO_ENTITY = BLOCK_ENTITIES.register("photo_painting",
+            () -> new BlockEntityType<>(PhotoBlock.Picture::new, Set.of(PHOTO_PAINTING.get())));
+    private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
+    /** The hash of the photo on a painting. */
+    static final Supplier<DataComponentType<String>> PHOTO = COMPONENTS.registerComponentType("photo",
+            builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
     static final DeferredBlock<FightSnowBlock> FIGHT_SNOW = BLOCKS.registerBlock("fight_snow", FightSnowBlock::new,
             () -> BlockBehaviour.Properties.of().replaceable().noCollision().instabreak().noOcclusion().noLootTable()
@@ -191,6 +200,8 @@ public class WinterTale {
         ENTITIES.register(modBus);
         TABS.register(modBus);
         ATTACHMENTS.register(modBus);
+        COMPONENTS.register(modBus);
+        modBus.addListener(Photos::register);
         modBus.addListener((EntityAttributeCreationEvent event) ->
                 SNOWMEN.forEach((kind, type) -> event.put(type.get(), SnowmanEntity.attributes(kind))));
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
@@ -208,6 +219,7 @@ public class WinterTale {
             Celebration.clear();
             SnowFight.clear();
             SnowmanFight.clear();
+            Photos.clear();
         });
         NeoForge.EVENT_BUS.addListener(WinterTale::registerCommands);
     }

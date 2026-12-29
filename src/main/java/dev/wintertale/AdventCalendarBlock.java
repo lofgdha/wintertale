@@ -41,6 +41,13 @@ final class AdventCalendarBlock extends WallDecorBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        // The surprise is prepared in secret: a sneaking click hides a photo behind the last window.
+        if (player.isShiftKeyDown()) {
+            if (level.isClientSide()) {
+                PhotoBlock.menu.accept(pos, true);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResult.SUCCESS;
         }
@@ -60,9 +67,14 @@ final class AdventCalendarBlock extends WallDecorBlock {
             player.setData(WinterTale.WINDOW_DAY.get(), today);
             if (opened + 1 == WINDOWS && !overworld.getData(WinterTale.PHOTO_GIVEN.get())) {
                 overworld.setData(WinterTale.PHOTO_GIVEN.get(), true);
-                Block.popResourceFromFace(level, pos, state.getValue(FACING), new ItemStack(WinterTale.PHOTO_PAINTING.get()));
+                ItemStack painting = new ItemStack(WinterTale.PHOTO_PAINTING.get());
+                String photo = overworld.getData(WinterTale.PHOTO_READY.get());
+                if (!photo.isEmpty()) {
+                    painting.set(WinterTale.PHOTO.get(), photo);
+                }
+                Block.popResourceFromFace(level, pos, state.getValue(FACING), painting);
                 for (ServerPlayer friend : serverLevel.getServer().getPlayerList().getPlayers()) {
-                    Messages.chat(friend, Component.literal("Из последнего окошка выпала картина. Она одна на всех, повесьте её вместе!")
+                    Messages.chat(friend, Component.literal("Из последнего окошка выпала картина. Она одна на всех, повесьте её вместе! Клик по картине меняет фото")
                             .withStyle(ChatFormatting.LIGHT_PURPLE));
                 }
             }

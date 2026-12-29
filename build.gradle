@@ -65,6 +65,7 @@ neoForge {
                 client()
                 gameDirectory = project.file('run-' + player)
                 programArguments.addAll '--quickPlayMultiplayer', '127.0.0.1:25565', '--username', player, '--width', '854', '--height', '480'
+                systemProperty 'wintertale.photo', project.file('test-photo.jpg').absolutePath
             }
         }
 

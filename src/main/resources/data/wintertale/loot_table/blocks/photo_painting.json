@@ -6,12 +6,16 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "wintertale:photo_painting"
-    }
-   ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
+     "name": "wintertale:photo_painting",
+     "functions": [
+      {
+       "function": "minecraft:copy_components",
+       "source": "block_entity",
+       "include": [
+        "wintertale:photo"
+       ]
+      }
+     ]
     }
    ]
   }

@@ -354,7 +354,9 @@ js(f'{A}/blockstates/fight_snow.json',{'variants':{'':{'model':'minecraft:block/
 js(f'{ROOT}/data/minecraft/tags/block/snow.json',{'values':[f'{ID}:fight_snow']})
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import photo
 pic=photo.drawn(); photo.texture(pic).save(f'{A}/textures/block/photo.png'); M['photo_painting']=photo.model(*pic.size); js(f'{A}/models/block/photo_painting.json',M['photo_painting'])
-reg('photo_painting','Наша картина','Our Painting',wall('photo_painting'),'photo_painting')
+reg('photo_painting','Наша картина','Our Painting',{f'facing={d},filled={f}':variant('photo_painting' if f=='false' else 'photo_filled',r) for d,r in ROT.items() for f in('false','true')},'photo_painting')
+js(f'{A}/models/block/photo_filled.json',{'textures':{'particle':'minecraft:block/dark_oak_planks'}})
+js(f'{DT}/loot_table/blocks/photo_painting.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:photo_painting','functions':[{'function':'minecraft:copy_components','source':'block_entity','include':[f'{ID}:photo']}]}]}]})
 reg('ice_crown','Корона Снежного короля','Crown of the Snow King',{'':variant('ice_crown')},'ice_crown')
 js(f'{DT}/loot_table/blocks/ice_crown.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:ice_crown','functions':[{'function':'minecraft:copy_components','source':'block_entity','include':['minecraft:lore']}]}]}]})
 js(f'{A}/blockstates/sled.json',{'variants':{'':variant('sled')}})

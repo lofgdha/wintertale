@@ -1,11 +1,16 @@
 package dev.wintertale.client;
 
 import dev.wintertale.PartBlock;
+import dev.wintertale.PhotoBlock;
+import dev.wintertale.Photos;
 import dev.wintertale.WinterTale;
+import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /** Client-only entry point; never loaded on a dedicated server. */
@@ -13,7 +18,12 @@ import net.neoforged.neoforge.common.NeoForge;
 public class WinterTaleClient {
     public WinterTaleClient(IEventBus modBus) {
         StormSky.register(NeoForge.EVENT_BUS);
+        PhotoBlock.menu = (pos, calendar) -> Minecraft.getInstance().gui.setScreen(new PhotoScreen(pos, calendar));
+        modBus.addListener((RegisterClientPayloadHandlersEvent event) ->
+                event.register(Photos.Piece.TYPE, (payload, context) -> PhotoTextures.receive(payload)));
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> PhotoTextures.clear());
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerBlockEntityRenderer(WinterTale.PHOTO_ENTITY.get(), PhotoRenderer::new);
             event.registerEntityRenderer(WinterTale.SLED.get(), SledRenderer::new);
             WinterTale.SNOWMEN.values().forEach(type -> event.registerEntityRenderer(type.get(), SnowmanRenderer::new));
             event.registerEntityRenderer(WinterTale.SNOWMAN_BALL.get(), context -> new PartRenderer<>(context, PartBlock.BALL, 0.4F, true));

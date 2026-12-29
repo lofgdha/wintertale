@@ -1,18 +1,33 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,filled=false": {
    "model": "wintertale:block/photo_painting"
   },
-  "facing=east": {
+  "facing=north,filled=true": {
+   "model": "wintertale:block/photo_filled"
+  },
+  "facing=east,filled=false": {
    "model": "wintertale:block/photo_painting",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,filled=true": {
+   "model": "wintertale:block/photo_filled",
+   "y": 90
+  },
+  "facing=south,filled=false": {
    "model": "wintertale:block/photo_painting",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,filled=true": {
+   "model": "wintertale:block/photo_filled",
+   "y": 180
+  },
+  "facing=west,filled=false": {
    "model": "wintertale:block/photo_painting",
+   "y": 270
+  },
+  "facing=west,filled=true": {
+   "model": "wintertale:block/photo_filled",
    "y": 270
   }
  }
