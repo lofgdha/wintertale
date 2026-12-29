@@ -371,7 +371,7 @@ js(f'{A}/blockstates/big_tree.json',{'multipart':[{'when':{'part':str(p)},'apply
 js(f'{DT}/loot_table/blocks/big_tree.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:item','name':f'{ID}:big_tree'}],'conditions':[{'condition':'minecraft:block_state_property','block':f'{ID}:big_tree','properties':{'part':'0'}}]}]})
 for k in WRAP: reg('gift_'+k,RU[k]+' подарок',k.title()+' Gift',{'':variant('gift_'+k)},'gift_'+k)
 # ---- food
-FOOD=dict(sled=('Санки','Sled'),mandarin=('Мандарин','Mandarin'),gingerbread=('Имбирный пряник','Gingerbread'),olivier=('Оливье','Olivier Salad'),cocoa=('Какао с маршмеллоу','Hot Cocoa'))
+FOOD=dict(skates=('Коньки','Skates'),sled=('Санки','Sled'),mandarin=('Мандарин','Mandarin'),gingerbread=('Имбирный пряник','Gingerbread'),olivier=('Оливье','Olivier Salad'),cocoa=('Какао с маршмеллоу','Hot Cocoa'))
 for i,l in((0,'ru_ru'),(1,'en_us')): js(f'{A}/lang/{l}.json',{**{f'item.{ID}.{k}':v[i] for k,v in FOOD.items()},**{f'block.{ID}.{k}':v[i] for k,v in NAMES.items()},f'itemGroup.{ID}':('Зимняя сказка','Winter Tale')[i],f'entity.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.sled':('Санки','Sled')[i],f'block.{ID}.fight_snow':('Снег битвы','Battle Snow')[i],f'block.{ID}.snowman_part':('Снеговик','Snowman')[i],**{f'entity.{ID}.{k}':v[i] for k,v in dict(snowman_plain=('Снеговик','Snowman'),snowman_quick=('Быстрый снеговик','Quick Snowman'),snowman_big=('Крепыш','Burly Snowman'),snowman_king=('Снежный король','Snow King'),snowman_ball=('Снежок снеговика','Snowman Snowball'),giant_ball=('Огромный снежок','Giant Snowball'),snowdrift=('Сугроб','Snowdrift')).items()}})
 def rec(name,n,pat,**key): js(f'{DT}/recipe/{name}.json',{'type':'minecraft:crafting_shaped','category':'building','pattern':pat,'key':key,'result':{'id':f'{ID}:{name}','count':n}})
 mc=lambda s:'minecraft:'+s
@@ -382,11 +382,24 @@ rec('wreath',1,['LLL','LRL','LLL'],L=mc('spruce_leaves'),R=mc('red_dye')); rec('
 rec('tree_star',1,[' N ','NGN',' N '],N=mc('gold_ingot'),G=mc('glowstone')); rec('snow_globe',1,[' G ','GSG','PPP'],G=mc('glass'),S=mc('snow_block'),P=mc('spruce_planks'))
 rec('candy_cane',2,['SS','SR','S '],S=mc('sugar'),R=mc('red_dye')); rec('big_tree',1,[' L ','LLL','LSL'],L=mc('spruce_leaves'),S=mc('spruce_log')); rec('mini_tree',1,['T','P'],T=mc('spruce_sapling'),P=mc('flower_pot')); rec('mandarins',1,['MMM','MBM'],M=ID+':mandarin',B=mc('bowl')); rec('mandarin',2,['OA'],O=mc('orange_dye'),A=mc('apple'))
 rec('gingerbread',4,['WCW',' S '],W=mc('wheat'),C=mc('cocoa_beans'),S=mc('sugar')); rec('olivier',1,['PCE',' B '],P=mc('baked_potato'),C=mc('carrot'),E=mc('egg'),B=mc('bowl')); rec('cocoa',1,['CSC',' M '],C=mc('cocoa_beans'),S=mc('sugar'),M=mc('milk_bucket'))
-rec('sled',1,['PPP','SRS'],P=mc('spruce_planks'),S=mc('stick'),R=mc('red_wool')); rec('snow_fight',1,[' R ','BBB','BBB'],R=mc('red_wool'),B=mc('snowball'))
+rec('skates',1,['WBW','I I'],W=mc('white_wool'),B=mc('leather_boots'),I=mc('iron_ingot')); rec('sled',1,['PPP','SRS'],P=mc('spruce_planks'),S=mc('stick'),R=mc('red_wool')); rec('snow_fight',1,[' R ','BBB','BBB'],R=mc('red_wool'),B=mc('snowball'))
 rec('mistletoe',1,['R','L','B'],R=mc('red_dye'),L=mc('oak_leaves'),B=mc('bone_meal')); rec('advent_calendar',1,['PPP','GCG','PPP'],P=mc('spruce_planks'),G=mc('gold_nugget'),C=mc('chest'))
 rec('ded_moroz',1,[' W ','RSR','RRR'],W=mc('white_wool'),R=mc('red_wool'),S=mc('snow_block')); rec('snegurochka',1,[' W ','BSB','BBB'],W=mc('white_wool'),B=mc('light_blue_wool'),S=mc('snow_block'))
 js(f'{DT}/loot_table/blocks/mandarins.json',{'type':'minecraft:block','pools':[{'rolls':1.0,'entries':[{'type':'minecraft:alternatives','children':[{'type':'minecraft:item','name':f'{ID}:mandarins','conditions':[{'condition':'minecraft:block_state_property','block':f'{ID}:mandarins','properties':{'left':'5'}}]},{'type':'minecraft:item','name':'minecraft:bowl'}]}]}]})
 for k,d in(('red','red_dye'),('green','green_dye'),('blue','blue_dye'),('gold','yellow_dye')): rec('gift_'+k,1,['PDP','PSP','PPP'],P=mc('paper'),D=mc(d),S=mc('string'))
+# ---- skates on the legs: the lower part of the vanilla armour leg, both legs share it
+def skate(x,y):
+    c=lambda h,k=1.:(*mul(hx(h),k*random.uniform(.96,1.03)),255)
+    if 4<=x<8 and 16<=y<20: return (0,0,0,0)
+    if 8<=x<12 and 16<=y<20: return c('dfe8f2') if x in(9,10) else c('a81c26')
+    if x<16 and y>=25:
+        if y<27: return c('ffffff',.97 if (x+y)%2 else 1.)
+        if y==30: return c('c22a33')
+        if y==31: return c('dfe8f2') if x%4 in(1,2) or 4<=x<8 else c('9fb0c2')
+        return c('d8343f') if 4<=x<8 and (x+y)%2 else c('f4efe6',1-.05*(y-27))
+    return (0,0,0,0)
+random.seed('skates'); im=Image.new('RGBA',(64,32)); [im.putpixel((x,y),skate(x,y)) for x in range(64) for y in range(32)]
+p=f'{A}/textures/entity/equipment/humanoid/skates.png'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p); js(f'{A}/equipment/skates.json',{'layers':{'humanoid':[{'texture':f'{ID}:skates'}]}})
 # ---- inventory icons: everything but the gift boxes is a flat vanilla-style sprite
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from icons import icons
 for n,im in icons().items():

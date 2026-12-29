@@ -35,6 +35,34 @@ time.sleep(12); r=Rcon(); r('function duo:build')
 def gather():
     r('tp Petya 0.5 101 3.2 180 20'); r('tp Masha 3.2 101 0.5 90 20'); time.sleep(2)
     for i in(0,1): focus(i)
+if os.environ.get('ONLY')=='skate':
+    # A lake with a shore. Petya and Masha skate over open water, take hands, glide, spin and let go.
+    for c in('setblock 0 101 0 minecraft:air','fill -20 99 -20 38 100 20 minecraft:water','fill -40 100 -20 -21 100 20 minecraft:grass_block','fill 9 101 4 9 104 4 minecraft:air','fill -17 101 -15 -7 104 -5 minecraft:air','fill -14 101 9 -11 102 9 minecraft:air','fill 12 101 -14 15 101 -11 minecraft:air','time set 6000'): r(c)
+    for n in NAMES: r(f'item replace entity {n} armor.feet with wintertale:skates')
+    r('tp Petya -24 101 0 -90 5'); r('tp Masha -24 101 2.2 180 5'); time.sleep(2)
+    for i in(0,1): focus(i); x(i,'click',2)
+    def at(n): return [float(v) for v in re.findall(r'(-?[\d.]+)d',r(f'data get entity {n} Pos'))]
+    r('tp Petya -24 101 0 0 0'); time.sleep(1); x(0,'click',3); time.sleep(.4); x(0,'click',3); time.sleep(.6); shoot('skate_hands')
+    log('attachment',r('data get entity Petya neoforge:attachments'))
+    r('tp Petya -24 101 0 -90 8'); r('tp Masha -24 101 1.6 -90 8'); time.sleep(.5)
+    for i in(0,1): x(i,'keydown','w')
+    t=time.time(); track=[]
+    while time.time()-t<4.5: track.append((round(time.time()-t,2),at('Petya'),at('Masha'))); shoot('glide%02d'%len(track))
+    x(1,'keyup','w'); time.sleep(.2); shoot('pull')
+    for k in range(4): track.append((round(time.time()-t,2),at('Petya'),at('Masha'))); time.sleep(.3)
+    x(0,'keyup','w'); shoot('pull2'); log('TRACK',track); time.sleep(1.5)
+    p,m=at('Petya'),at('Masha'); log('apart',round(((p[0]-m[0])**2+(p[2]-m[2])**2)**.5,2)); log('PASS both are above the water' if min(p[1],m[1])>100.9 else 'FAIL wet')
+    # Spin: look at the partner and click again. A camera stand-in is not needed, each sees the other.
+    r('execute as Petya at @s rotated as @s run rotate @s facing entity Masha eyes'); time.sleep(.5); x(0,'click',3)
+    for k in range(6): time.sleep(.35); shoot('spin%d'%k)
+    time.sleep(3); r('time set 18000'); time.sleep(1)
+    r('execute as Petya at @s run rotate @s 90 5'); r('execute as Masha at @s run rotate @s 90 5'); time.sleep(.4)
+    for i in(0,1): x(i,'keydown','w')
+    for k in range(3): time.sleep(.7); shoot('night%d'%k)
+    x(0,'keyup','w'); x(1,'keyup','w')
+    x(1,'keydown','shift'); time.sleep(.6); x(1,'keyup','shift'); time.sleep(.5); shoot('let_go')
+    # From the side, as another player would see it.
+    r('time set 6000'); r('gamemode spectator Petya'); time.sleep(8); r('execute if block -10 100 0 minecraft:water run say PASS ice melts behind'); log('DONE'); raise SystemExit(0)
 if os.environ.get('ONLY')=='sled':
     # A meadow, a river, sand and a hill; Petya steers, Masha sits behind.
     for c in('fill -6 99 -10 2 100 10 minecraft:water','fill 3 100 -10 12 100 10 minecraft:sand','fill 24 101 -10 40 101 10 minecraft:grass_block','fill -20 101 -3 -20 101 -3 minecraft:poppy','fill 14 101 -10 14 101 10 minecraft:oak_fence','time set 6000'): r(c)

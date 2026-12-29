@@ -9,8 +9,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /** Client-only entry point; never loaded on a dedicated server. */
@@ -18,6 +20,8 @@ import net.neoforged.neoforge.common.NeoForge;
 public class WinterTaleClient {
     public WinterTaleClient(IEventBus modBus) {
         StormSky.register(NeoForge.EVENT_BUS);
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> SkatingClient.tick());
+        modBus.addListener((RegisterRenderStateModifiersEvent event) -> event.registerAvatarEntityModifier(new SkatingClient.Pose()));
         PhotoBlock.menu = pos -> Minecraft.getInstance().gui.setScreen(new PhotoScreen(pos));
         modBus.addListener((RegisterClientPayloadHandlersEvent event) ->
                 event.register(Photos.Piece.TYPE, (payload, context) -> PhotoTextures.receive(payload)));

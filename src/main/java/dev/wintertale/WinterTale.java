@@ -17,6 +17,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -71,6 +77,8 @@ public class WinterTale {
     static final Supplier<AttachmentType<Long>> WINDOW_DAY = ATTACHMENTS.register("window_day",
             () -> AttachmentType.builder(() -> -1L).serialize(Codec.LONG.fieldOf("value")).copyOnDeath().build());
     /** Whether the calendar has already given its only painting; kept in the overworld. */
+    static final Supplier<AttachmentType<Duet>> DUET = ATTACHMENTS.register("duet",
+            () -> AttachmentType.builder(() -> Duet.ALONE).sync(Duet.CODEC).build());
     static final Supplier<AttachmentType<String>> PHOTO_READY = ATTACHMENTS.register("photo_ready",
             () -> AttachmentType.builder(() -> "").serialize(Codec.STRING.fieldOf("value")).build());
     static final Supplier<AttachmentType<Boolean>> PHOTO_GIVEN = ATTACHMENTS.register("photo_given",
@@ -121,6 +129,9 @@ public class WinterTale {
             () -> BlockBehaviour.Properties.of().noOcclusion().noLootTable());
     public static final Supplier<EntityType<SledEntity>> SLED = ENTITIES.registerEntityType("sled", SledEntity::new, MobCategory.MISC,
             builder -> builder.noLootTable().sized(1.3F, 0.55F).eyeHeight(0.55F).clientTrackingRange(10));
+    public static final DeferredItem<Item> SKATES = ITEMS.registerItem("skates", props -> new Item(props.stacksTo(1).component(DataComponents.EQUIPPABLE,
+            Equippable.builder(EquipmentSlot.FEET).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+                    .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(MODID, "skates"))).build())));
     static final DeferredItem<BoatItem> SLED_ITEM = ITEMS.registerItem("sled", props -> new BoatItem(SLED.get(), props.stacksTo(1)));
 
     /** Never placed: parts of the snowmen, their snowballs and the snowdrift. */
@@ -189,7 +200,7 @@ public class WinterTale {
                 .displayItems((params, output) -> {
                     // The painting is a surprise: neither the tab nor recipe viewers may show it.
                     ALL.stream().filter(block -> block != PHOTO_PAINTING).forEach(block -> output.accept(new ItemStack(block.get())));
-                    List.of(ICE_CROWN_ITEM, SLED_ITEM, MANDARIN, GINGERBREAD, OLIVIER, COCOA).forEach(item -> output.accept(new ItemStack(item.get())));
+                    List.of(ICE_CROWN_ITEM, SLED_ITEM, SKATES, MANDARIN, GINGERBREAD, OLIVIER, COCOA).forEach(item -> output.accept(new ItemStack(item.get())));
                 })
                 .build());
     }
@@ -209,8 +220,10 @@ public class WinterTale {
             Celebration.tick(event.getServer());
             SnowFight.tick();
             SnowmanFight.tick();
+            Skating.tick(event.getServer());
         });
         NeoForge.EVENT_BUS.addListener(SnowFight::onImpact);
+        NeoForge.EVENT_BUS.addListener(Skating::onInteract);
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickItem event) -> {
             if (event.getItemStack().is(Items.SNOWBALL) && event.getEntity() instanceof ServerPlayer player && SnowmanFight.isFrozen(player)) {
                 event.setCanceled(true);
@@ -220,6 +233,7 @@ public class WinterTale {
             Celebration.clear();
             SnowFight.clear();
             SnowmanFight.clear();
+            Skating.clear();
             Photos.clear();
         });
         NeoForge.EVENT_BUS.addListener(WinterTale::registerCommands);
